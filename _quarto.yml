@@ -19,6 +19,8 @@ book:
         href: https://sufyansuleman.github.io/R_analysis/
       - text: "3. Research with R"
         href: https://sufyansuleman.github.io/R_research/
+      - text: "4. Statistics with R"
+        href: https://sufyansuleman.github.io/R_statistics/
   author:
     - name: "Sufyan Suleman"
       affiliation: "Department of Biomedicine, Faculty of Health, Aarhus University Denmark"

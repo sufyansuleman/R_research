@@ -9,13 +9,14 @@ real data and simple tidyverse code, from the question to the sentence in the pa
 
 **Live site** https://sufyansuleman.github.io/R_research/
 
-## Three Courses
+## Four Courses
 
 | Course | Website | Repository |
 | --- | --- | --- |
 | 1. Getting Started with R | [Open](https://sufyansuleman.github.io/R_basic/) | R_basic |
 | 2. Data Analysis with R | [Open](https://sufyansuleman.github.io/R_analysis/) | R_analysis |
 | 3. Research with R | [Open](https://sufyansuleman.github.io/R_research/) | R_research |
+| 4. Statistics with R | [Open](https://sufyansuleman.github.io/R_statistics/) | R_statistics |
 
 ## Content
 

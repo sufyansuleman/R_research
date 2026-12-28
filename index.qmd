@@ -87,15 +87,16 @@ Follow this order. You don't need to do them all. The menu also shows the level 
 | Find genes that change in RNA sequencing | [Gene expression](case-studies/gene-expression.qmd) |
 | Look at results from a GWAS | [Genetics](case-studies/genetics.qmd) |
 
-## Three Courses {.unnumbered}
+## Four Courses {.unnumbered}
 
-This is course 3 of three. Each one works on its own, and together they take you from zero to your own research.
+This is course 3 of four. Each one works on its own, and together they take you from zero to your own research.
 
 | Course | For you if |
 |---|---|
 | [1. Getting Started with R](https://sufyansuleman.github.io/R_basic/) | You have never used R |
 | [2. Data Analysis with R](https://sufyansuleman.github.io/R_analysis/) | You know the basics and want to analyse your own data |
 | [3. Research with R](https://sufyansuleman.github.io/R_research/) | You want to see whole projects with real data in your field |
+| [4. Statistics with R](https://sufyansuleman.github.io/R_statistics/) | You want to understand the statistics behind your analysis, from p-values to survival analysis |
 
 : {tbl-colwidths="[40,60]"}
 
