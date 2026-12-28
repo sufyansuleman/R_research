@@ -613,9 +613,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>The genes with names are known to respond to steroids, so the experiment worked.</p>
 <blockquote class="blockquote">
-<p>We compared airway muscle cells from four people with and without dexamethasone (DESeq2, adjusted for the person). 531 genes were at least two times higher and 487 were at least two times lower (adjusted p &lt; 0.05). <em>DUSP1</em> was 7.7 times higher (95% CI 6.5 to 9.1).</p>
+<p>We compared airway muscle cells from four people with and without dexamethasone (DESeq2, adjusted for the person). Among the genes that changed (adjusted p &lt; 0.05), 531 had an estimated activity more than two times higher and 487 less than half. <em>DUSP1</em> was 7.7 times higher (95% CI 6.5 to 9.1).</p>
 </blockquote>
-<p><strong>Be careful.</strong> The cells came from only four people. A list of genes is a start, and the most important ones must be tested again in new samples.</p>
+<p><strong>Be careful.</strong> The p-value tests if a gene changed <strong>at all</strong>, not if it changed two times. If you want to show that, add <code>lfcThreshold = 1</code> inside <code>results()</code>. Then only 149 genes are higher and 94 lower.</p>
+<p>The cells also came from only four people. A list of genes is a start, and the most important ones must be tested again in new samples.</p>
 </section>
 <section id="try-it-yourself" class="level2">
 <h2 class="anchored" data-anchor-id="try-it-yourself">Try It Yourself</h2>

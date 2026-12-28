@@ -662,7 +662,7 @@ GLOBAL     1.48  2 0.48</code></pre>
 2 rxLev+5FU    0.599    0.475     0.756</code></pre>
 </div>
 </div>
-<p>The hazard ratio is 0.60 (95% CI 0.48 to 0.76), so the cancer came back less often with both medicines.</p>
+<p>The hazard ratio is 0.60 (95% CI 0.48 to 0.76), so the cancer came back less often with both medicines. 38 patients died without the cancer coming back. They count as censored here, so the model is only about the cancer coming back and not about all bad outcomes.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 2</span></span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">coxph</span>(<span class="fu">Surv</span>(years, status) <span class="sc">~</span> treatment <span class="sc">+</span> nodes, <span class="at">data =</span> patients) <span class="sc">%&gt;%</span></span>
@@ -677,7 +677,7 @@ GLOBAL     1.48  2 0.48</code></pre>
 3 nodes                         1.10     1.08      1.11 </code></pre>
 </div>
 </div>
-<p>For each extra lymph node with cancer, the risk of dying at any time is about 10% higher, for patients with the same treatment.</p>
+<p>For each extra lymph node with cancer, the risk of dying at any time is about 10% higher, for patients with the same treatment. The number of nodes is missing for 18 patients. <code>coxph()</code> leaves them out without a message in this table, so the model uses 911 patients and not 929.</p>
 </div>
 </div>
 </div>
