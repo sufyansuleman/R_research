@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+title: "Research with R: Case studies with real data from biology and health"
+message: "If you use this course, please cite it using the metadata below."
+type: dataset
+authors:
+  - family-names: Suleman
+    given-names: Sufyan
+    orcid: "https://orcid.org/0000-0001-6612-6915"
+    affiliation: "Department of Biomedicine, Faculty of Health, Aarhus University, Denmark"
+  - family-names: Ullah
+    given-names: Asmat
+    affiliation: "Department of Biomedicine, Faculty of Health, Aarhus University, Denmark"
+repository-code: "https://github.com/sufyansuleman/R_research"
+url: "https://sufyansuleman.github.io/R_research/"
+abstract: >-
+  A free, self-paced course for master's students, PhD students and researchers
+  in biology and health who know the basics of R. It has 12 case studies with
+  real data, from the question to the sentence in the paper.
+keywords:
+  - R
+  - data analysis
+  - tidyverse
+  - case studies
+  - biostatistics
+  - open educational resource
+license: CC-BY-4.0
+version: 1.0.0
+date-released: "2026-12-28"

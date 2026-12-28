@@ -1,0 +1,36 @@
+{
+  "title": "Research with R: Case studies with real data from biology and health",
+  "description": "A free, self-paced course for master's students, PhD students and researchers in biology and health who know the basics of R. It has 12 case studies with real data, from the question to the sentence in the paper: a clinical trial, global health, tuberculosis, cancer survival, epidemiology, environmental health, plant science, ecology, neuroscience, laboratory assays, genetics and gene expression. Each case study has tasks with solutions. Two more pages help learners to plan and do a project with their own data. The code uses the tidyverse. Read it at https://sufyansuleman.github.io/R_research/. The license covers the text and the code. Data from other sources keep their own terms, which are listed in the README.",
+  "upload_type": "lesson",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Suleman, Sufyan",
+      "orcid": "0000-0001-6612-6915",
+      "affiliation": "Department of Biomedicine, Faculty of Health, Aarhus University, Denmark"
+    },
+    {
+      "name": "Ullah, Asmat",
+      "affiliation": "Department of Biomedicine, Faculty of Health, Aarhus University, Denmark"
+    }
+  ],
+  "keywords": [
+    "R programming",
+    "data analysis",
+    "tidyverse",
+    "ggplot2",
+    "case studies",
+    "biostatistics",
+    "epidemiology",
+    "survival analysis",
+    "regression",
+    "GWAS",
+    "RNA sequencing",
+    "reproducible research",
+    "Quarto",
+    "open educational resource"
+  ]
+}

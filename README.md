@@ -83,8 +83,8 @@ This work is licensed under a
 
 ## Authors
 
-- **Sufyan Suleman** - Novo Nordisk Foundation Center for Basic
-  Metabolic Research, University of Copenhagen, Denmark
+- **Sufyan Suleman** - Department of Biomedicine, Faculty of Health,
+  Aarhus University, Denmark
 - **Asmat Ullah** - Department of Biomedicine, Faculty of Health,
   Aarhus University, Denmark
 
@@ -93,7 +93,7 @@ This work is licensed under a
 > Suleman, S., & Ullah, A. (2026). *Research with R*. <https://sufyansuleman.github.io/R_research/>
 
 ```bibtex
-@misc{suleman_r_in_real_research,
+@misc{suleman_research_with_r,
   author = {Suleman, Sufyan and Ullah, Asmat},
   title  = {Research with R},
   year   = {2026},
