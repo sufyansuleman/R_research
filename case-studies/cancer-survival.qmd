@@ -193,7 +193,8 @@ coxph(Surv(years, status) ~ rx, data = cancer_back) %>%
   select(term, estimate, conf.low, conf.high)
 ```
 
-The hazard ratio is 0.60 (95% CI 0.48 to 0.76), so the cancer came back less often with both medicines.
+The hazard ratio is 0.60 (95% CI 0.48 to 0.76), so the cancer came back less often with both medicines. 38 patients died without the
+cancer coming back. They count as censored here, so the model is only about the cancer coming back and not about all bad outcomes.
 
 ```{r}
 # 2
@@ -203,6 +204,7 @@ coxph(Surv(years, status) ~ treatment + nodes, data = patients) %>%
 ```
 
 For each extra lymph node with cancer, the risk of dying at any time is about 10% higher, for patients with the same treatment.
+The number of nodes is missing for 18 patients. `coxph()` leaves them out without a message in this table, so the model uses 911 patients and not 929.
 :::
 
 ## Use It for Your Own Study

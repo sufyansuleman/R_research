@@ -90,7 +90,8 @@ gwas %>%
   head(4)
 ```
 
-**The numbers in `p` are wrong here.** The real p-value of `rs7412` is 2.9 × 10⁻³⁰⁴⁰. R can't store a number that is so close to 0, so it shows another number, and there is no warning.
+**The numbers in `p` are wrong here.** The real p-value of `rs7412` is 2.9 × 10⁻³⁰⁴⁰. R can't store a number that is so close to 0. `read_csv()` shows another
+number and gives no warning. Other functions, such as `read.csv()`, show 0 for this SNP.
 
 This is why the table also has `log_p`, which is -log10 of the real p-value. A p-value of 0.01 gives 2, and 0.001 gives 3. The higher the number, the stronger the evidence. Use `log_p` when
 you sort and plot.

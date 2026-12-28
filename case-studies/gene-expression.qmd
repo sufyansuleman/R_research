@@ -209,10 +209,13 @@ ggplot(results_table, aes(x = log2FoldChange, y = -log10(padj), color = change))
 
 The genes with names are known to respond to steroids, so the experiment worked.
 
-> We compared airway muscle cells from four people with and without dexamethasone (DESeq2, adjusted for the person). 531 genes were at least two times higher and 487 were at least two times
-> lower (adjusted p < 0.05). *DUSP1* was 7.7 times higher (95% CI 6.5 to 9.1).
+> We compared airway muscle cells from four people with and without dexamethasone (DESeq2, adjusted for the person). Among the genes that changed (adjusted p < 0.05), 531 had an
+> estimated activity more than two times higher and 487 less than half. *DUSP1* was 7.7 times higher (95% CI 6.5 to 9.1).
 
-**Be careful.** The cells came from only four people. A list of genes is a start, and the most important ones must be tested again in new samples.
+**Be careful.** The p-value tests if a gene changed **at all**, not if it changed two times. If you want to show that, add `lfcThreshold = 1` inside `results()`. Then only 149 genes are
+higher and 94 lower.
+
+The cells also came from only four people. A list of genes is a start, and the most important ones must be tested again in new samples.
 
 ## Try It Yourself
 

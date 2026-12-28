@@ -405,8 +405,8 @@ NHANES, report the weighted result.** Most cohorts, such as patients from one ho
 > We used data from the National Health and Nutrition Examination Survey (NHANES) 2017 to 2018. We included adults of 20 years or older who
 > were not pregnant and had a measurement of HbA1c and BMI. Diabetes was defined as a diagnosis from a doctor or an HbA1c of 6.5% or higher.
 > The association between BMI and diabetes was estimated with logistic regression, adjusted for age, sex, education and smoking. People with
-> missing values were excluded (n = 12). All percentages and odds ratios were calculated with survey weights that take the sampling design
-> into account.
+> missing values were excluded (n = 12). The prevalence and the odds ratios were calculated with survey weights that take the sampling design
+> into account. Table 1 describes the participants and is not weighted.
 
 **Results**
 
@@ -418,6 +418,8 @@ NHANES, report the weighted result.** Most cohorts, such as patients from one ho
 -   **What came first.** Weight and diabetes were measured at the same time. This is a **cross-sectional** study. Diabetes and its treatment can also
     change the weight.
 -   **If it is a cause.** We didn't adjust for diet, physical activity or family history, and they may explain a part of the result.
+-   **If age is fully taken into account.** The model expects age to have the same effect at 30 as at 70, which is too simple. We tried a model
+    where the effect of age can change. The weighted odds ratio for a BMI of 30 or above was then 4.7 and not 5.0, so the conclusion is the same.
 -   **Which type of diabetes.** The question didn't separate type 1 and type 2.
 -   **What the missing people would show.** About 10% had no blood test, and they may be different from the others.
 

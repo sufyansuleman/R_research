@@ -125,7 +125,7 @@ from 11.6 to 10.6 million, because there are more people in the world. Since 202
 ```{r}
 #| fig-width: 7
 #| fig-height: 3.8
-#| fig-alt: "Estimated new cases of tuberculosis per 100 000 people from 2000 to 2024 in Ethiopia, India, Indonesia and South Africa, with a band for the 95% interval. The rate in South Africa rises until about 2008 and then falls. It falls in Ethiopia and India, and is about the same in Indonesia"
+#| fig-alt: "Estimated new cases of tuberculosis per 100 000 people from 2000 to 2024 in Ethiopia, India, Indonesia and South Africa, with a band for the 95% interval. The rate in South Africa rises until about 2008 and then falls. It falls in Ethiopia and India. In Indonesia it falls slowly until 2020 and then rises"
 four_countries <- tb %>%
   filter(country %in% c("Ethiopia", "India", "Indonesia", "South Africa"))
 
@@ -139,7 +139,7 @@ ggplot(four_countries, aes(x = year, y = rate)) +
 ```
 
 `geom_ribbon()` draws the band for the 95% interval. In South Africa the rate went up until about 2008, and later it fell quickly. In
-Indonesia it has not gone down.
+Indonesia it fell slowly until 2020, and then it went up again.
 
 The bands are wide. Nobody can count all the cases, because many people never see a doctor.
 
