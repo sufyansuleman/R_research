@@ -4,6 +4,7 @@ project:
     - data/nhanes/*.csv
     - data/airway/*.csv
     - data/gwas/*.csv
+    - data/tb/*.csv
 
 book:
   title: "Research with R"

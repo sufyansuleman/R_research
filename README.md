@@ -71,6 +71,7 @@ The license below covers the text and the code of the course. The data has its o
 | `data/nhanes/` | [NHANES 2017-2018](https://wwwn.cdc.gov/nchs/nhanes/), CDC | Public domain |
 | `data/airway/` | Himes and others (2014), from the Bioconductor package `airway` | LGPL |
 | `data/gwas/` | Sakaue and others (2021), [GWAS Catalog GCST90018961](https://www.ebi.ac.uk/gwas/studies/GCST90018961) | CC0 |
+| `data/tb/` | [WHO tuberculosis burden estimates](https://extranet.who.int/tme/generateCSV.asp?ds=estimates), downloaded 28 December 2026, not changed | [WHO terms](https://www.who.int/about/policies/publishing/data-policy/terms-and-conditions), credit WHO and the reporting countries |
 
 ## License
 

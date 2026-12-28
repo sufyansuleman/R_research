@@ -31,20 +31,36 @@ every year. We want to see where the number goes up and where it goes down.
 
 ## 2. Get the Data
 
-Read the file directly from the WHO.
+The file comes from the WHO. Read our copy from December 2026, so you get the same numbers as on this page.
 
 ```{r}
 #| message: false
 #| warning: false
 library(tidyverse)
+```
 
-url <- "https://extranet.who.int/tme/generateCSV.asp?ds=estimates"
-tb_raw <- read_csv(url)
+```{r}
+#| eval: false
+tb_raw <- read_csv("https://sufyansuleman.github.io/R_research/data/tb/tb_estimates.csv")
+```
 
+```{r}
+#| include: false
+tb_raw <- read_csv("data/tb/tb_estimates.csv")
+```
+
+```{r}
 dim(tb_raw)
 ```
 
-The WHO updates the file every year. We read it in December 2026, so your numbers may be a little different.
+::: {.callout-note collapse="true" title="How to get the newest numbers"}
+The WHO updates the file every year, also the numbers for earlier years. For your own work, read it directly from the WHO and write down the date.
+
+```{r}
+#| eval: false
+tb_raw <- read_csv("https://extranet.who.int/tme/generateCSV.asp?ds=estimates")
+```
+:::
 
 ## 3. Clean the Data
 
@@ -206,4 +222,6 @@ The rate fell the most in `EUR`, the European region.
 You can use the same code for any disease or number that is counted for places and years, such as malaria, vaccination, or cases in the regions of
 one country. You need one row for each place and year.
 
-**Data source.** World Health Organization, Global Tuberculosis Programme, estimates of tuberculosis burden, downloaded in December 2026.
+**Data source.** World Health Organization (WHO), estimates of tuberculosis burden, 2000 to 2024, downloaded on 28 December 2026. We thank the countries that
+reported the data. Our copy is not changed. The [WHO terms](https://www.who.int/about/policies/publishing/data-policy/terms-and-conditions) allow use for public health purposes, and not to
+promote a company.
