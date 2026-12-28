@@ -40,11 +40,11 @@
     ]
   },
   {
-    "objectID": "index.html#three-courses",
-    "href": "index.html#three-courses",
+    "objectID": "index.html#four-courses",
+    "href": "index.html#four-courses",
     "title": "Research with R",
-    "section": "Three Courses",
-    "text": "Three Courses\nThis is course 3 of three. Each one works on its own, and together they take you from zero to your own research.\n\n\n\n\n\n\n\nCourse\nFor you if\n\n\n\n\n1. Getting Started with R\nYou have never used R\n\n\n2. Data Analysis with R\nYou know the basics and want to analyse your own data\n\n\n3. Research with R\nYou want to see whole projects with real data in your field",
+    "section": "Four Courses",
+    "text": "Four Courses\nThis is course 3 of four. Each one works on its own, and together they take you from zero to your own research.\n\n\n\n\n\n\n\nCourse\nFor you if\n\n\n\n\n1. Getting Started with R\nYou have never used R\n\n\n2. Data Analysis with R\nYou know the basics and want to analyse your own data\n\n\n3. Research with R\nYou want to see whole projects with real data in your field\n\n\n4. Statistics with R\nYou want to understand the statistics behind your analysis, from p-values to survival analysis",
     "crumbs": [
       "Course Overview"
     ]
