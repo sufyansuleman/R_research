@@ -608,16 +608,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 
 </main> <!-- /main -->
-<script data-goatcounter="https://easy-r.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>
 <script>
-  // Footer visitor count: homepage visits to this course.
+  // Count /R_research/index.html as the same page as /R_research/.
+  window.goatcounter = {
+    path: function (p) { return p.replace(/index\.html$/, ""); }
+  };
+</script>
+<script data-goatcounter="https://researchwithr.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>
+<script>
+  // Visitor count in the footer of the landing page.
+  // All pages are counted, but only the landing page shows the number.
   // Waits for the page: Quarto places this script before the footer.
   document.addEventListener("DOMContentLoaded", function () {
     var el = document.getElementById("visitor-count");
-    if (!el) return;
-    fetch("https://easy-r.goatcounter.com/counter/" + encodeURIComponent("/R_research/") + ".json")
+    var home = "/R_research/";
+    if (!el || location.pathname.replace(/index\.html$/, "") !== home) return;
+    fetch("https://researchwithr.goatcounter.com/counter/" + encodeURIComponent(home) + ".json")
       .then(function (r) {
-        if (!r.ok) throw new Error("HTTP " + r.status);
+        // GoatCounter answers 404 with a count of 0 before the first visit.
+        if (!r.ok && r.status !== 404) throw new Error("HTTP " + r.status);
         return r.json();
       })
       .then(function (d) {

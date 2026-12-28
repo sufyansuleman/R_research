@@ -1426,7 +1426,7 @@
     "href": "appendix/license.html",
     "title": "Appendix A — License",
     "section": "",
-    "text": "This course is free to use under the Creative Commons Attribution 4.0 International License (CC BY 4.0).\nYou may share it, change it and use it in your own teaching. You must give credit to the authors, link to the license, and say if you made changes.\nThis is how you can cite it.\n\nSuleman, S., & Ullah, A. (2026). Research with R. https://sufyansuleman.github.io/R_research/\n\nThe license covers the text and the code. The data has its own terms, which you find at the end of each case study.",
+    "text": "This course is free to use under the Creative Commons Attribution 4.0 International License (CC BY 4.0).\nYou may share it, change it and use it in your own teaching. You must give credit to the authors, link to the license, and say if you made changes.\nThis is how you can cite it.\n\nSuleman, S., & Ullah, A. (2026). Research with R: Case studies with real data from biology and health. Zenodo. https://doi.org/10.5281/zenodo.25730078\n\nThe license covers the text and the code. The data has its own terms, which you find at the end of each case study.",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>A</span>  <span class='chapter-title'>License</span>"
