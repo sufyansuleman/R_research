@@ -50,6 +50,8 @@ Two more pages, [Plan Your Project](programme/plan-your-project.qmd) and
 
 3. Install [Quarto](https://quarto.org/docs/get-started/), then run `quarto preview` for a live preview or `quarto render`
    to build the site in `_book/`.
+4. After you change a case study, render it and commit its folder in `_freeze/` too. The website build uses these saved results. It doesn't
+   install DESeq2, so it fails if the saved results for the gene expression page are out of date.
 
 ## Project Structure
 

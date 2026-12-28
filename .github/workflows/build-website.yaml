@@ -45,7 +45,6 @@ jobs:
             any::gapminder
             any::vegan
             any::lme4
-            bioc::DESeq2
 
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2
