@@ -1,5 +1,7 @@
 # Research with R
 
+[![DOI](https://zenodo.org/badge/github/1515577259.svg)](https://doi.org/10.5281/zenodo.25730078)
+
 **Case studies with real data from biology and health**
 
 A free Quarto book for master's students, PhD students and other researchers in biology and health. It has 12 small projects with
@@ -90,13 +92,16 @@ This work is licensed under a
 
 ## Citation
 
-> Suleman, S., & Ullah, A. (2026). *Research with R*. <https://sufyansuleman.github.io/R_research/>
+> Suleman, S., & Ullah, A. (2026). *Research with R: Case studies with real data from biology and health*. Zenodo.
+> <https://doi.org/10.5281/zenodo.25730078>
 
 ```bibtex
 @misc{suleman_research_with_r,
   author = {Suleman, Sufyan and Ullah, Asmat},
-  title  = {Research with R},
+  title  = {Research with R: Case studies with real data from biology and health},
   year   = {2026},
-  url    = {https://sufyansuleman.github.io/R_research/}
+  publisher = {Zenodo},
+  doi    = {10.5281/zenodo.25730078},
+  url    = {https://doi.org/10.5281/zenodo.25730078}
 }
 ```

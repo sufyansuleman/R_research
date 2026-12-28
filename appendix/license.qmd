@@ -6,6 +6,7 @@ You may share it, change it and use it in your own teaching. You must give credi
 
 This is how you can cite it.
 
-> Suleman, S., & Ullah, A. (2026). *Research with R*. <https://sufyansuleman.github.io/R_research/>
+> Suleman, S., & Ullah, A. (2026). *Research with R: Case studies with real data from biology and health*. Zenodo.
+> <https://doi.org/10.5281/zenodo.25730078>
 
 The license covers the text and the code. The data has its own terms, which you find at the end of each case study.
