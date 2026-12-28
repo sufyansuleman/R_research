@@ -307,8 +307,16 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#data-in-the-case-studies" id="toc-data-in-the-case-studies" class="nav-link active" data-scroll-target="#data-in-the-case-studies"><span class="header-section-number">D.1</span> Data in the Case Studies</a></li>
+  <li><a href="#r-packages" id="toc-r-packages" class="nav-link" data-scroll-target="#r-packages"><span class="header-section-number">D.2</span> R Packages</a></li>
+  <li><a href="#to-read-more" id="toc-to-read-more" class="nav-link" data-scroll-target="#to-read-more"><span class="header-section-number">D.3</span> To Read More</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -332,23 +340,46 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<ol type="1">
-<li><p><strong>R Core Team</strong>. (2023). <em>R: A language and environment for statistical computing</em>. R Foundation for Statistical Computing. <a href="https://www.R-project.org/" class="uri">https://www.R-project.org/</a>.</p></li>
-<li><p><strong>Wickham, H., Çetinkaya-Rundel, M., &amp; Grolemund, G.</strong> (2023). <em>R for Data Science</em>. 2nd edition. O’Reilly Media. <a href="https://r4ds.hadley.nz" class="uri">https://r4ds.hadley.nz</a>.</p></li>
-<li><p><strong>Chang, W.</strong> (2018). <em>R Graphics Cookbook: Practical Recipes for Visualizing Data</em>. O’Reilly Media. <a href="https://r-graphics.org/" class="uri">https://r-graphics.org/</a>.</p></li>
-<li><p><strong>RStudio Team</strong>. (2023). <em>RStudio: Integrated Development Environment for R</em>. RStudio, PBC. <a href="http://www.rstudio.com/" class="uri">http://www.rstudio.com/</a>.</p></li>
-<li><p><strong>Wickham, H.</strong> (2016). <em>ggplot2: Elegant Graphics for Data Analysis</em>. Springer-Verlag New York. <a href="https://ggplot2-book.org/" class="uri">https://ggplot2-book.org/</a>.</p></li>
-<li><p><strong>Wickham, H.</strong> (2017). <em>readr: Read Rectangular Text Data</em>. R package version 1.3.1. <a href="https://CRAN.R-project.org/package=readr" class="uri">https://CRAN.R-project.org/package=readr</a>.</p></li>
-<li><p><strong>Gorman, K. B., Williams, T. D., &amp; Fraser, W. R.</strong> (2014). <em>Ecological sexual dimorphism and environmental variability within a community of Antarctic penguins (genus Pygoscelis)</em>. PLoS ONE, 9(3), e90081. (Source of the penguin data).</p></li>
-<li><p><strong>Horst, A. M., Hill, A. P., &amp; Gorman, K. B.</strong> (2020). <em>palmerpenguins: Palmer Archipelago (Antarctica) penguin data</em>. R package. <a href="https://doi.org/10.5281/zenodo.3960218" class="uri">https://doi.org/10.5281/zenodo.3960218</a>.</p></li>
-<li><p><strong>Matloff, N.</strong> (2011). <em>The Art of R Programming: A Tour of Statistical Software Design</em>. No Starch Press. <a href="https://nostarch.com/artofr.htm" class="uri">https://nostarch.com/artofr.htm</a>.</p></li>
-<li><p><strong>Teetor, P.</strong> (2011). <em>R Cookbook: Proven Recipes for Data Analysis, Statistics, and Graphics</em>. O’Reilly Media.</p></li>
-<li><p><strong>Stack Overflow - R Tag</strong>. Community-based Q&amp;A for R programming. <a href="https://stackoverflow.com/questions/tagged/r" class="uri">https://stackoverflow.com/questions/tagged/r</a>.</p></li>
-<li><p><strong>CRAN (Comprehensive R Archive Network)</strong>. Source for R packages and documentation. <a href="https://cran.r-project.org/" class="uri">https://cran.r-project.org/</a>.</p></li>
-<li><p><strong>Broman, K. W., &amp; Woo, K. H.</strong> (2018). <em>Data Organization in Spreadsheets</em>. The American Statistician, 72(1), 2-10. <a href="https://doi.org/10.1080/00031305.2017.1375989" class="uri">https://doi.org/10.1080/00031305.2017.1375989</a>.</p></li>
-</ol>
+<section id="data-in-the-case-studies" class="level2" data-number="D.1">
+<h2 data-number="D.1" class="anchored" data-anchor-id="data-in-the-case-studies"><span class="header-section-number">D.1</span> Data in the Case Studies</h2>
+<ul>
+<li><strong>Clinical Trial.</strong> Medical Research Council (1948). <em>Streptomycin treatment of pulmonary tuberculosis</em>. BMJ, 2(4582), 769-782. <a href="https://doi.org/10.1136/bmj.2.4582.769" class="uri">https://doi.org/10.1136/bmj.2.4582.769</a>. From the R package <code>medicaldata</code>.</li>
+<li><strong>Global Health.</strong> Bryan, J. (2025). <em>gapminder: Data from Gapminder</em>. R package. <a href="https://doi.org/10.5281/zenodo.594018" class="uri">https://doi.org/10.5281/zenodo.594018</a>.</li>
+<li><strong>Infectious Disease.</strong> World Health Organization. <em>Estimates of tuberculosis burden, 2000 to 2024</em>. Downloaded on 28 December 2026. <a href="https://extranet.who.int/tme/generateCSV.asp?ds=estimates" class="uri">https://extranet.who.int/tme/generateCSV.asp?ds=estimates</a>.</li>
+<li><strong>Cancer Research.</strong> Moertel, C. G., Fleming, T. R., Macdonald, J. S., et al.&nbsp;(1990). <em>Levamisole and fluorouracil for adjuvant therapy of resected colon carcinoma</em>. New England Journal of Medicine, 322(6), 352-358. <a href="https://doi.org/10.1056/NEJM199002083220602" class="uri">https://doi.org/10.1056/NEJM199002083220602</a>. From the R package <code>survival</code>.</li>
+<li><strong>Epidemiology.</strong> Centers for Disease Control and Prevention, National Center for Health Statistics. <em>National Health and Nutrition Examination Survey 2017 to 2018</em>. <a href="https://wwwn.cdc.gov/nchs/nhanes/" class="uri">https://wwwn.cdc.gov/nchs/nhanes/</a>.</li>
+<li><strong>Environmental Health.</strong> Chambers, J. M., Cleveland, W. S., Kleiner, B., &amp; Tukey, P. A. (1983). <em>Graphical Methods for Data Analysis</em>. Wadsworth. The data <code>airquality</code> comes with R.</li>
+<li><strong>Plant Science.</strong> Venables, W. N., &amp; Ripley, B. D. (2002). <em>Modern Applied Statistics with S</em>. 4th edition. Springer. <a href="https://doi.org/10.1007/978-0-387-21706-2" class="uri">https://doi.org/10.1007/978-0-387-21706-2</a>. The data <code>npk</code> comes with R.</li>
+<li><strong>Ecology.</strong> Jongman, R. H. G., ter Braak, C. J. F., &amp; van Tongeren, O. F. R. (1995). <em>Data Analysis in Community and Landscape Ecology</em>. Cambridge University Press (first published in 1987). <a href="https://doi.org/10.1017/CBO9780511525575" class="uri">https://doi.org/10.1017/CBO9780511525575</a>. From the R package <code>vegan</code>.</li>
+<li><strong>Neuroscience.</strong> Belenky, G., Wesensten, N. J., Thorne, D. R., et al.&nbsp;(2003). <em>Patterns of performance degradation and restoration during sleep restriction and subsequent recovery: a sleep dose-response study</em>. Journal of Sleep Research, 12(1), 1-12. <a href="https://doi.org/10.1046/j.1365-2869.2003.00337.x" class="uri">https://doi.org/10.1046/j.1365-2869.2003.00337.x</a>. From the R package <code>lme4</code>.</li>
+<li><strong>Laboratory.</strong> Davidian, M., &amp; Giltinan, D. M. (1995). <em>Nonlinear Models for Repeated Measurement Data</em>. Chapman &amp; Hall. The data <code>DNase</code> comes with R.</li>
+<li><strong>Genetics.</strong> Sakaue, S., Kanai, M., Tanigawa, Y., et al.&nbsp;(2021). <em>A cross-population atlas of genetic associations for 220 human phenotypes</em>. Nature Genetics, 53(10), 1415-1424. <a href="https://doi.org/10.1038/s41588-021-00931-x" class="uri">https://doi.org/10.1038/s41588-021-00931-x</a>.</li>
+<li><strong>Gene Expression.</strong> Himes, B. E., Jiang, X., Wagner, P., et al.&nbsp;(2014). <em>RNA-Seq transcriptome profiling identifies CRISPLD2 as a glucocorticoid responsive gene that modulates cytokine function in airway smooth muscle cells</em>. PLoS ONE, 9(6), e99625. <a href="https://doi.org/10.1371/journal.pone.0099625" class="uri">https://doi.org/10.1371/journal.pone.0099625</a>. From the Bioconductor package <code>airway</code>.</li>
+</ul>
+</section>
+<section id="r-packages" class="level2" data-number="D.2">
+<h2 data-number="D.2" class="anchored" data-anchor-id="r-packages"><span class="header-section-number">D.2</span> R Packages</h2>
+<p>Cite R and the most important packages in your paper. <code>citation("survival")</code> shows how to cite a package, and <code>citation()</code> shows how to cite R.</p>
+<ul>
+<li><strong>R.</strong> R Core Team. <em>R: A language and environment for statistical computing</em>. R Foundation for Statistical Computing. <a href="https://www.R-project.org/" class="uri">https://www.R-project.org/</a>.</li>
+<li><strong>tidyverse.</strong> Wickham, H., Averick, M., Bryan, J., et al.&nbsp;(2019). <em>Welcome to the tidyverse</em>. Journal of Open Source Software, 4(43), 1686. <a href="https://doi.org/10.21105/joss.01686" class="uri">https://doi.org/10.21105/joss.01686</a>.</li>
+<li><strong>survival.</strong> Therneau, T. <em>A Package for Survival Analysis in R</em>. <a href="https://CRAN.R-project.org/package=survival" class="uri">https://CRAN.R-project.org/package=survival</a>.</li>
+<li><strong>survey.</strong> Lumley, T. (2004). <em>Analysis of complex survey samples</em>. Journal of Statistical Software, 9(8). <a href="https://doi.org/10.18637/jss.v009.i08" class="uri">https://doi.org/10.18637/jss.v009.i08</a>.</li>
+<li><strong>gtsummary.</strong> Sjoberg, D. D., Whiting, K., Curry, M., et al.&nbsp;(2021). <em>Reproducible summary tables with the gtsummary package</em>. The R Journal, 13(1), 570. <a href="https://doi.org/10.32614/RJ-2021-053" class="uri">https://doi.org/10.32614/RJ-2021-053</a>.</li>
+<li><strong>vegan.</strong> Oksanen, J., Simpson, G., Blanchet, F., et al.&nbsp;<em>vegan: Community Ecology Package</em>. <a href="https://vegandevs.github.io/vegan/" class="uri">https://vegandevs.github.io/vegan/</a>.</li>
+<li><strong>lme4.</strong> Bates, D., Mächler, M., Bolker, B., &amp; Walker, S. (2015). <em>Fitting linear mixed-effects models using lme4</em>. Journal of Statistical Software, 67(1). <a href="https://doi.org/10.18637/jss.v067.i01" class="uri">https://doi.org/10.18637/jss.v067.i01</a>.</li>
+<li><strong>DESeq2.</strong> Love, M. I., Huber, W., &amp; Anders, S. (2014). <em>Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2</em>. Genome Biology, 15(12), 550. <a href="https://doi.org/10.1186/s13059-014-0550-8" class="uri">https://doi.org/10.1186/s13059-014-0550-8</a>.</li>
+</ul>
+</section>
+<section id="to-read-more" class="level2" data-number="D.3">
+<h2 data-number="D.3" class="anchored" data-anchor-id="to-read-more"><span class="header-section-number">D.3</span> To Read More</h2>
+<ul>
+<li><strong>Wickham, H., Çetinkaya-Rundel, M., &amp; Grolemund, G.</strong> (2023). <em>R for Data Science</em>. 2nd edition. O’Reilly Media. Free at <a href="https://r4ds.hadley.nz" class="uri">https://r4ds.hadley.nz</a>.</li>
+<li><strong>Wickham, H.</strong> (2016). <em>ggplot2: Elegant Graphics for Data Analysis</em>. Springer. Free at <a href="https://ggplot2-book.org/" class="uri">https://ggplot2-book.org/</a>.</li>
+</ul>
 
 
+</section>
 
 </main> <!-- /main -->
 <script data-goatcounter="https://easy-r.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>

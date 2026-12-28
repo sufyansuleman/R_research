@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -312,12 +347,17 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#could-not-find-function-..." id="toc-could-not-find-function-..." class="nav-link active" data-scroll-target="#could-not-find-function-..."><span class="header-section-number">C.1</span> <code>could not find function "..."</code></a></li>
-  <li><a href="#object-...-not-found" id="toc-object-...-not-found" class="nav-link" data-scroll-target="#object-...-not-found"><span class="header-section-number">C.2</span> <code>object '...' not found</code></a></li>
-  <li><a href="#mismatched-quotes-parentheses-or-brackets" id="toc-mismatched-quotes-parentheses-or-brackets" class="nav-link" data-scroll-target="#mismatched-quotes-parentheses-or-brackets"><span class="header-section-number">C.3</span> Mismatched quotes, parentheses, or brackets</a></li>
-  <li><a href="#package-not-found-before-library" id="toc-package-not-found-before-library" class="nav-link" data-scroll-target="#package-not-found-before-library"><span class="header-section-number">C.4</span> <code>package not found</code> before <code>library()</code></a></li>
-  <li><a href="#working-directory-and-file-path-issues" id="toc-working-directory-and-file-path-issues" class="nav-link" data-scroll-target="#working-directory-and-file-path-issues"><span class="header-section-number">C.5</span> Working directory and file path issues</a></li>
-  <li><a href="#still-stuck" id="toc-still-stuck" class="nav-link" data-scroll-target="#still-stuck"><span class="header-section-number">C.6</span> Still stuck?</a></li>
+  <li><a href="#object-...-not-found" id="toc-object-...-not-found" class="nav-link active" data-scroll-target="#object-...-not-found"><span class="header-section-number">C.1</span> <code>object '...' not found</code></a></li>
+  <li><a href="#could-not-find-function-..." id="toc-could-not-find-function-..." class="nav-link" data-scroll-target="#could-not-find-function-..."><span class="header-section-number">C.2</span> <code>could not find function "..."</code></a></li>
+  <li><a href="#there-is-no-package-called-..." id="toc-there-is-no-package-called-..." class="nav-link" data-scroll-target="#there-is-no-package-called-..."><span class="header-section-number">C.3</span> <code>there is no package called '...'</code></a></li>
+  <li><a href="#a-function-i-know-suddenly-gives-a-strange-error" id="toc-a-function-i-know-suddenly-gives-a-strange-error" class="nav-link" data-scroll-target="#a-function-i-know-suddenly-gives-a-strange-error"><span class="header-section-number">C.4</span> A Function I Know Suddenly Gives a Strange Error</a></li>
+  <li><a href="#we-detected-a-named-input" id="toc-we-detected-a-named-input" class="nav-link" data-scroll-target="#we-detected-a-named-input"><span class="header-section-number">C.5</span> <code>We detected a named input</code></a></li>
+  <li><a href="#cannot-open-the-connection" id="toc-cannot-open-the-connection" class="nav-link" data-scroll-target="#cannot-open-the-connection"><span class="header-section-number">C.6</span> <code>cannot open the connection</code></a></li>
+  <li><a href="#does-not-exist-in-current-working-directory" id="toc-does-not-exist-in-current-working-directory" class="nav-link" data-scroll-target="#does-not-exist-in-current-working-directory"><span class="header-section-number">C.7</span> <code>does not exist in current working directory</code></a></li>
+  <li><a href="#my-mean-is-na" id="toc-my-mean-is-na" class="nav-link" data-scroll-target="#my-mean-is-na"><span class="header-section-number">C.8</span> My Mean Is <code>NA</code></a></li>
+  <li><a href="#the-console-shows-and-nothing-happens" id="toc-the-console-shows-and-nothing-happens" class="nav-link" data-scroll-target="#the-console-shows-and-nothing-happens"><span class="header-section-number">C.9</span> The Console Shows <code>+</code> and Nothing Happens</a></li>
+  <li><a href="#my-numbers-are-not-the-same-as-on-the-page" id="toc-my-numbers-are-not-the-same-as-on-the-page" class="nav-link" data-scroll-target="#my-numbers-are-not-the-same-as-on-the-page"><span class="header-section-number">C.10</span> My Numbers Are Not the Same as on the Page</a></li>
+  <li><a href="#still-stuck" id="toc-still-stuck" class="nav-link" data-scroll-target="#still-stuck"><span class="header-section-number">C.11</span> Still Stuck?</a></li>
   </ul>
 </nav>
     </div>
@@ -343,73 +383,107 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Errors are a normal part of writing R code. Even experienced programmers see them every day. This page collects the errors and issues that beginners run into most often, with tips for fixing them yourself.</p>
+<p>Everyone gets errors in R, also after many years. Here are the ones you are most likely to meet in the case studies.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>General advice
+<span class="screen-reader-only">Tip</span>Try this first
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Read error messages from the top down, and look for the <strong>last</strong> line first. It usually summarises the problem. Then check whether you can find the line of code mentioned in the error. If you’re stuck, search for the exact error message online (e.g.&nbsp;on Stack Overflow), or check the <a href="../appendix/glossary.html">Glossary</a> for unfamiliar terms.</p>
+<ol type="1">
+<li>Read the <strong>last</strong> lines of the error. They usually say what is wrong.</li>
+<li>Choose <strong>Session</strong>, <strong>Restart R</strong> and run the page from the top. This helps very often, because many errors come from a step you skipped.</li>
+<li>Compare your code with the page. Look for a missing comma, bracket or <code>%&gt;%</code>.</li>
+</ol>
 </div>
 </div>
-<section id="could-not-find-function-..." class="level2" data-number="C.1">
-<h2 data-number="C.1" class="anchored" data-anchor-id="could-not-find-function-..."><span class="header-section-number">C.1</span> <code>could not find function "..."</code></h2>
-<p><strong>What it means.</strong> R doesn’t recognise the function name you typed.</p>
-<p><strong>Common causes</strong></p>
+<section id="object-...-not-found" class="level2" data-number="C.1">
+<h2 data-number="C.1" class="anchored" data-anchor-id="object-...-not-found"><span class="header-section-number">C.1</span> <code>object '...' not found</code></h2>
+<p>R doesn’t know the name you used.</p>
 <ul>
-<li><strong>Typo in the function name.</strong> R is case-sensitive, so <code>Read_csv()</code> is not the same as <code>read_csv()</code>.</li>
-<li><strong>The package isn’t loaded yet.</strong> Functions like <code>read_csv()</code> (from <code>readr</code>) or <code>ggplot()</code> (from <code>ggplot2</code>) only become available after you run <code>library(readr)</code> or <code>library(ggplot2)</code>. See <a href="https://sufyansuleman.github.io/R_basic/sessions/packages-libraries.html">Packages and Getting Help</a>.</li>
-<li><strong>The package isn’t installed.</strong> If <code>library(packageName)</code> itself gives an error like <code>there is no package called 'packageName'</code>, you need to run <code>install.packages("packageName")</code> first.</li>
+<li><strong>You skipped a step.</strong> Each step uses what the step before made. Run all the code from the top of the page.</li>
+<li><strong>You wrote the name in another way.</strong> <code>Patients</code> and <code>patients</code> are two different names in R.</li>
+<li><strong>The column has another name.</strong> If you see “In argument”, R is looking for a column. Use <code>glimpse()</code> to see the names.</li>
 </ul>
 </section>
-<section id="object-...-not-found" class="level2" data-number="C.2">
-<h2 data-number="C.2" class="anchored" data-anchor-id="object-...-not-found"><span class="header-section-number">C.2</span> <code>object '...' not found</code></h2>
-<p><strong>What it means.</strong> R doesn’t recognise the variable (object) name you used.</p>
-<p><strong>Common causes</strong></p>
+<section id="could-not-find-function-..." class="level2" data-number="C.2">
+<h2 data-number="C.2" class="anchored" data-anchor-id="could-not-find-function-..."><span class="header-section-number">C.2</span> <code>could not find function "..."</code></h2>
 <ul>
-<li><strong>Typo or different capitalisation.</strong> <code>my_data</code> and <code>My_Data</code> are different objects in R. See the “Common Mistakes” box in <a href="https://sufyansuleman.github.io/R_basic/sessions/basic-syntax.html">Basic R Syntax and Operations</a>.</li>
-<li><strong>The object hasn’t been created yet (or the chunk wasn’t run).</strong> In Quarto documents, code chunks must be run in order. If you skipped an earlier chunk, objects it created won’t exist yet.</li>
-<li><strong>The object was removed.</strong> If you ran <code>rm(my_data)</code> or <code>my_data &lt;- NULL</code>, the object (or its contents) is gone and needs to be recreated.</li>
+<li><strong>The package isn’t loaded.</strong> Run the <code>library()</code> lines at the top of the case study. You must do it again each time you start R.</li>
+<li><strong>The name is wrong.</strong> <code>Read_csv()</code> is not the same as <code>read_csv()</code>.</li>
 </ul>
 </section>
-<section id="mismatched-quotes-parentheses-or-brackets" class="level2" data-number="C.3">
-<h2 data-number="C.3" class="anchored" data-anchor-id="mismatched-quotes-parentheses-or-brackets"><span class="header-section-number">C.3</span> Mismatched quotes, parentheses, or brackets</h2>
-<p><strong>What it means.</strong> R is still waiting for you to “close” something you opened. This is often shown as a <code>+</code> prompt in the console instead of the usual <code>&gt;</code>, or an error like <code>unexpected end of input</code> or <code>unexpected ')'</code>.</p>
-<p><strong>Common causes and fixes</strong></p>
+<section id="there-is-no-package-called-..." class="level2" data-number="C.3">
+<h2 data-number="C.3" class="anchored" data-anchor-id="there-is-no-package-called-..."><span class="header-section-number">C.3</span> <code>there is no package called '...'</code></h2>
+<p>The package isn’t installed on your computer. Install it once, and then <code>library()</code> works. See <a href="https://sufyansuleman.github.io/R_basic/sessions/packages-libraries.html">Packages and Getting Help</a>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"medicaldata"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>DESeq2 is different, because it is not on CRAN.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"BiocManager"</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>BiocManager<span class="sc">::</span><span class="fu">install</span>(<span class="st">"DESeq2"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="a-function-i-know-suddenly-gives-a-strange-error" class="level2" data-number="C.4">
+<h2 data-number="C.4" class="anchored" data-anchor-id="a-function-i-know-suddenly-gives-a-strange-error"><span class="header-section-number">C.4</span> A Function I Know Suddenly Gives a Strange Error</h2>
+<p>Two packages can have a function with the same name, and R uses the package you loaded <strong>last</strong>. These errors are typical.</p>
 <ul>
-<li><strong>Count your brackets.</strong> Every <code>(</code>, <code>[</code>, and <code>{</code> needs a matching <code>)</code>, <code>]</code>, or <code>}</code>. RStudio highlights matching brackets when your cursor is next to one. Use this to spot the mismatch.</li>
-<li><strong>Check your quotes.</strong> A string must start and end with the same type of quote (<code>"..."</code> or <code>'...'</code>). A stray <code>"</code> partway through your code will make R think the string continues onto the next line.</li>
-<li><strong>Stuck at a <code>+</code> prompt?</strong> Press <code>Esc</code> in the console to cancel the incomplete command, then fix and re-run it.</li>
+<li><code>unused argument</code> when you use <code>select()</code>, after you loaded the package <code>MASS</code></li>
+<li><code>Argument 'x' is not a vector: list</code> when you use <code>count()</code>, after you loaded DESeq2</li>
 </ul>
+<p>Restart R and load <code>tidyverse</code> last. You can also say which package you mean, for example <code>dplyr::select()</code> or <code>dplyr::count()</code>.</p>
 </section>
-<section id="package-not-found-before-library" class="level2" data-number="C.4">
-<h2 data-number="C.4" class="anchored" data-anchor-id="package-not-found-before-library"><span class="header-section-number">C.4</span> <code>package not found</code> before <code>library()</code></h2>
-<p><strong>What it means.</strong> You tried to <code>library(packageName)</code> a package that hasn’t been installed on this computer yet.</p>
-<p><strong>Fix.</strong> Run <code>install.packages("packageName")</code> once (it needs an internet connection), then <code>library(packageName)</code> will work for the rest of this session and every future session. See <a href="https://sufyansuleman.github.io/R_basic/sessions/packages-libraries.html">Packages and Getting Help</a>.</p>
+<section id="we-detected-a-named-input" class="level2" data-number="C.5">
+<h2 data-number="C.5" class="anchored" data-anchor-id="we-detected-a-named-input"><span class="header-section-number">C.5</span> <code>We detected a named input</code></h2>
+<p>You wrote one <code>=</code> inside <code>filter()</code>. Use two.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>patients <span class="sc">%&gt;%</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(sex <span class="sc">==</span> <span class="st">"Female"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="working-directory-and-file-path-issues" class="level2" data-number="C.5">
-<h2 data-number="C.5" class="anchored" data-anchor-id="working-directory-and-file-path-issues"><span class="header-section-number">C.5</span> Working directory and file path issues</h2>
-<p><strong>What it means.</strong> <code>read_csv()</code> (or another import function) gives an error like <code>cannot open file</code> or <code>No such file or directory</code>.</p>
-<p><strong>Common causes and fixes</strong></p>
+<section id="cannot-open-the-connection" class="level2" data-number="C.6">
+<h2 data-number="C.6" class="anchored" data-anchor-id="cannot-open-the-connection"><span class="header-section-number">C.6</span> <code>cannot open the connection</code></h2>
+<p>R can’t read the file from the website.</p>
+<ul>
+<li>Check that you are online.</li>
+<li>Copy the address from the page again. One wrong letter is enough to give this error.</li>
+<li>Some hospitals and companies block downloads in R. Open the address in your browser, save the file in your <code>data</code> folder and read it from there.</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>tb_raw <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/tb_estimates.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="does-not-exist-in-current-working-directory" class="level2" data-number="C.7">
+<h2 data-number="C.7" class="anchored" data-anchor-id="does-not-exist-in-current-working-directory"><span class="header-section-number">C.7</span> <code>does not exist in current working directory</code></h2>
+<p>R looks for your file in another folder.</p>
 <ul>
 <li><strong>Open your project first.</strong> Double-click the <code>.Rproj</code> file, so R starts in the right folder. See <a href="https://sufyansuleman.github.io/R_basic/sessions/projects-quarto.html">Projects and Quarto</a>.</li>
-<li><strong>Check your working directory</strong> with <code>getwd()</code>. Relative paths (like <code>"data/cells.csv"</code>) are interpreted relative to this folder.</li>
-<li><strong>Check the path is relative to the right place.</strong> If your file is in <code>data/</code> but your script is in <code>sessions/</code>, you may need <code>"../data/cells.csv"</code> (the <code>../</code> means “go up one folder first”). See <a href="https://sufyansuleman.github.io/R_basic/sessions/basic-import.html#tell-r-where-the-file-is">Basic Data Import</a>.</li>
-<li><strong>Check the file extension and spelling.</strong> Windows sometimes hides file extensions, so a file you think is named <code>data.csv</code> might actually be <code>data.csv.txt</code>.</li>
-<li><strong>Avoid OneDrive/cloud-synced folders if possible.</strong> These can occasionally cause file-locking issues that produce confusing errors.</li>
+<li><strong>Look at the folder in the message.</strong> Is your file there? <code>getwd()</code> shows the same folder.</li>
+<li><strong>Check the name.</strong> Windows can hide the end of a file name, so <code>data.csv</code> may be <code>data.csv.txt</code>. See <a href="https://sufyansuleman.github.io/R_basic/sessions/basic-import.html#tell-r-where-the-file-is">Basic Data Import</a>.</li>
 </ul>
 </section>
-<section id="still-stuck" class="level2" data-number="C.6">
-<h2 data-number="C.6" class="anchored" data-anchor-id="still-stuck"><span class="header-section-number">C.6</span> Still stuck?</h2>
+<section id="my-mean-is-na" class="level2" data-number="C.8">
+<h2 data-number="C.8" class="anchored" data-anchor-id="my-mean-is-na"><span class="header-section-number">C.8</span> My Mean Is <code>NA</code></h2>
+<p>At least one value is missing. Count the missing values first, and then leave them out.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>airquality <span class="sc">%&gt;%</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">missing =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(Ozone)), <span class="at">mean_ozone =</span> <span class="fu">mean</span>(Ozone, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="the-console-shows-and-nothing-happens" class="level2" data-number="C.9">
+<h2 data-number="C.9" class="anchored" data-anchor-id="the-console-shows-and-nothing-happens"><span class="header-section-number">C.9</span> The Console Shows <code>+</code> and Nothing Happens</h2>
+<p>R is waiting for more code, because a bracket or a quote is not closed. Press <strong>Esc</strong>, find the missing <code>)</code> or <code>"</code>, and run the code again.</p>
+</section>
+<section id="my-numbers-are-not-the-same-as-on-the-page" class="level2" data-number="C.10">
+<h2 data-number="C.10" class="anchored" data-anchor-id="my-numbers-are-not-the-same-as-on-the-page"><span class="header-section-number">C.10</span> My Numbers Are Not the Same as on the Page</h2>
 <ul>
-<li>Use <code>?functionName</code> or <code>help(functionName)</code> to check a function’s arguments. See <a href="https://sufyansuleman.github.io/R_basic/sessions/packages-libraries.html#read-a-help-page">Packages and Getting Help</a>.</li>
-<li>Search for the exact error message on <a href="https://stackoverflow.com/questions/tagged/r">Stack Overflow</a> or the <a href="https://forum.posit.co/">Posit Community</a>.</li>
-<li>Take a break! A surprising number of bugs become obvious after stepping away for a few minutes.</li>
+<li>Small differences in the last digit can come from another version of R or a package.</li>
+<li>Large differences usually come from a step you skipped or ran twice. Restart R and run the page from the top.</li>
+<li>If you read the newest file from the WHO in the <a href="../case-studies/tuberculosis.html">tuberculosis</a> case study, the numbers change every year.</li>
+</ul>
+</section>
+<section id="still-stuck" class="level2" data-number="C.11">
+<h2 data-number="C.11" class="anchored" data-anchor-id="still-stuck"><span class="header-section-number">C.11</span> Still Stuck?</h2>
+<ul>
+<li>Open the help page of a function with a question mark, for example <code>?left_join</code>. See <a href="https://sufyansuleman.github.io/R_basic/sessions/packages-libraries.html#read-a-help-page">Read a Help Page</a>.</li>
+<li>Search for the error message on <a href="https://stackoverflow.com/questions/tagged/r">Stack Overflow</a> or in the <a href="https://forum.posit.co/">Posit Community</a>. Leave out your own file names, and never post data about people.</li>
+<li>Look up new words in the <a href="../appendix/glossary.html">Glossary</a>.</li>
+<li>Take a break. Many errors are easy to see ten minutes later.</li>
 </ul>
 
 
