@@ -102,6 +102,14 @@ ggplot(peas_long, aes(x = used, y = yield_kg)) +
   theme_classic()
 ```
 
+Save the figure in your `results` folder. `ggsave()` takes the last plot you made.
+
+```{r}
+#| label: save-figure
+#| eval: false
+ggsave("results/peas.png", width = 7, height = 3.6, dpi = 300)
+```
+
 ## 6. Test and Write
 
 Put all three in one model, together with the block.

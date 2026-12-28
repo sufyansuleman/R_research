@@ -97,6 +97,14 @@ ggplot(sleep_data, aes(x = nights, y = reaction)) +
 
 Almost everyone gets slower, but some much more than others.
 
+Save the figure in your `results` folder. `ggsave()` takes the last plot you made.
+
+```{r}
+#| label: save-figure
+#| eval: false
+ggsave("results/reaction_time.png", width = 7.5, height = 4.6, dpi = 300)
+```
+
 ## 6. Test and Write
 
 We have 144 measurements but only **18 people**. The measurements from one person belong together, so `n` is 18.

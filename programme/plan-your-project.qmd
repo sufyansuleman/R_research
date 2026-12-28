@@ -120,6 +120,8 @@ clean %>%
 
 ```{{r}}
 ggplot(clean, aes())
+
+ggsave("results/figure_1.png", width = 6, height = 4, dpi = 300)
 ```
 
 ## 6. Test and write

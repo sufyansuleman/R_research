@@ -31,22 +31,34 @@ book:
     - programme/before-you-start.qmd
   - part: "Health and Medicine"
     chapters:
-    - case-studies/clinical-trial.qmd
-    - case-studies/global-health.qmd
-    - case-studies/tuberculosis.qmd
-    - case-studies/cancer-survival.qmd
-    - case-studies/epidemiology.qmd
+    - text: "Clinical Trial (Easy)"
+      href: case-studies/clinical-trial.qmd
+    - text: "Global Health (Easy)"
+      href: case-studies/global-health.qmd
+    - text: "Infectious Disease (Easy)"
+      href: case-studies/tuberculosis.qmd
+    - text: "Cancer Research (Medium)"
+      href: case-studies/cancer-survival.qmd
+    - text: "Epidemiology (Hard)"
+      href: case-studies/epidemiology.qmd
   - part: "Environment and Plants"
     chapters:
-    - case-studies/environment.qmd
-    - case-studies/plant-science.qmd
-    - case-studies/ecology.qmd
+    - text: "Environmental Health (Easy)"
+      href: case-studies/environment.qmd
+    - text: "Plant Science (Easy)"
+      href: case-studies/plant-science.qmd
+    - text: "Ecology (Medium)"
+      href: case-studies/ecology.qmd
   - part: "Laboratory, Brain and Genes"
     chapters:
-    - case-studies/neuroscience.qmd
-    - case-studies/laboratory.qmd
-    - case-studies/genetics.qmd
-    - case-studies/gene-expression.qmd
+    - text: "Neuroscience (Easy)"
+      href: case-studies/neuroscience.qmd
+    - text: "Laboratory (Medium)"
+      href: case-studies/laboratory.qmd
+    - text: "Genetics (Medium)"
+      href: case-studies/genetics.qmd
+    - text: "Gene Expression (Hard)"
+      href: case-studies/gene-expression.qmd
   - part: "Your Own Project"
     chapters:
     - programme/plan-your-project.qmd

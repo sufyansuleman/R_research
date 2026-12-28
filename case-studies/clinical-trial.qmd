@@ -149,6 +149,14 @@ All patients in good condition improved, with or without the medicine. The diffe
 poor condition, about half improved with streptomycin and nobody did without it. The groups are small, so be careful with the
 exact numbers.
 
+Save the figure in your `results` folder. `ggsave()` takes the last plot you made.
+
+```{r}
+#| label: save-figure
+#| eval: false
+ggsave("results/streptomycin.png", width = 6, height = 3.6, dpi = 300)
+```
+
 ## 6. Test and Write
 
 We compare two percentages, so we use `prop.test()`. Give it the number who improved and the number of patients in each

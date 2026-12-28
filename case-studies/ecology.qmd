@@ -128,6 +128,14 @@ ggplot(richness, aes(x = use, y = species)) +
 
 With so few sites, always show every point.
 
+Save the figure in your `results` folder. `ggsave()` takes the last plot you made.
+
+```{r}
+#| label: save-figure
+#| eval: false
+ggsave("results/species.png", width = 6, height = 3.6, dpi = 300)
+```
+
 ## 6. Test and Write
 
 We compare the means of four groups, so we use ANOVA and Tukey's test. The site is the unit, so `n` is 20 and not the number of plants.

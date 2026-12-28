@@ -60,6 +60,7 @@ Choose a small file that you understand. A table with 100 rows and 5 columns is 
 -   [ ] I show all the points if there are not too many.
 -   [ ] The axes have titles and units.
 -   [ ] The colors work for people with reduced color vision.
+-   [ ] I saved the figure in `results` with `ggsave()`.
 :::
 
 ::: {.callout-tip collapse="true" title="6. Test and Write"}

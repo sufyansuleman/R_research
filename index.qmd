@@ -27,6 +27,18 @@ This course doesn't teach R from the beginning. If you haven't taken the first t
 You can do them in any order. Choose one that is close to your field, or one with a method you need. If you are not sure, begin with an easy one, such as
 the clinical trial.
 
+### Not Sure Where to Begin? {.unnumbered}
+
+Follow this order. You don't need to do them all. The menu also shows the level of each case study.
+
+| Step | Level | Case studies |
+|---|---|---|
+| 1 | **Easy.** One table and one method | [Clinical trial](case-studies/clinical-trial.qmd), [infectious disease](case-studies/tuberculosis.qmd), [global health](case-studies/global-health.qmd), [environmental health](case-studies/environment.qmd), [plant science](case-studies/plant-science.qmd), [neuroscience](case-studies/neuroscience.qmd) |
+| 2 | **Medium.** More steps, or a method that may be new to you | [Ecology](case-studies/ecology.qmd), [laboratory](case-studies/laboratory.qmd), [cancer research](case-studies/cancer-survival.qmd), [genetics](case-studies/genetics.qmd) |
+| 3 | **Hard.** Several files and many steps | [Gene expression](case-studies/gene-expression.qmd), [epidemiology](case-studies/epidemiology.qmd) |
+
+: {tbl-colwidths="[10,35,55]"}
+
 ### Health and Medicine {.unnumbered}
 
 | Field | Question | What you practise | Level | Time |

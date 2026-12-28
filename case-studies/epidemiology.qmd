@@ -338,6 +338,14 @@ After adjusting, the odds of diabetes are 3.8 times as high with a BMI of 30 or 
 Same as Risk](https://sufyansuleman.github.io/R_analysis/sessions/regression.html#odds-are-not-the-same-as-risk).
 :::
 
+Save the figure in your `results` folder. `ggsave()` takes the last plot you made.
+
+```{r}
+#| label: save-figure
+#| eval: false
+ggsave("results/odds_ratios.png", width = 6.5, height = 2.8, dpi = 300)
+```
+
 ## 10. Use the Survey Weights
 
 How many adults in the USA have diabetes? You may want to take the percentage in our data.

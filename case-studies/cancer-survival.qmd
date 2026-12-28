@@ -141,6 +141,14 @@ summary(curves, times = 5)
 
 Look at the column `survival`. After 5 years 63% were alive with both medicines, and 53% without medicine.
 
+Save the figure in your `results` folder. `ggsave()` takes the last plot you made.
+
+```{r}
+#| label: save-figure
+#| eval: false
+ggsave("results/survival.png", width = 7, height = 4, dpi = 300)
+```
+
 ## 6. Test and Write
 
 **Cox regression** compares the risk of dying between the groups. It gives a **hazard ratio**.

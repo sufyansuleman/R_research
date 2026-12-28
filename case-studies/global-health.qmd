@@ -108,6 +108,14 @@ ggplot(latest, aes(x = income, y = life)) +
 On a **log scale** each step multiplies the income by the same number. This fits here, because 1000 dollars more matters a lot in a poor country and
 very little in a rich one. Try the plot without `scale_x_log10()` and you will see a curve.
 
+Save the figure in your `results` folder. `ggsave()` takes the last plot you made.
+
+```{r}
+#| label: save-figure
+#| eval: false
+ggsave("results/life_expectancy.png", width = 7, height = 4, dpi = 300)
+```
+
 ## 6. Test and Write
 
 Use `log2()` in the model. Then the slope tells you what happens when the income is **twice as high**.

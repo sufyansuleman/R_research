@@ -159,6 +159,14 @@ Indonesia it fell slowly until 2020, and then it went up again.
 
 The bands are wide. Nobody can count all the cases, because many people never see a doctor.
 
+Save the figure in your `results` folder. `ggsave()` takes the last plot you made.
+
+```{r}
+#| label: save-figure
+#| eval: false
+ggsave("results/tuberculosis.png", width = 7, height = 3.8, dpi = 300)
+```
+
 ## 6. Compare and Write
 
 How much did the rate change from 2000 to 2024? Put the two years next to each other with `pivot_wider()`.

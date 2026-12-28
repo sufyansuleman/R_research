@@ -192,6 +192,14 @@ ggplot(plot_data, aes(x = place, y = log_p, color = color_group)) +
 
 The dashed line is the limit of 5 × 10⁻⁸. The y-axis has a log scale, because *APOE* is so much stronger than all the others.
 
+Save the figure in your `results` folder. `ggsave()` takes the last plot you made.
+
+```{r}
+#| label: save-figure
+#| eval: false
+ggsave("results/manhattan_plot.png", width = 8.5, height = 4.2, dpi = 300)
+```
+
 ## 6. Understand and Write
 
 Look at two of the towers.

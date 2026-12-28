@@ -209,6 +209,14 @@ ggplot(results_table, aes(x = log2FoldChange, y = -log10(padj), color = change))
 
 The genes with names are known to respond to steroids, so the experiment worked.
 
+Save the figure in your `results` folder. `ggsave()` takes the last plot you made.
+
+```{r}
+#| label: save-figure
+#| eval: false
+ggsave("results/volcano_plot.png", width = 6.5, height = 4.4, dpi = 300)
+```
+
 > We compared airway muscle cells from four people with and without dexamethasone (DESeq2, adjusted for the person). Among the genes that changed (adjusted p < 0.05), 531 had an
 > estimated activity more than two times higher and 487 less than half. *DUSP1* was 7.7 times higher (95% CI 6.5 to 9.1).
 

@@ -131,6 +131,14 @@ ggplot(standards, aes(x = conc, y = od)) +
 
 The curve goes through the points, so it is a good fit.
 
+Save the figure in your `results` folder. `ggsave()` takes the last plot you made.
+
+```{r}
+#| label: save-figure
+#| eval: false
+ggsave("results/standard_curve.png", width = 5.5, height = 3.6, dpi = 300)
+```
+
 ## 6. Find the Concentrations
 
 We need to go the other way, from OD to concentration. This function does the calculation. You can copy it and use it as it is.

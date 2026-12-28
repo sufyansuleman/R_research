@@ -77,6 +77,14 @@ R looks for your file in another folder.
 -   **Check the name.** Windows can hide the end of a file name, so `data.csv` may be `data.csv.txt`. See [Basic Data
     Import](https://sufyansuleman.github.io/R_basic/sessions/basic-import.html#tell-r-where-the-file-is).
 
+## `Cannot find directory 'results'`
+
+`ggsave()` can't save the figure, because the folder doesn't exist. Make it once in the console, and run `ggsave()` again.
+
+```r
+dir.create("results")
+```
+
 ## My Mean Is `NA`
 
 At least one value is missing. Count the missing values first, and then leave them out.
