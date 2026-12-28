@@ -24,7 +24,7 @@
     "href": "index.html#choose-a-case-study",
     "title": "Research with R",
     "section": "Choose a Case Study",
-    "text": "Choose a Case Study\nYou can do them in any order. Choose one that is close to your field, or one with a method you need. If you are not sure, begin with an easy one, such as the clinical trial.\n\nHealth and Medicine\n\n\n\n\n\n\n\n\n\n\nField\nQuestion\nWhat you practise\nLevel\nTime\n\n\n\n\nClinical trial\nDid streptomycin help patients with tuberculosis?\nCompare two groups with a yes or no result\nEasy\n30 min\n\n\nGlobal health\nDo people live longer in richer countries?\nLog scale, linear regression and confounding\nEasy\n30 min\n\n\nInfectious disease\nAre there fewer new cases of tuberculosis in the world?\nRates, countries and changes over time\nEasy\n30 min\n\n\nCancer research\nDo patients live longer with medicine after the operation?\nKaplan-Meier curves and Cox regression\nMedium\n45 min\n\n\nEpidemiology\nDo adults with obesity have diabetes more often?\nJoin files, make a Table 1, logistic regression, survey weights\nHard\n90 min\n\n\n\n\n\nEnvironment and Plants\n\n\n\n\n\n\n\n\n\n\nField\nQuestion\nWhat you practise\nLevel\nTime\n\n\n\n\nEnvironmental health\nIs there more ozone in the air on hot days?\nMissing values and adjustment\nEasy\n30 min\n\n\nPlant science\nWhich fertiliser gives a higher yield of peas?\nExperiments with blocks\nEasy\n30 min\n\n\nEcology\nDoes the use of a field change how many plant species grow there?\nSpecies counts and ANOVA\nMedium\n45 min\n\n\n\n\n\nLaboratory, Brain and Genes\n\n\n\n\n\n\n\n\n\n\nField\nQuestion\nWhat you practise\nLevel\nTime\n\n\n\n\nNeuroscience\nDo people react more slowly when they sleep too little?\nSeveral measurements of the same person\nEasy\n30 min\n\n\nLaboratory\nHow much protein is in my samples?\nFit a curve and check an assay\nMedium\n45 min\n\n\nGenetics\nWhere in the genome are the genes that affect cholesterol?\nResults from a GWAS and a Manhattan plot\nMedium\n45 min\n\n\nGene expression\nWhich genes change when lung cells are treated with a steroid?\nRNA sequencing with DESeq2, PCA and volcano plot\nHard\n45 min",
+    "text": "Choose a Case Study\nYou can do them in any order. Choose one that is close to your field, or one with a method you need. If you are not sure, begin with an easy one, such as the clinical trial.\n\nNot Sure Where to Begin?\nFollow this order. You don’t need to do them all. The menu also shows the level of each case study.\n\n\n\n\n\n\n\n\nStep\nLevel\nCase studies\n\n\n\n\n1\nEasy. One table and one method\nClinical trial, infectious disease, global health, environmental health, plant science, neuroscience\n\n\n2\nMedium. More steps, or a method that may be new to you\nEcology, laboratory, cancer research, genetics\n\n\n3\nHard. Several files and many steps\nGene expression, epidemiology\n\n\n\n\n\nHealth and Medicine\n\n\n\n\n\n\n\n\n\n\nField\nQuestion\nWhat you practise\nLevel\nTime\n\n\n\n\nClinical trial\nDid streptomycin help patients with tuberculosis?\nCompare two groups with a yes or no result\nEasy\n30 min\n\n\nGlobal health\nDo people live longer in richer countries?\nLog scale, linear regression and confounding\nEasy\n30 min\n\n\nInfectious disease\nAre there fewer new cases of tuberculosis in the world?\nRates, countries and changes over time\nEasy\n30 min\n\n\nCancer research\nDo patients live longer with medicine after the operation?\nKaplan-Meier curves and Cox regression\nMedium\n45 min\n\n\nEpidemiology\nDo adults with obesity have diabetes more often?\nJoin files, make a Table 1, logistic regression, survey weights\nHard\n90 min\n\n\n\n\n\nEnvironment and Plants\n\n\n\n\n\n\n\n\n\n\nField\nQuestion\nWhat you practise\nLevel\nTime\n\n\n\n\nEnvironmental health\nIs there more ozone in the air on hot days?\nMissing values and adjustment\nEasy\n30 min\n\n\nPlant science\nWhich fertiliser gives a higher yield of peas?\nExperiments with blocks\nEasy\n30 min\n\n\nEcology\nDoes the use of a field change how many plant species grow there?\nSpecies counts and ANOVA\nMedium\n45 min\n\n\n\n\n\nLaboratory, Brain and Genes\n\n\n\n\n\n\n\n\n\n\nField\nQuestion\nWhat you practise\nLevel\nTime\n\n\n\n\nNeuroscience\nDo people react more slowly when they sleep too little?\nSeveral measurements of the same person\nEasy\n30 min\n\n\nLaboratory\nHow much protein is in my samples?\nFit a curve and check an assay\nMedium\n45 min\n\n\nGenetics\nWhere in the genome are the genes that affect cholesterol?\nResults from a GWAS and a Manhattan plot\nMedium\n45 min\n\n\nGene expression\nWhich genes change when lung cells are treated with a steroid?\nRNA sequencing with DESeq2, PCA and volcano plot\nHard\n45 min",
     "crumbs": [
       "Course Overview"
     ]
@@ -142,7 +142,7 @@
     "text": "1. The Question\nStreptomycin was a new antibiotic after the Second World War. Nobody knew if it worked against tuberculosis of the lungs. There was not enough for everyone, so chance decided who got it. All the patients stayed in bed, which was the normal treatment. One group also got streptomycin.\nAfter 6 months doctors looked at X-ray pictures of the lungs. They didn’t know which treatment the patient had.",
     "crumbs": [
       "Health and Medicine",
-      "Clinical Trial, Streptomycin for Tuberculosis"
+      "Clinical Trial (Easy)"
     ]
   },
   {
@@ -153,7 +153,7 @@
     "text": "2. Get the Data\nThe data is in the medicaldata package. Install it once.\n\ninstall.packages(\"medicaldata\")\n\n\nlibrary(tidyverse)\nlibrary(medicaldata)\n\nglimpse(strep_tb)\n\nRows: 107\nColumns: 13\n$ patient_id          &lt;chr&gt; \"0001\", \"0002\", \"0003\", \"0004\", \"0005\", \"0006\", \"0…\n$ arm                 &lt;fct&gt; Control, Control, Control, Control, Control, Contr…\n$ dose_strep_g        &lt;dbl&gt; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,…\n$ dose_PAS_g          &lt;dbl&gt; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,…\n$ gender              &lt;fct&gt; M, F, F, M, F, M, F, M, F, M, F, M, F, M, F, M, F,…\n$ baseline_condition  &lt;fct&gt; 1_Good, 1_Good, 1_Good, 1_Good, 1_Good, 1_Good, 1_…\n$ baseline_temp       &lt;fct&gt; 1_98-98.9F, 3_100-100.9F, 1_98-98.9F, 1_98-98.9F, …\n$ baseline_esr        &lt;fct&gt; 2_11-20, 2_11-20, 3_21-50, 3_21-50, 3_21-50, 3_21-…\n$ baseline_cavitation &lt;fct&gt; yes, no, no, no, no, no, yes, yes, yes, yes, no, y…\n$ strep_resistance    &lt;fct&gt; 1_sens_0-8, 1_sens_0-8, 1_sens_0-8, 1_sens_0-8, 1_…\n$ radiologic_6m       &lt;fct&gt; 6_Considerable_improvement, 5_Moderate_improvement…\n$ rad_num             &lt;dbl&gt; 6, 5, 5, 5, 5, 6, 5, 5, 5, 5, 6, 5, 5, 5, 5, 6, 5,…\n$ improved            &lt;lgl&gt; TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TR…\n\n\nEach row is one patient. We need these columns.\n\n\n\nColumn\nMeaning\n\n\n\n\narm\nTreatment, Streptomycin or Control\n\n\nbaseline_condition\nCondition at the start, good, fair or poor\n\n\nradiologic_6m\nResult on the X-ray after 6 months\n\n\nimproved\nTRUE if the X-ray was better",
     "crumbs": [
       "Health and Medicine",
-      "Clinical Trial, Streptomycin for Tuberculosis"
+      "Clinical Trial (Easy)"
     ]
   },
   {
@@ -164,7 +164,7 @@
     "text": "3. Clean the Data\nKeep the columns we need and give them short names. The condition is written as 1_Good, so remove the number.\n\ntrial &lt;- strep_tb %&gt;%\n  select(patient_id, arm, baseline_condition, radiologic_6m, improved) %&gt;%\n  rename(treatment = arm, condition = baseline_condition, xray = radiologic_6m) %&gt;%\n  mutate(\n    condition = str_remove(condition, \"[0-9]_\"),\n    died = if_else(xray == \"1_Death\", \"Yes\", \"No\"),\n    improved = if_else(improved, \"Yes\", \"No\")\n  )\n\nhead(trial)\n\n# A tibble: 6 × 6\n  patient_id treatment condition xray                       improved died \n  &lt;chr&gt;      &lt;fct&gt;     &lt;chr&gt;     &lt;fct&gt;                      &lt;chr&gt;    &lt;chr&gt;\n1 0001       Control   Good      6_Considerable_improvement Yes      No   \n2 0002       Control   Good      5_Moderate_improvement     Yes      No   \n3 0003       Control   Good      5_Moderate_improvement     Yes      No   \n4 0004       Control   Good      5_Moderate_improvement     Yes      No   \n5 0005       Control   Good      5_Moderate_improvement     Yes      No   \n6 0006       Control   Good      6_Considerable_improvement Yes      No   \n\n\nAlways check a new column. All the patients who died should have 1_Death.\n\ntrial %&gt;%\n  count(xray, died, improved)\n\n# A tibble: 6 × 4\n  xray                         died  improved     n\n  &lt;fct&gt;                        &lt;chr&gt; &lt;chr&gt;    &lt;int&gt;\n1 6_Considerable_improvement   No    Yes         32\n2 5_Moderate_improvement       No    Yes         23\n3 4_No_change                  No    No           5\n4 3_Moderate_deterioration     No    No          17\n5 2_Considerable_deterioration No    No          12\n6 1_Death                      Yes   No          18",
     "crumbs": [
       "Health and Medicine",
-      "Clinical Trial, Streptomycin for Tuberculosis"
+      "Clinical Trial (Easy)"
     ]
   },
   {
@@ -175,7 +175,7 @@
     "text": "4. Summarise\nFirst check that the groups were similar at the start.\n\ntrial %&gt;%\n  count(treatment, condition) %&gt;%\n  pivot_wider(names_from = condition, values_from = n)\n\n# A tibble: 2 × 4\n  treatment     Fair  Good  Poor\n  &lt;fct&gt;        &lt;int&gt; &lt;int&gt; &lt;int&gt;\n1 Streptomycin    17     8    30\n2 Control         20     8    24\n\n\nThey are not exactly the same. There were a few more patients in poor condition in the streptomycin group. That makes it harder for streptomycin to look good.\nNow compare the results.\n\nresults &lt;- trial %&gt;%\n  group_by(treatment) %&gt;%\n  summarise(\n    patients = n(),\n    improved = sum(improved == \"Yes\"),\n    died = sum(died == \"Yes\")\n  ) %&gt;%\n  mutate(\n    improved_percent = 100 * improved / patients,\n    died_percent = 100 * died / patients\n  )\n\nresults\n\n# A tibble: 2 × 6\n  treatment    patients improved  died improved_percent died_percent\n  &lt;fct&gt;           &lt;int&gt;    &lt;int&gt; &lt;int&gt;            &lt;dbl&gt;        &lt;dbl&gt;\n1 Streptomycin       55       38     4             69.1         7.27\n2 Control            52       17    14             32.7        26.9 \n\n\nWith streptomycin 69% improved, and in the control group 33%.",
     "crumbs": [
       "Health and Medicine",
-      "Clinical Trial, Streptomycin for Tuberculosis"
+      "Clinical Trial (Easy)"
     ]
   },
   {
@@ -183,10 +183,10 @@
     "href": "case-studies/clinical-trial.html#plot",
     "title": "Clinical Trial, Streptomycin for Tuberculosis",
     "section": "5. Plot",
-    "text": "5. Plot\nWas the effect the same for all patients? Make one group of bars for each condition.\n\nby_condition &lt;- trial %&gt;%\n  group_by(condition, treatment) %&gt;%\n  summarise(\n    patients = n(),\n    percent = 100 * mean(improved == \"Yes\"),\n    .groups = \"drop\"\n  ) %&gt;%\n  mutate(condition = factor(condition, levels = c(\"Good\", \"Fair\", \"Poor\")))\n\nby_condition\n\n# A tibble: 6 × 4\n  condition treatment    patients percent\n  &lt;fct&gt;     &lt;fct&gt;           &lt;int&gt;   &lt;dbl&gt;\n1 Fair      Streptomycin       17    82.4\n2 Fair      Control            20    45  \n3 Good      Streptomycin        8   100  \n4 Good      Control             8   100  \n5 Poor      Streptomycin       30    53.3\n6 Poor      Control            24     0  \n\n\n\nggplot(by_condition, aes(x = condition, y = percent, fill = treatment)) +\n  geom_col(position = \"dodge\") +\n  scale_fill_brewer(palette = \"Dark2\") +\n  labs(x = \"Condition at the start\", y = \"Improved after 6 months (%)\", fill = \"Treatment\") +\n  theme_classic()\n\n\n\n\n\n\n\n\nAll patients in good condition improved, with or without the medicine. The difference is in the others. Among patients in poor condition, about half improved with streptomycin and nobody did without it. The groups are small, so be careful with the exact numbers.",
+    "text": "5. Plot\nWas the effect the same for all patients? Make one group of bars for each condition.\n\nby_condition &lt;- trial %&gt;%\n  group_by(condition, treatment) %&gt;%\n  summarise(\n    patients = n(),\n    percent = 100 * mean(improved == \"Yes\"),\n    .groups = \"drop\"\n  ) %&gt;%\n  mutate(condition = factor(condition, levels = c(\"Good\", \"Fair\", \"Poor\")))\n\nby_condition\n\n# A tibble: 6 × 4\n  condition treatment    patients percent\n  &lt;fct&gt;     &lt;fct&gt;           &lt;int&gt;   &lt;dbl&gt;\n1 Fair      Streptomycin       17    82.4\n2 Fair      Control            20    45  \n3 Good      Streptomycin        8   100  \n4 Good      Control             8   100  \n5 Poor      Streptomycin       30    53.3\n6 Poor      Control            24     0  \n\n\n\nggplot(by_condition, aes(x = condition, y = percent, fill = treatment)) +\n  geom_col(position = \"dodge\") +\n  scale_fill_brewer(palette = \"Dark2\") +\n  labs(x = \"Condition at the start\", y = \"Improved after 6 months (%)\", fill = \"Treatment\") +\n  theme_classic()\n\n\n\n\n\n\n\n\nAll patients in good condition improved, with or without the medicine. The difference is in the others. Among patients in poor condition, about half improved with streptomycin and nobody did without it. The groups are small, so be careful with the exact numbers.\nSave the figure in your results folder. ggsave() takes the last plot you made.\n\nggsave(\"results/streptomycin.png\", width = 6, height = 3.6, dpi = 300)",
     "crumbs": [
       "Health and Medicine",
-      "Clinical Trial, Streptomycin for Tuberculosis"
+      "Clinical Trial (Easy)"
     ]
   },
   {
@@ -197,7 +197,7 @@
     "text": "6. Test and Write\nWe compare two percentages, so we use prop.test(). Give it the number who improved and the number of patients in each group.\n\nprop.test(x = c(38, 17), n = c(55, 52))\n\n\n    2-sample test for equality of proportions with continuity correction\n\ndata:  c(38, 17) out of c(55, 52)\nX-squared = 12.756, df = 1, p-value = 0.0003548\nalternative hypothesis: two.sided\n95 percent confidence interval:\n 0.168726 0.559246\nsample estimates:\n   prop 1    prop 2 \n0.6909091 0.3269231 \n\n\n\nAfter 6 months, 38 of 55 patients (69%) had improved with streptomycin and 17 of 52 (33%) in the control group, a difference of 36 percentage points (95% CI 17 to 56, p &lt; 0.001).\n\nBecause chance decided the treatment, we can say that streptomycin caused the difference. We couldn’t say that in the epidemiology case study.\nBe careful. The X-ray after 6 months doesn’t tell us how the patients were years later. When the doctors followed them, many bacteria had become resistant to streptomycin. This is why tuberculosis is now treated with several medicines at the same time.",
     "crumbs": [
       "Health and Medicine",
-      "Clinical Trial, Streptomycin for Tuberculosis"
+      "Clinical Trial (Easy)"
     ]
   },
   {
@@ -208,7 +208,7 @@
     "text": "Try It Yourself\n\nHow many patients died in each group? Test the difference.\nKeep only the patients in fair condition. What percentage improved in each group?\n\n\n\n\n\n\n\nTipTask 1, click to see solution\n\n\n\n\n\n\ntrial %&gt;%\n  count(treatment, died)\n\n# A tibble: 4 × 3\n  treatment    died      n\n  &lt;fct&gt;        &lt;chr&gt; &lt;int&gt;\n1 Streptomycin No       51\n2 Streptomycin Yes       4\n3 Control      No       38\n4 Control      Yes      14\n\nprop.test(x = c(14, 4), n = c(52, 55))\n\n\n    2-sample test for equality of proportions with continuity correction\n\ndata:  c(14, 4) out of c(52, 55)\nX-squared = 6.0386, df = 1, p-value = 0.014\nalternative hypothesis: two.sided\n95 percent confidence interval:\n 0.03907226 0.35393474\nsample estimates:\n    prop 1     prop 2 \n0.26923077 0.07272727 \n\n\nIn the control group 14 of 52 (27%) died, and with streptomycin 4 of 55 (7%). The difference is 20 percentage points (95% CI 4 to 35).\n\n\n\n\n\n\n\n\n\nTipTask 2, click to see solution\n\n\n\n\n\n\ntrial %&gt;%\n  filter(condition == \"Fair\") %&gt;%\n  group_by(treatment) %&gt;%\n  summarise(patients = n(), percent = 100 * mean(improved == \"Yes\"))\n\n# A tibble: 2 × 3\n  treatment    patients percent\n  &lt;fct&gt;           &lt;int&gt;   &lt;dbl&gt;\n1 Streptomycin       17    82.4\n2 Control            20    45  \n\n\nWith streptomycin 82% improved (14 of 17), and in the control group 45% (9 of 20).",
     "crumbs": [
       "Health and Medicine",
-      "Clinical Trial, Streptomycin for Tuberculosis"
+      "Clinical Trial (Easy)"
     ]
   },
   {
@@ -219,7 +219,7 @@
     "text": "Use It for Your Own Study\nYou can use the same code for any study with two groups and a yes or no result, such as infected or not, pregnant or not, and alive or dead. Change the column names in step 3, and the rest is almost the same.\nData source. Medical Research Council (1948). Streptomycin treatment of pulmonary tuberculosis. BMJ, 2, 769-782. The data comes from the R package medicaldata.",
     "crumbs": [
       "Health and Medicine",
-      "Clinical Trial, Streptomycin for Tuberculosis"
+      "Clinical Trial (Easy)"
     ]
   },
   {
@@ -230,7 +230,7 @@
     "text": "1. The Question\nLife expectancy is the number of years a newborn child can expect to live, if nothing changes. We want to know if it is higher in countries with a higher income.",
     "crumbs": [
       "Health and Medicine",
-      "Global Health, Income and Life Expectancy"
+      "Global Health (Easy)"
     ]
   },
   {
@@ -241,7 +241,7 @@
     "text": "2. Get the Data\nThe data is in the gapminder package. Install it once.\n\ninstall.packages(\"gapminder\")\n\n\nlibrary(tidyverse)\nlibrary(broom)\nlibrary(gapminder)\n\nhead(gapminder)\n\n# A tibble: 6 × 6\n  country     continent  year lifeExp      pop gdpPercap\n  &lt;fct&gt;       &lt;fct&gt;     &lt;int&gt;   &lt;dbl&gt;    &lt;int&gt;     &lt;dbl&gt;\n1 Afghanistan Asia       1952    28.8  8425333      779.\n2 Afghanistan Asia       1957    30.3  9240934      821.\n3 Afghanistan Asia       1962    32.0 10267083      853.\n4 Afghanistan Asia       1967    34.0 11537966      836.\n5 Afghanistan Asia       1972    36.1 13079460      740.\n6 Afghanistan Asia       1977    38.4 14880372      786.\n\n\nEach row is one country in one year. lifeExp is life expectancy in years, pop is the number of people, and gdpPercap is the income per person in US dollars, corrected for prices.",
     "crumbs": [
       "Health and Medicine",
-      "Global Health, Income and Life Expectancy"
+      "Global Health (Easy)"
     ]
   },
   {
@@ -252,7 +252,7 @@
     "text": "3. Clean the Data\nThis data is already clean. We give the columns simple names and check for missing values.\n\ncountries &lt;- gapminder %&gt;%\n  rename(life = lifeExp, people = pop, income = gdpPercap)\n\nsum(is.na(countries))\n\n[1] 0\n\ncountries %&gt;%\n  filter(year == 2007) %&gt;%\n  count(continent)\n\n# A tibble: 5 × 2\n  continent     n\n  &lt;fct&gt;     &lt;int&gt;\n1 Africa       52\n2 Americas     25\n3 Asia         33\n4 Europe       30\n5 Oceania       2\n\n\nThere are only two countries from Oceania, so we can’t say much about that group.",
     "crumbs": [
       "Health and Medicine",
-      "Global Health, Income and Life Expectancy"
+      "Global Health (Easy)"
     ]
   },
   {
@@ -263,7 +263,7 @@
     "text": "4. Summarise\n\ncountries %&gt;%\n  filter(year == 2007) %&gt;%\n  group_by(continent) %&gt;%\n  summarise(\n    countries = n(),\n    median_life = median(life),\n    median_income = median(income)\n  ) %&gt;%\n  arrange(median_life)\n\n# A tibble: 5 × 4\n  continent countries median_life median_income\n  &lt;fct&gt;         &lt;int&gt;       &lt;dbl&gt;         &lt;dbl&gt;\n1 Africa           52        52.9         1452.\n2 Asia             33        72.4         4471.\n3 Americas         25        72.9         8948.\n4 Europe           30        78.6        28054.\n5 Oceania           2        80.7        29810.\n\n\nIn 2007 the median life expectancy was 53 years in Africa and 79 years in Europe.",
     "crumbs": [
       "Health and Medicine",
-      "Global Health, Income and Life Expectancy"
+      "Global Health (Easy)"
     ]
   },
   {
@@ -271,10 +271,10 @@
     "href": "case-studies/global-health.html#plot",
     "title": "Global Health, Income and Life Expectancy",
     "section": "5. Plot",
-    "text": "5. Plot\n\nlatest &lt;- countries %&gt;%\n  filter(year == 2007)\n\n\nggplot(latest, aes(x = income, y = life)) +\n  geom_point(aes(color = continent), size = 2, alpha = 0.8) +\n  geom_smooth(method = \"lm\", color = \"black\", se = FALSE) +\n  scale_x_log10(labels = scales::comma) +\n  scale_color_brewer(palette = \"Dark2\") +\n  labs(x = \"Income per person (US dollars, log scale)\", y = \"Life expectancy (years)\", color = \"Continent\") +\n  theme_classic()\n\n\n\n\n\n\n\n\nOn a log scale each step multiplies the income by the same number. This fits here, because 1000 dollars more matters a lot in a poor country and very little in a rich one. Try the plot without scale_x_log10() and you will see a curve.",
+    "text": "5. Plot\n\nlatest &lt;- countries %&gt;%\n  filter(year == 2007)\n\n\nggplot(latest, aes(x = income, y = life)) +\n  geom_point(aes(color = continent), size = 2, alpha = 0.8) +\n  geom_smooth(method = \"lm\", color = \"black\", se = FALSE) +\n  scale_x_log10(labels = scales::comma) +\n  scale_color_brewer(palette = \"Dark2\") +\n  labs(x = \"Income per person (US dollars, log scale)\", y = \"Life expectancy (years)\", color = \"Continent\") +\n  theme_classic()\n\n\n\n\n\n\n\n\nOn a log scale each step multiplies the income by the same number. This fits here, because 1000 dollars more matters a lot in a poor country and very little in a rich one. Try the plot without scale_x_log10() and you will see a curve.\nSave the figure in your results folder. ggsave() takes the last plot you made.\n\nggsave(\"results/life_expectancy.png\", width = 7, height = 4, dpi = 300)",
     "crumbs": [
       "Health and Medicine",
-      "Global Health, Income and Life Expectancy"
+      "Global Health (Easy)"
     ]
   },
   {
@@ -285,7 +285,7 @@
     "text": "6. Test and Write\nUse log2() in the model. Then the slope tells you what happens when the income is twice as high.\n\nmodel &lt;- lm(life ~ log2(income), data = latest)\n\ntidy(model, conf.int = TRUE) %&gt;%\n  select(term, estimate, conf.low, conf.high)\n\n# A tibble: 2 × 4\n  term         estimate conf.low conf.high\n  &lt;chr&gt;           &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;\n1 (Intercept)      4.95    -2.68     12.6 \n2 log2(income)     4.99     4.39      5.60\n\nglance(model)$r.squared\n\n[1] 0.654449\n\n\n\nIn 2007, life expectancy was 5.0 years higher for each doubling of the income per person (95% CI 4.4 to 5.6, linear regression, n = 142 countries). Income explained 65% of the variation between countries.\n\nBe careful. This is about countries, not about persons. We can’t say that a person who earns twice as much lives 5 years longer. This mistake is called the ecological fallacy. Richer countries also have better schools, clean water and more doctors, so income may not be the direct reason.",
     "crumbs": [
       "Health and Medicine",
-      "Global Health, Income and Life Expectancy"
+      "Global Health (Easy)"
     ]
   },
   {
@@ -296,7 +296,7 @@
     "text": "Try It Yourself\n\nAdd continent to the model. What happens to the slope?\nIn which countries did life expectancy fall from 1952 to 2007? Use pivot_wider().\n\n\n\n\n\n\n\nTipTask 1, click to see solution\n\n\n\n\n\n\nlm(life ~ log2(income) + continent, data = latest) %&gt;%\n  tidy(conf.int = TRUE) %&gt;%\n  filter(term == \"log2(income)\") %&gt;%\n  select(term, estimate, conf.low, conf.high)\n\n# A tibble: 1 × 4\n  term         estimate conf.low conf.high\n  &lt;chr&gt;           &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;\n1 log2(income)     3.21     2.49      3.93\n\n\nInside the same continent, the difference is 3.2 years for each doubling. A part of the first slope was a difference between continents.\n\n\n\n\n\n\n\n\n\nTipTask 2, click to see solution\n\n\n\n\n\n\ncountries %&gt;%\n  filter(year %in% c(1952, 2007)) %&gt;%\n  select(country, year, life) %&gt;%\n  pivot_wider(names_from = year, values_from = life, names_prefix = \"life_\") %&gt;%\n  mutate(change = life_2007 - life_1952) %&gt;%\n  filter(change &lt; 0)\n\n# A tibble: 2 × 4\n  country   life_1952 life_2007 change\n  &lt;fct&gt;         &lt;dbl&gt;     &lt;dbl&gt;  &lt;dbl&gt;\n1 Swaziland      41.4      39.6  -1.79\n2 Zimbabwe       48.5      43.5  -4.96\n\n\nIt fell in two countries, Zimbabwe and Swaziland (now called Eswatini). Both had many deaths from HIV in these years.",
     "crumbs": [
       "Health and Medicine",
-      "Global Health, Income and Life Expectancy"
+      "Global Health (Easy)"
     ]
   },
   {
@@ -307,7 +307,7 @@
     "text": "Use It for Your Own Study\nUse the same code when you have one number for each country, region, hospital or school. You need one row for each place.\nData source. The R package gapminder, a part of the data from Gapminder.",
     "crumbs": [
       "Health and Medicine",
-      "Global Health, Income and Life Expectancy"
+      "Global Health (Easy)"
     ]
   },
   {
@@ -318,7 +318,7 @@
     "text": "1. The Question\nTuberculosis is one of the infectious diseases that kill the most people. The WHO estimates how many people get it in each country every year. We want to see where the number goes up and where it goes down.",
     "crumbs": [
       "Health and Medicine",
-      "Infectious Disease, Tuberculosis in the World"
+      "Infectious Disease (Easy)"
     ]
   },
   {
@@ -329,7 +329,7 @@
     "text": "2. Get the Data\nThe file comes from the WHO. Read our copy from December 2026, so you get the same numbers as on this page.\n\nlibrary(tidyverse)\n\n\ntb_raw &lt;- read_csv(\"https://sufyansuleman.github.io/R_research/data/tb/tb_estimates.csv\")\n\n\ndim(tb_raw)\n\n[1] 5347   50\n\n\n\n\n\n\n\n\nNoteHow to get the newest numbers\n\n\n\n\n\nThe WHO updates the file every year, also the numbers for earlier years. For your own work, read it directly from the WHO and write down the date.\n\ntb_raw &lt;- read_csv(\"https://extranet.who.int/tme/generateCSV.asp?ds=estimates\")",
     "crumbs": [
       "Health and Medicine",
-      "Infectious Disease, Tuberculosis in the World"
+      "Infectious Disease (Easy)"
     ]
   },
   {
@@ -340,7 +340,7 @@
     "text": "3. Clean the Data\nThere are 50 columns. Keep the ones we need and give them better names. You can rename a column inside select().\n\ntb &lt;- tb_raw %&gt;%\n  select(\n    country,\n    region = g_whoregion,\n    year,\n    population = e_pop_num,\n    cases = e_inc_num,\n    rate = e_inc_100k,\n    rate_low = e_inc_100k_lo,\n    rate_high = e_inc_100k_hi\n  )\n\nhead(tb)\n\n# A tibble: 6 × 8\n  country     region  year population cases  rate rate_low rate_high\n  &lt;chr&gt;       &lt;chr&gt;  &lt;dbl&gt;      &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;\n1 Afghanistan EMR     2000   20130323 30000   148       46      1510\n2 Afghanistan EMR     2001   20284311 35000   175       66      1320\n3 Afghanistan EMR     2002   21378110 42000   197       83      1140\n4 Afghanistan EMR     2003   22733047 49000   215       97       992\n5 Afghanistan EMR     2004   23560660 54000   228      109       862\n6 Afghanistan EMR     2005   24404569 58000   237      118       754\n\n\ncases is the number of new cases in a year. rate is the number of new cases for every 100 000 people. rate_low and rate_high are the limits of the 95% interval.\nLook for missing values.\n\ntb %&gt;%\n  filter(is.na(rate)) %&gt;%\n  count(country)\n\n# A tibble: 1 × 2\n  country                                   n\n  &lt;chr&gt;                                 &lt;int&gt;\n1 Democratic People's Republic of Korea    25\n\n\nOne country has no estimate in any year. We take it out and remember to write it.\n\ntb &lt;- tb %&gt;%\n  filter(!is.na(rate))",
     "crumbs": [
       "Health and Medicine",
-      "Infectious Disease, Tuberculosis in the World"
+      "Infectious Disease (Easy)"
     ]
   },
   {
@@ -351,7 +351,7 @@
     "text": "4. Summarise\nUse rates to compare countries. A large country has many cases only because many people live there.\n\ntb %&gt;%\n  filter(year == 2024) %&gt;%\n  arrange(desc(cases)) %&gt;%\n  select(country, cases, rate) %&gt;%\n  head(5)\n\n# A tibble: 5 × 3\n  country       cases  rate\n  &lt;chr&gt;         &lt;dbl&gt; &lt;dbl&gt;\n1 India       2710000   187\n2 Indonesia   1080000   382\n3 Philippines  724000   625\n4 China        696000    49\n5 Pakistan     669000   266\n\ntb %&gt;%\n  filter(year == 2024, population &gt; 1000000) %&gt;%\n  arrange(desc(rate)) %&gt;%\n  select(country, cases, rate) %&gt;%\n  head(5)\n\n# A tibble: 5 × 3\n  country           cases  rate\n  &lt;chr&gt;             &lt;dbl&gt; &lt;dbl&gt;\n1 Papua New Guinea  70000   664\n2 Philippines      724000   625\n3 Lesotho           13000   548\n4 Timor-Leste        6900   496\n5 Djibouti           5800   495\n\n\nThe two lists are very different. Only the Philippines is on both.\nNow look at the whole world. Add up the cases and the people, and then calculate the rate. Don’t take the mean of the rates, because then a small island would count as much as India.\n\nworld &lt;- tb %&gt;%\n  group_by(year) %&gt;%\n  summarise(cases = sum(cases), population = sum(population)) %&gt;%\n  mutate(rate = 100000 * cases / population)\n\nworld %&gt;%\n  filter(year %in% c(2000, 2010, 2020, 2024))\n\n# A tibble: 4 × 4\n   year    cases population  rate\n  &lt;dbl&gt;    &lt;dbl&gt;      &lt;dbl&gt; &lt;dbl&gt;\n1  2000 11566886 6120471467  189.\n2  2010 11668773 6968683999  167.\n3  2020 10173717 7832152186  130.\n4  2024 10553581 8107197869  130.\n\n\nThis is the answer to our question. The rate fell from 189 to 130 new cases per 100 000 people. The number of cases fell much less, from 11.6 to 10.6 million, because there are more people in the world. Since 2020 the rate has not gone down.",
     "crumbs": [
       "Health and Medicine",
-      "Infectious Disease, Tuberculosis in the World"
+      "Infectious Disease (Easy)"
     ]
   },
   {
@@ -359,10 +359,10 @@
     "href": "case-studies/tuberculosis.html#plot",
     "title": "Infectious Disease, Tuberculosis in the World",
     "section": "5. Plot",
-    "text": "5. Plot\n\nfour_countries &lt;- tb %&gt;%\n  filter(country %in% c(\"Ethiopia\", \"India\", \"Indonesia\", \"South Africa\"))\n\nggplot(four_countries, aes(x = year, y = rate)) +\n  geom_ribbon(aes(ymin = rate_low, ymax = rate_high), fill = \"#0072B2\", alpha = 0.2) +\n  geom_line(color = \"#0072B2\", linewidth = 0.8) +\n  facet_wrap(~country, nrow = 1) +\n  scale_x_continuous(breaks = c(2000, 2010, 2020)) +\n  labs(x = \"Year\", y = \"New cases per 100 000 people\") +\n  theme_classic()\n\n\n\n\n\n\n\n\ngeom_ribbon() draws the band for the 95% interval. In South Africa the rate went up until about 2008, and later it fell quickly. In Indonesia it fell slowly until 2020, and then it went up again.\nThe bands are wide. Nobody can count all the cases, because many people never see a doctor.",
+    "text": "5. Plot\n\nfour_countries &lt;- tb %&gt;%\n  filter(country %in% c(\"Ethiopia\", \"India\", \"Indonesia\", \"South Africa\"))\n\nggplot(four_countries, aes(x = year, y = rate)) +\n  geom_ribbon(aes(ymin = rate_low, ymax = rate_high), fill = \"#0072B2\", alpha = 0.2) +\n  geom_line(color = \"#0072B2\", linewidth = 0.8) +\n  facet_wrap(~country, nrow = 1) +\n  scale_x_continuous(breaks = c(2000, 2010, 2020)) +\n  labs(x = \"Year\", y = \"New cases per 100 000 people\") +\n  theme_classic()\n\n\n\n\n\n\n\n\ngeom_ribbon() draws the band for the 95% interval. In South Africa the rate went up until about 2008, and later it fell quickly. In Indonesia it fell slowly until 2020, and then it went up again.\nThe bands are wide. Nobody can count all the cases, because many people never see a doctor.\nSave the figure in your results folder. ggsave() takes the last plot you made.\n\nggsave(\"results/tuberculosis.png\", width = 7, height = 3.8, dpi = 300)",
     "crumbs": [
       "Health and Medicine",
-      "Infectious Disease, Tuberculosis in the World"
+      "Infectious Disease (Easy)"
     ]
   },
   {
@@ -373,7 +373,7 @@
     "text": "6. Compare and Write\nHow much did the rate change from 2000 to 2024? Put the two years next to each other with pivot_wider().\n\nchange &lt;- four_countries %&gt;%\n  filter(year %in% c(2000, 2024)) %&gt;%\n  select(country, year, rate) %&gt;%\n  pivot_wider(names_from = year, values_from = rate, names_prefix = \"rate_\") %&gt;%\n  mutate(change_percent = 100 * (rate_2024 - rate_2000) / rate_2000)\n\nchange\n\n# A tibble: 4 × 4\n  country      rate_2000 rate_2024 change_percent\n  &lt;chr&gt;            &lt;dbl&gt;     &lt;dbl&gt;          &lt;dbl&gt;\n1 Ethiopia           489       141         -71.2 \n2 India              322       187         -41.9 \n3 Indonesia          370       382           3.24\n4 South Africa       762       389         -49.0 \n\n\nWhy is there no test here? We have all the countries and not a sample of them. The numbers are not exact, but the WHO has already calculated the uncertainty. So we give their interval and not a p-value.\n\nThe estimated rate of new tuberculosis cases in the world fell from 189 per 100 000 people in 2000 to 130 in 2024. North Korea is not included because it has no estimate. In South Africa the rate was 762 per 100 000 people in 2000 (95% interval 416 to 1210), 1230 in 2010 (622 to 2050) and 389 in 2024 (242 to 571).\n\nBe careful. This shows what happened and not why. Treatment of HIV became common in South Africa in the same years, and HIV makes people get tuberculosis more easily. But you need another study to show that this is the reason.",
     "crumbs": [
       "Health and Medicine",
-      "Infectious Disease, Tuberculosis in the World"
+      "Infectious Disease (Easy)"
     ]
   },
   {
@@ -384,7 +384,7 @@
     "text": "Try It Yourself\n\nPlot the rate for your own country and two of its neighbours.\nCalculate the rate for each region in 2000 and 2024, in the same way as for the world. In which region did it fall the most in percent?\n\n\n\n\n\n\n\nTipTask 1, click to see solution\n\n\n\n\n\n\ntb %&gt;%\n  filter(country %in% c(\"Denmark\", \"Germany\", \"Sweden\")) %&gt;%\n  ggplot(aes(x = year, y = rate, color = country)) +\n  geom_line(linewidth = 0.8) +\n  scale_color_brewer(palette = \"Dark2\") +\n  labs(x = \"Year\", y = \"New cases per 100 000 people\", color = \"Country\") +\n  theme_classic()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nTipTask 2, click to see solution\n\n\n\n\n\n\ntb %&gt;%\n  filter(year %in% c(2000, 2024)) %&gt;%\n  group_by(region, year) %&gt;%\n  summarise(rate = 100000 * sum(cases) / sum(population), .groups = \"drop\") %&gt;%\n  pivot_wider(names_from = year, values_from = rate, names_prefix = \"rate_\") %&gt;%\n  mutate(change_percent = 100 * (rate_2024 - rate_2000) / rate_2000) %&gt;%\n  arrange(change_percent)\n\n# A tibble: 6 × 4\n  region rate_2000 rate_2024 change_percent\n  &lt;chr&gt;      &lt;dbl&gt;     &lt;dbl&gt;          &lt;dbl&gt;\n1 EUR         65.9      21.6          -67.3\n2 AFR        358.      207.           -42.3\n3 AMR         55.9      33.5          -40.1\n4 SEA        315.      197.           -37.6\n5 WPR        168.      131.           -22.1\n6 EMR        139.      112.           -19.8\n\n\nThe rate fell the most in EUR, the European region.",
     "crumbs": [
       "Health and Medicine",
-      "Infectious Disease, Tuberculosis in the World"
+      "Infectious Disease (Easy)"
     ]
   },
   {
@@ -395,7 +395,7 @@
     "text": "Use It for Your Own Study\nYou can use the same code for any disease or number that is counted for places and years, such as malaria, vaccination, or cases in the regions of one country. You need one row for each place and year.\nData source. World Health Organization (WHO), estimates of tuberculosis burden, 2000 to 2024, downloaded on 28 December 2026. We thank the countries that reported the data. Our copy is not changed. The WHO terms allow use for public health purposes, and not to promote a company.",
     "crumbs": [
       "Health and Medicine",
-      "Infectious Disease, Tuberculosis in the World"
+      "Infectious Disease (Easy)"
     ]
   },
   {
@@ -406,7 +406,7 @@
     "text": "1. The Question\nAfter an operation for colon cancer, some cancer cells may still be in the body. In this trial, patients were randomly given one of three treatments after the operation.\nThe doctors followed the patients for up to 9 years.",
     "crumbs": [
       "Health and Medicine",
-      "Cancer Research, Survival after Treatment"
+      "Cancer Research (Medium)"
     ]
   },
   {
@@ -417,7 +417,7 @@
     "text": "No medicine\nLevamisole\nLevamisole and fluorouracil (5-FU)\n\n\n\nWhy Can’t We Just Compare the Mean Time?\nWhen the study ended, many patients were still alive. We know that they lived at least until then, but not how long. This is called censored data. If we leave these patients out, we lose the ones who did best. Survival analysis is made for this.\nYou need two columns for each patient.\n\n\n\n\n\n\n\nColumn\nMeaning\n\n\n\n\nTime\nHow long we followed the patient\n\n\nStatus\n1 if the patient died, 0 if the patient was alive the last time we knew",
     "crumbs": [
       "Health and Medicine",
-      "Cancer Research, Survival after Treatment"
+      "Cancer Research (Medium)"
     ]
   },
   {
@@ -428,7 +428,7 @@
     "text": "2. Get the Data\nThe data is in the survival package, which comes with R.\n\nlibrary(tidyverse)\nlibrary(survival)\nlibrary(broom)\n\nhead(colon)\n\n  id study      rx sex age obstruct perfor adhere nodes status differ extent\n1  1     1 Lev+5FU   1  43        0      0      0     5      1      2      3\n2  1     1 Lev+5FU   1  43        0      0      0     5      1      2      3\n3  2     1 Lev+5FU   1  63        0      0      0     1      0      2      3\n4  2     1 Lev+5FU   1  63        0      0      0     1      0      2      3\n5  3     1     Obs   0  71        0      0      1     7      1      2      2\n6  3     1     Obs   0  71        0      0      1     7      1      2      2\n  surg node4 time etype\n1    0     1 1521     2\n2    0     1  968     1\n3    0     0 3087     2\n4    0     0 3087     1\n5    0     1  963     2\n6    0     1  542     1\n\n\nLook at the first two rows. They have the same id. Each patient has two rows, one for the time until the cancer came back (etype 1) and one for the time until death (etype 2).",
     "crumbs": [
       "Health and Medicine",
-      "Cancer Research, Survival after Treatment"
+      "Cancer Research (Medium)"
     ]
   },
   {
@@ -439,7 +439,7 @@
     "text": "3. Clean the Data\nKeep the rows about death, so there is one row for each patient. Change the days to years and give the treatments clear names.\n\npatients &lt;- colon %&gt;%\n  filter(etype == 2) %&gt;%\n  mutate(\n    years = time / 365.25,\n    treatment = case_when(\n      rx == \"Obs\" ~ \"No medicine\",\n      rx == \"Lev\" ~ \"Levamisole\",\n      rx == \"Lev+5FU\" ~ \"Levamisole + 5-FU\"\n    ),\n    treatment = factor(treatment,\n                       levels = c(\"No medicine\", \"Levamisole\", \"Levamisole + 5-FU\"))\n  ) %&gt;%\n  select(id, treatment, years, status, age, sex, nodes)\n\nnrow(patients)\n\n[1] 929\n\nn_distinct(patients$id)\n\n[1] 929\n\n\nThe two numbers are the same, so there is one row for each patient.",
     "crumbs": [
       "Health and Medicine",
-      "Cancer Research, Survival after Treatment"
+      "Cancer Research (Medium)"
     ]
   },
   {
@@ -450,7 +450,7 @@
     "text": "4. Summarise\n\npatients %&gt;%\n  group_by(treatment) %&gt;%\n  summarise(\n    n = n(),\n    mean_age = mean(age),\n    died = sum(status == 1),\n    alive = sum(status == 0)\n  )\n\n# A tibble: 3 × 5\n  treatment             n mean_age  died alive\n  &lt;fct&gt;             &lt;int&gt;    &lt;dbl&gt; &lt;int&gt; &lt;int&gt;\n1 No medicine         315     59.5   168   147\n2 Levamisole          310     60.1   161   149\n3 Levamisole + 5-FU   304     59.7   123   181\n\n\nThe groups have about the same size and age. Fewer patients died in the group with both medicines.",
     "crumbs": [
       "Health and Medicine",
-      "Cancer Research, Survival after Treatment"
+      "Cancer Research (Medium)"
     ]
   },
   {
@@ -458,10 +458,10 @@
     "href": "case-studies/cancer-survival.html#plot",
     "title": "Cancer Research, Survival after Treatment",
     "section": "5. Plot",
-    "text": "5. Plot\nA Kaplan-Meier curve shows how many are still alive over time. Surv() puts the time and the status together, and survfit() calculates the curve.\n\ncurves &lt;- survfit(Surv(years, status) ~ treatment, data = patients)\n\ncurve_data &lt;- tidy(curves) %&gt;%\n  mutate(\n    treatment = str_remove(strata, \"treatment=\"),\n    treatment = factor(treatment, levels = levels(patients$treatment))\n  )\n\n\nggplot(curve_data, aes(x = time, y = 100 * estimate, color = treatment)) +\n  geom_step(linewidth = 0.8) +\n  scale_color_brewer(palette = \"Dark2\") +\n  scale_y_continuous(limits = c(0, 100)) +\n  labs(x = \"Years after the start of the study\", y = \"Still alive (%)\", color = \"Treatment\") +\n  theme_classic()\n\n\n\n\n\n\n\n\nA step down means that a patient died. Levamisole alone gives the same curve as no medicine. The curve for both medicines is higher.\nHow many were alive after 5 years?\n\nsummary(curves, times = 5)\n\nCall: survfit(formula = Surv(years, status) ~ treatment, data = patients)\n\n                treatment=No medicine \n        time       n.risk      n.event     survival      std.err lower 95% CI \n      5.0000     160.0000     149.0000       0.5257       0.0282       0.4732 \nupper 95% CI \n      0.5839 \n\n                treatment=Levamisole \n        time       n.risk      n.event     survival      std.err lower 95% CI \n      5.0000     164.0000     144.0000       0.5354       0.0283       0.4826 \nupper 95% CI \n      0.5939 \n\n                treatment=Levamisole + 5-FU \n        time       n.risk      n.event     survival      std.err lower 95% CI \n      5.0000     187.0000     111.0000       0.6340       0.0277       0.5820 \nupper 95% CI \n      0.6906 \n\n\nLook at the column survival. After 5 years 63% were alive with both medicines, and 53% without medicine.",
+    "text": "5. Plot\nA Kaplan-Meier curve shows how many are still alive over time. Surv() puts the time and the status together, and survfit() calculates the curve.\n\ncurves &lt;- survfit(Surv(years, status) ~ treatment, data = patients)\n\ncurve_data &lt;- tidy(curves) %&gt;%\n  mutate(\n    treatment = str_remove(strata, \"treatment=\"),\n    treatment = factor(treatment, levels = levels(patients$treatment))\n  )\n\n\nggplot(curve_data, aes(x = time, y = 100 * estimate, color = treatment)) +\n  geom_step(linewidth = 0.8) +\n  scale_color_brewer(palette = \"Dark2\") +\n  scale_y_continuous(limits = c(0, 100)) +\n  labs(x = \"Years after the start of the study\", y = \"Still alive (%)\", color = \"Treatment\") +\n  theme_classic()\n\n\n\n\n\n\n\n\nA step down means that a patient died. Levamisole alone gives the same curve as no medicine. The curve for both medicines is higher.\nHow many were alive after 5 years?\n\nsummary(curves, times = 5)\n\nCall: survfit(formula = Surv(years, status) ~ treatment, data = patients)\n\n                treatment=No medicine \n        time       n.risk      n.event     survival      std.err lower 95% CI \n      5.0000     160.0000     149.0000       0.5257       0.0282       0.4732 \nupper 95% CI \n      0.5839 \n\n                treatment=Levamisole \n        time       n.risk      n.event     survival      std.err lower 95% CI \n      5.0000     164.0000     144.0000       0.5354       0.0283       0.4826 \nupper 95% CI \n      0.5939 \n\n                treatment=Levamisole + 5-FU \n        time       n.risk      n.event     survival      std.err lower 95% CI \n      5.0000     187.0000     111.0000       0.6340       0.0277       0.5820 \nupper 95% CI \n      0.6906 \n\n\nLook at the column survival. After 5 years 63% were alive with both medicines, and 53% without medicine.\nSave the figure in your results folder. ggsave() takes the last plot you made.\n\nggsave(\"results/survival.png\", width = 7, height = 4, dpi = 300)",
     "crumbs": [
       "Health and Medicine",
-      "Cancer Research, Survival after Treatment"
+      "Cancer Research (Medium)"
     ]
   },
   {
@@ -472,7 +472,7 @@
     "text": "6. Test and Write\nCox regression compares the risk of dying between the groups. It gives a hazard ratio.\n\n\n\nHazard ratio\nMeaning\n\n\n\n\n1\nThe same risk at any time\n\n\nBelow 1\nLower risk than the reference group\n\n\nAbove 1\nHigher risk than the reference group\n\n\n\nThe first level of the factor is the reference, here “No medicine”.\n\nmodel &lt;- coxph(Surv(years, status) ~ treatment, data = patients)\n\ntidy(model, exponentiate = TRUE, conf.int = TRUE) %&gt;%\n  select(term, estimate, conf.low, conf.high, p.value)\n\n# A tibble: 2 × 5\n  term                       estimate conf.low conf.high p.value\n  &lt;chr&gt;                         &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;\n1 treatmentLevamisole           0.974    0.784     1.21  0.809  \n2 treatmentLevamisole + 5-FU    0.690    0.546     0.870 0.00175\n\n\nWith both medicines the hazard ratio is 0.69. At any time, the risk of dying was 31% lower than without medicine.\nThe model expects this ratio to be about the same during the whole study. Check it with cox.zph(). A small p-value is a warning.\n\ncox.zph(model)\n\n          chisq df    p\ntreatment  1.48  2 0.48\nGLOBAL     1.48  2 0.48\n\n\nThe p-value is 0.48, so there is no sign of a problem.\n\nPatients who got levamisole and 5-FU after the operation had a lower risk of dying than patients without medicine (hazard ratio 0.69, 95% CI 0.55 to 0.87, p = 0.002, n = 929 patients in three groups, 452 deaths). After 5 years 63% were alive with both medicines and 53% without. We found no clear effect of levamisole alone (hazard ratio 0.97, 95% CI 0.78 to 1.21).\n\nBe careful. Patients in a trial are often younger and healthier than other patients, so the effect may be different in a normal hospital. The trial is also old, and there are newer treatments now.",
     "crumbs": [
       "Health and Medicine",
-      "Cancer Research, Survival after Treatment"
+      "Cancer Research (Medium)"
     ]
   },
   {
@@ -483,7 +483,7 @@
     "text": "Try It Yourself\n\nUse the rows with etype == 1, the time until the cancer came back. What is the hazard ratio for both medicines?\nCancer in many lymph nodes (nodes) is a bad sign. Add it to the model for death. What does the hazard ratio mean?\n\n\n\n\n\n\n\nTipTask 1, click to see solution\n\n\n\n\n\n\ncancer_back &lt;- colon %&gt;%\n  filter(etype == 1) %&gt;%\n  mutate(years = time / 365.25)\n\ncoxph(Surv(years, status) ~ rx, data = cancer_back) %&gt;%\n  tidy(exponentiate = TRUE, conf.int = TRUE) %&gt;%\n  select(term, estimate, conf.low, conf.high)\n\n# A tibble: 2 × 4\n  term      estimate conf.low conf.high\n  &lt;chr&gt;        &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;\n1 rxLev        0.985    0.799     1.21 \n2 rxLev+5FU    0.599    0.475     0.756\n\n\nThe hazard ratio is 0.60 (95% CI 0.48 to 0.76), so the cancer came back less often with both medicines. 38 patients died without the cancer coming back. They count as censored here, so the model is only about the cancer coming back and not about all bad outcomes.\n\n\n\n\n\n\n\n\n\nTipTask 2, click to see solution\n\n\n\n\n\n\ncoxph(Surv(years, status) ~ treatment + nodes, data = patients) %&gt;%\n  tidy(exponentiate = TRUE, conf.int = TRUE) %&gt;%\n  select(term, estimate, conf.low, conf.high)\n\n# A tibble: 3 × 4\n  term                       estimate conf.low conf.high\n  &lt;chr&gt;                         &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;\n1 treatmentLevamisole           0.921    0.740     1.15 \n2 treatmentLevamisole + 5-FU    0.671    0.530     0.849\n3 nodes                         1.10     1.08      1.11 \n\n\nFor each extra lymph node with cancer, the risk of dying at any time is about 10% higher, for patients with the same treatment. The number of nodes is missing for 18 patients. coxph() leaves them out without a message in this table, so the model uses 911 patients and not 929.",
     "crumbs": [
       "Health and Medicine",
-      "Cancer Research, Survival after Treatment"
+      "Cancer Research (Medium)"
     ]
   },
   {
@@ -494,7 +494,7 @@
     "text": "Use It for Your Own Study\nYou can use the same code for the time until any event, such as a relapse, the birth of a child, a machine that breaks or a seed that germinates. You need one row for each patient or sample, with a time and a status.\nData source. Moertel and others studied levamisole and fluorouracil after surgery for colon cancer. The data comes from the R package survival.",
     "crumbs": [
       "Health and Medicine",
-      "Cancer Research, Survival after Treatment"
+      "Cancer Research (Medium)"
     ]
   },
   {
@@ -505,7 +505,7 @@
     "text": "1. Make a Plan\nThis is how a study in epidemiology goes, from the question to the text for the paper. You can use the same steps for a cohort, a register or a survey of your own.\nWrite the plan before you look at the results.\nThe exposure is what you think may matter, and the outcome is what it may lead to. We adjust for things that can affect both body weight and diabetes. See Which Variables Should You Include?\nWe don’t adjust for blood pressure or cholesterol. Obesity can change them, so they are partly a result of the exposure.",
     "crumbs": [
       "Health and Medicine",
-      "Epidemiology, Obesity and Diabetes"
+      "Epidemiology (Hard)"
     ]
   },
   {
@@ -516,7 +516,7 @@
     "text": "Part\nOur choice\n\n\n\n\nWho\nAdults of 20 years or older who are not pregnant\n\n\nExposure\nBMI in three groups, below 25, 25 to 29.9, and 30 or above\n\n\nOutcome\nDiabetes, told by a doctor or found in the blood test\n\n\nAdjust for\nAge, sex, education and smoking\n\n\nModel\nLogistic regression, because the outcome is yes or no",
     "crumbs": [
       "Health and Medicine",
-      "Epidemiology, Obesity and Diabetes"
+      "Epidemiology (Hard)"
     ]
   },
   {
@@ -527,7 +527,7 @@
     "text": "2. Get the Data\nNHANES asks people about their health, measures them and takes blood samples. The data is free for everyone. We use the years 2017 and 2018.\nAs in many studies, the data comes in several files. We made small copies with only the columns you need, and you read them from our website in a moment.\n\n\n\n\n\n\nNoteHow to read the original files\n\n\n\n\n\nThe original files are on the NHANES website in a format called XPT. The haven package can read them, and also files from SAS, SPSS and Stata.\n\nurl &lt;- \"https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/DIQ_J.xpt\"\ndownload.file(url, \"data/DIQ_J.xpt\", mode = \"wb\")\ndiabetes &lt;- haven::read_xpt(\"data/DIQ_J.xpt\")\n\n\n\n\n\nlibrary(tidyverse)\nlibrary(broom)\nlibrary(gtsummary)\nlibrary(survey)\n\ngtsummary makes tables and survey is for survey data. Install them once with install.packages(c(\"gtsummary\", \"survey\")).\n\nfolder &lt;- \"https://sufyansuleman.github.io/R_research/data/nhanes/\"\n\ndemographics &lt;- read_csv(paste0(folder, \"demographics.csv\"))\nbody_measures &lt;- read_csv(paste0(folder, \"body_measures.csv\"))\ndiabetes &lt;- read_csv(paste0(folder, \"diabetes.csv\"))\nhba1c &lt;- read_csv(paste0(folder, \"hba1c.csv\"))\nsmoking &lt;- read_csv(paste0(folder, \"smoking.csv\"))\n\npaste0() puts the address of the folder and the name of the file together.",
     "crumbs": [
       "Health and Medicine",
-      "Epidemiology, Obesity and Diabetes"
+      "Epidemiology (Hard)"
     ]
   },
   {
@@ -538,7 +538,7 @@
     "text": "3. Join the Files\nSEQN is the ID of each person. First check that no ID is there twice. The two numbers should be the same.\n\nnrow(demographics)\n\n[1] 9254\n\nn_distinct(demographics$SEQN)\n\n[1] 9254\n\n\nThen join everything to the demographics, because that file has all the people.\n\nnhanes &lt;- demographics %&gt;%\n  left_join(body_measures, by = \"SEQN\") %&gt;%\n  left_join(diabetes, by = \"SEQN\") %&gt;%\n  left_join(hba1c, by = \"SEQN\") %&gt;%\n  left_join(smoking, by = \"SEQN\")\n\nnrow(nhanes)\n\n[1] 9254\n\n\nThere are still 9254 rows, so no person was lost or added twice.",
     "crumbs": [
       "Health and Medicine",
-      "Epidemiology, Obesity and Diabetes"
+      "Epidemiology (Hard)"
     ]
   },
   {
@@ -549,7 +549,7 @@
     "text": "4. Read the Codebook\nThe answers are numbers. You can’t guess what they mean, so look in the codebook on the NHANES website. These are the ones we use.\n\n\n\n\n\n\n\n\nColumn\nWhat it is\nCodes\n\n\n\n\nRIAGENDR\nSex\n1 male, 2 female\n\n\nRIDAGEYR\nAge in years\n80 means 80 or older\n\n\nDMDEDUC2\nEducation\n1 and 2 less than high school, 3 high school, 4 and 5 college, 7 refused, 9 don’t know\n\n\nRIDEXPRG\nPregnant\n1 yes, 2 no, 3 can’t say\n\n\nBMXBMI\nBMI\nkg/m²\n\n\nDIQ010\nHas a doctor said you have diabetes?\n1 yes, 2 no, 3 borderline, 7 refused, 9 don’t know\n\n\nLBXGH\nHbA1c, the average blood sugar over the last months\nPercent\n\n\nSMQ020\nSmoked 100 cigarettes or more in your life\n1 yes, 2 no\n\n\nSMQ040\nSmoke now\n1 every day, 2 some days, 3 not at all\n\n\n\nCodes such as 7 and 9 are dangerous. If you forget them, R takes “don’t know” as the number 9.",
     "crumbs": [
       "Health and Medicine",
-      "Epidemiology, Obesity and Diabetes"
+      "Epidemiology (Hard)"
     ]
   },
   {
@@ -560,7 +560,7 @@
     "text": "5. Choose the People\nKeep the people who fit the plan, one step at a time, and count how many are left. A paper must show these numbers, often in a flow chart.\n\nadults &lt;- nhanes %&gt;%\n  filter(RIDAGEYR &gt;= 20)\n\nnot_pregnant &lt;- adults %&gt;%\n  filter(is.na(RIDEXPRG) | RIDEXPRG != 1)\n\nwith_blood_test &lt;- not_pregnant %&gt;%\n  filter(!is.na(LBXGH))\n\nwith_bmi &lt;- with_blood_test %&gt;%\n  filter(!is.na(BMXBMI))\n\ntibble(\n  step = c(\"Everyone\", \"20 years or older\", \"Not pregnant\", \"Has a blood test\", \"Has a BMI\"),\n  people = c(nrow(nhanes), nrow(adults), nrow(not_pregnant),\n             nrow(with_blood_test), nrow(with_bmi))\n)\n\n# A tibble: 5 × 2\n  step              people\n  &lt;chr&gt;              &lt;int&gt;\n1 Everyone            9254\n2 20 years or older   5569\n3 Not pregnant        5514\n4 Has a blood test    4971\n5 Has a BMI           4893\n\n\nOnly women from 20 to 44 have a value for pregnancy, so we also keep everyone with a missing value there.\n\n\n\n\n\n\nImportant\n\n\n\nWhy must everybody have a blood test? People without a test can only be counted as having diabetes if a doctor told them. We can’t say that the others are free of it. If you keep the first group and lose the second, diabetes looks more common than it is. Always ask if a missing value depends on the outcome.",
     "crumbs": [
       "Health and Medicine",
-      "Epidemiology, Obesity and Diabetes"
+      "Epidemiology (Hard)"
     ]
   },
   {
@@ -571,7 +571,7 @@
     "text": "6. Make the Variables\ncase_when() is like if_else() with several conditions. R uses the first one that is true, and gives NA if none of them is.\n\npeople &lt;- with_bmi %&gt;%\n  mutate(\n    age = RIDAGEYR,\n    sex = if_else(RIAGENDR == 1, \"Male\", \"Female\"),\n    education = case_when(\n      DMDEDUC2 %in% c(1, 2) ~ \"Less than high school\",\n      DMDEDUC2 == 3 ~ \"High school\",\n      DMDEDUC2 %in% c(4, 5) ~ \"College\"\n    ),\n    smoking = case_when(\n      SMQ020 == 2 ~ \"Never\",\n      SMQ040 == 3 ~ \"Former\",\n      SMQ040 %in% c(1, 2) ~ \"Current\"\n    ),\n    bmi_group = cut(\n      BMXBMI,\n      breaks = c(0, 25, 30, Inf),\n      right = FALSE,\n      labels = c(\"Below 25\", \"25 to 29.9\", \"30 or above\")\n    ),\n    diabetes = case_when(\n      DIQ010 == 1 | LBXGH &gt;= 6.5 ~ \"Yes\",\n      DIQ010 %in% c(2, 3) ~ \"No\"\n    )\n  ) %&gt;%\n  mutate(\n    sex = factor(sex, levels = c(\"Female\", \"Male\")),\n    education = factor(education, levels = c(\"College\", \"High school\", \"Less than high school\")),\n    smoking = factor(smoking, levels = c(\"Never\", \"Former\", \"Current\")),\n    diabetes = factor(diabetes, levels = c(\"No\", \"Yes\"))\n  )\n\n\ncut() divides a number into groups. right = FALSE puts a BMI of exactly 25 in the group “25 to 29.9”.\nAn HbA1c of 6.5% or higher is one of the usual limits for diabetes.\nThe first level of each factor is the reference in the model.\n\nNow check that the recoding did what you wanted. Compare the old column with the new one.\n\npeople %&gt;%\n  count(DIQ010, diabetes)\n\n# A tibble: 6 × 3\n  DIQ010 diabetes     n\n   &lt;dbl&gt; &lt;fct&gt;    &lt;int&gt;\n1      1 Yes        785\n2      2 No        3801\n3      2 Yes        146\n4      3 No         119\n5      3 Yes         38\n6      9 &lt;NA&gt;         4\n\n\nOf those who said no or borderline, 184 had an HbA1c of 6.5% or more. They may have diabetes without knowing it. The 4 people who answered “don’t know” are missing now, as they should be.\n\nMissing Values\n\npeople %&gt;%\n  select(age, sex, education, smoking, bmi_group, diabetes) %&gt;%\n  is.na() %&gt;%\n  colSums()\n\n      age       sex education   smoking bmi_group  diabetes \n        0         0         9         0         0         4 \n\nanalysis &lt;- people %&gt;%\n  drop_na(age, sex, education, smoking, bmi_group, diabetes)\n\nnrow(analysis)\n\n[1] 4881\n\n\nOnly 12 people are lost here. But look back at step 5. There we lost 543 of 5514 people because they had no blood test, which is about 10%. That is enough to matter if they are different from the others, so we say it in the paper. When a lot is missing, a method called multiple imputation can help. Ask a statistician about it.",
     "crumbs": [
       "Health and Medicine",
-      "Epidemiology, Obesity and Diabetes"
+      "Epidemiology (Hard)"
     ]
   },
   {
@@ -582,7 +582,7 @@
     "text": "7. Describe the People\nThe first table in almost every paper describes the participants. It is called Table 1. Use one column for each exposure group.\n\nanalysis %&gt;%\n  select(bmi_group, age, sex, education, smoking, diabetes) %&gt;%\n  tbl_summary(\n    by = bmi_group,\n    statistic = all_continuous() ~ \"{mean} ({sd})\",\n    label = list(\n      age ~ \"Age (years)\", sex ~ \"Sex\", education ~ \"Education\",\n      smoking ~ \"Smoking\", diabetes ~ \"Diabetes\"\n    )\n  ) %&gt;%\n  add_overall()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCharacteristic\nOverall\nN = 4,8811\nBelow 25\nN = 1,2541\n25 to 29.9\nN = 1,5741\n30 or above\nN = 2,0531\n\n\n\n\nAge (years)\n52 (18)\n49 (19)\n54 (17)\n51 (17)\n\n\nSex\n\n\n\n\n\n\n\n\n\n\n    Female\n2,514 (52%)\n680 (54%)\n722 (46%)\n1,112 (54%)\n\n\n    Male\n2,367 (48%)\n574 (46%)\n852 (54%)\n941 (46%)\n\n\nEducation\n\n\n\n\n\n\n\n\n\n\n    College\n2,747 (56%)\n714 (57%)\n890 (57%)\n1,143 (56%)\n\n\n    High school\n1,170 (24%)\n306 (24%)\n346 (22%)\n518 (25%)\n\n\n    Less than high school\n964 (20%)\n234 (19%)\n338 (21%)\n392 (19%)\n\n\nSmoking\n\n\n\n\n\n\n\n\n\n\n    Never\n2,814 (58%)\n744 (59%)\n928 (59%)\n1,142 (56%)\n\n\n    Former\n1,183 (24%)\n228 (18%)\n392 (25%)\n563 (27%)\n\n\n    Current\n884 (18%)\n282 (22%)\n254 (16%)\n348 (17%)\n\n\nDiabetes\n966 (20%)\n125 (10.0%)\n284 (18%)\n557 (27%)\n\n\n\n1 Mean (SD); n (%)\n\n\n\n\n\n\n\n\nDiabetes is found in 10% of those with a BMI below 25 and in 27% of those with a BMI of 30 or above. But the groups are different in other ways too. For example, people with a BMI below 25 are a little younger.\nYou don’t need p-values in Table 1. Look at how large the differences are.",
     "crumbs": [
       "Health and Medicine",
-      "Epidemiology, Obesity and Diabetes"
+      "Epidemiology (Hard)"
     ]
   },
   {
@@ -593,7 +593,7 @@
     "text": "8. Plot the Data\nAge is important for diabetes, so look at each age group.\n\nanalysis %&gt;%\n  mutate(age_group = cut(age, c(20, 40, 60, Inf), right = FALSE,\n                         labels = c(\"20 to 39\", \"40 to 59\", \"60 or older\"))) %&gt;%\n  group_by(age_group, bmi_group) %&gt;%\n  summarise(n = n(), percent = 100 * mean(diabetes == \"Yes\"), .groups = \"drop\") %&gt;%\n  ggplot(aes(x = age_group, y = percent, fill = bmi_group)) +\n  geom_col(position = \"dodge\") +\n  scale_fill_brewer(palette = \"Blues\") +\n  labs(x = \"Age (years)\", y = \"People with diabetes (%)\", fill = \"BMI\") +\n  theme_classic()\n\n\n\n\n\n\n\n\nIn every age group, diabetes is more common when the BMI is higher. That is a good sign. The pattern is not only caused by age.",
     "crumbs": [
       "Health and Medicine",
-      "Epidemiology, Obesity and Diabetes"
+      "Epidemiology (Hard)"
     ]
   },
   {
@@ -601,10 +601,10 @@
     "href": "case-studies/epidemiology.html#fit-the-models",
     "title": "Epidemiology, Obesity and Diabetes",
     "section": "9. Fit the Models",
-    "text": "9. Fit the Models\nFit one model without adjustment and one with. This shows the reader how much the other variables matter.\n\ncrude &lt;- glm(diabetes ~ bmi_group, data = analysis, family = binomial)\n\nadjusted &lt;- glm(diabetes ~ bmi_group + age + sex + education + smoking,\n                data = analysis, family = binomial)\n\nresults &lt;- bind_rows(\n  Crude = tidy(crude, exponentiate = TRUE, conf.int = TRUE),\n  Adjusted = tidy(adjusted, exponentiate = TRUE, conf.int = TRUE),\n  .id = \"model\"\n) %&gt;%\n  filter(str_detect(term, \"bmi_group\")) %&gt;%\n  mutate(term = str_remove(term, \"bmi_group\")) %&gt;%\n  select(model, term, estimate, conf.low, conf.high)\n\nresults\n\n# A tibble: 4 × 5\n  model    term        estimate conf.low conf.high\n  &lt;chr&gt;    &lt;chr&gt;          &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;\n1 Crude    25 to 29.9      1.99     1.59      2.50\n2 Crude    30 or above     3.36     2.74      4.16\n3 Adjusted 25 to 29.9      1.79     1.42      2.28\n4 Adjusted 30 or above     3.77     3.03      4.73\n\n\n\nggplot(results, aes(x = estimate, y = term, color = model)) +\n  geom_vline(xintercept = 1, linetype = \"dashed\") +\n  geom_pointrange(aes(xmin = conf.low, xmax = conf.high),\n                  position = position_dodge(width = 0.4)) +\n  scale_x_log10(breaks = c(1, 2, 3, 4, 5)) +\n  scale_color_brewer(palette = \"Dark2\") +\n  labs(x = \"Odds ratio for diabetes (95% CI)\", y = \"BMI\", color = \"Model\") +\n  theme_classic()\n\n\n\n\n\n\n\n\nThis is called a forest plot. The dashed line at 1 means no difference from people with a BMI below 25. Odds ratios are drawn on a log scale, so that 2 and 0.5 are equally far from 1.\nAfter adjusting, the odds of diabetes are 3.8 times as high with a BMI of 30 or above (95% CI 3.0 to 4.7).\n\n\n\n\n\n\nNote\n\n\n\nAn odds ratio of 3.8 is not “3.8 times more people”. Diabetes is common here. In Table 1, 27% is only 2.7 times 10%. See Odds Are Not the Same as Risk.",
+    "text": "9. Fit the Models\nFit one model without adjustment and one with. This shows the reader how much the other variables matter.\n\ncrude &lt;- glm(diabetes ~ bmi_group, data = analysis, family = binomial)\n\nadjusted &lt;- glm(diabetes ~ bmi_group + age + sex + education + smoking,\n                data = analysis, family = binomial)\n\nresults &lt;- bind_rows(\n  Crude = tidy(crude, exponentiate = TRUE, conf.int = TRUE),\n  Adjusted = tidy(adjusted, exponentiate = TRUE, conf.int = TRUE),\n  .id = \"model\"\n) %&gt;%\n  filter(str_detect(term, \"bmi_group\")) %&gt;%\n  mutate(term = str_remove(term, \"bmi_group\")) %&gt;%\n  select(model, term, estimate, conf.low, conf.high)\n\nresults\n\n# A tibble: 4 × 5\n  model    term        estimate conf.low conf.high\n  &lt;chr&gt;    &lt;chr&gt;          &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;\n1 Crude    25 to 29.9      1.99     1.59      2.50\n2 Crude    30 or above     3.36     2.74      4.16\n3 Adjusted 25 to 29.9      1.79     1.42      2.28\n4 Adjusted 30 or above     3.77     3.03      4.73\n\n\n\nggplot(results, aes(x = estimate, y = term, color = model)) +\n  geom_vline(xintercept = 1, linetype = \"dashed\") +\n  geom_pointrange(aes(xmin = conf.low, xmax = conf.high),\n                  position = position_dodge(width = 0.4)) +\n  scale_x_log10(breaks = c(1, 2, 3, 4, 5)) +\n  scale_color_brewer(palette = \"Dark2\") +\n  labs(x = \"Odds ratio for diabetes (95% CI)\", y = \"BMI\", color = \"Model\") +\n  theme_classic()\n\n\n\n\n\n\n\n\nThis is called a forest plot. The dashed line at 1 means no difference from people with a BMI below 25. Odds ratios are drawn on a log scale, so that 2 and 0.5 are equally far from 1.\nAfter adjusting, the odds of diabetes are 3.8 times as high with a BMI of 30 or above (95% CI 3.0 to 4.7).\n\n\n\n\n\n\nNote\n\n\n\nAn odds ratio of 3.8 is not “3.8 times more people”. Diabetes is common here. In Table 1, 27% is only 2.7 times 10%. See Odds Are Not the Same as Risk.\n\n\nSave the figure in your results folder. ggsave() takes the last plot you made.\n\nggsave(\"results/odds_ratios.png\", width = 6.5, height = 2.8, dpi = 300)",
     "crumbs": [
       "Health and Medicine",
-      "Epidemiology, Obesity and Diabetes"
+      "Epidemiology (Hard)"
     ]
   },
   {
@@ -615,7 +615,7 @@
     "text": "10. Use the Survey Weights\nHow many adults in the USA have diabetes? You may want to take the percentage in our data.\n\nmean(analysis$diabetes == \"Yes\")\n\n[1] 0.1979103\n\n\nThis is not the answer. NHANES invites more older people and more people from small population groups than there are in the country, so that there is enough data about them. Each person has a weight, which says how many people in the country they stand for.\nThe survey package uses the weights. It also needs to know that people were chosen area by area, because people from the same area are similar.\n\nsurvey_data &lt;- nhanes %&gt;%\n  filter(WTMEC2YR &gt; 0) %&gt;%\n  select(SEQN, WTMEC2YR, SDMVPSU, SDMVSTRA) %&gt;%\n  left_join(\n    analysis %&gt;%\n      select(SEQN, age, sex, education, smoking, bmi_group, diabetes),\n    by = \"SEQN\"\n  )\n\ndesign &lt;- svydesign(\n  ids = ~SDMVPSU,\n  strata = ~SDMVSTRA,\n  weights = ~WTMEC2YR,\n  nest = TRUE,\n  data = survey_data\n) %&gt;%\n  subset(SEQN %in% analysis$SEQN)\n\nFirst give the design everybody who was examined, and then use subset(). If you remove people before, the confidence intervals can be wrong.\n\nprevalence &lt;- svymean(~diabetes, design)\nprevalence\n\n               mean     SE\ndiabetesNo  0.85943 0.0059\ndiabetesYes 0.14057 0.0059\n\nconfint(prevalence)\n\n                2.5 %    97.5 %\ndiabetesNo  0.8478122 0.8710435\ndiabetesYes 0.1289565 0.1521878\n\n\nAbout 14% of adults in the USA had diabetes (95% CI 13% to 15%), and not 20%.\nNow fit the adjusted model with the weights. Use svyglm() and quasibinomial().\n\nweighted &lt;- svyglm(diabetes ~ bmi_group + age + sex + education + smoking,\n                   design = design, family = quasibinomial())\n\ntidy(weighted, exponentiate = TRUE, conf.int = TRUE) %&gt;%\n  filter(str_detect(term, \"bmi_group\")) %&gt;%\n  select(term, estimate, conf.low, conf.high)\n\n# A tibble: 2 × 4\n  term                 estimate conf.low conf.high\n  &lt;chr&gt;                   &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;\n1 bmi_group25 to 29.9      2.05     1.37      3.08\n2 bmi_group30 or above     4.98     3.26      7.63\n\n\nThe odds ratio is now 5.0 (95% CI 3.3 to 7.6). The conclusion is the same, but the number is higher and the interval is wider. For a survey such as NHANES, report the weighted result. Most cohorts, such as patients from one hospital, have no weights, and then you stop after step 9.",
     "crumbs": [
       "Health and Medicine",
-      "Epidemiology, Obesity and Diabetes"
+      "Epidemiology (Hard)"
     ]
   },
   {
@@ -626,7 +626,7 @@
     "text": "11. Write It Up\nMethods\n\nWe used data from the National Health and Nutrition Examination Survey (NHANES) 2017 to 2018. We included adults of 20 years or older who were not pregnant and had a measurement of HbA1c and BMI. Diabetes was defined as a diagnosis from a doctor or an HbA1c of 6.5% or higher. The association between BMI and diabetes was estimated with logistic regression, adjusted for age, sex, education and smoking. People with missing values were excluded (n = 12). The prevalence and the odds ratios were calculated with survey weights that take the sampling design into account. Table 1 describes the participants and is not weighted.\n\nResults\n\nOf 9254 participants, 4881 were included. The prevalence of diabetes was 14% (95% CI 13 to 15). Compared with a BMI below 25, the odds of diabetes were higher with a BMI of 25 to 29.9 (odds ratio 2.1, 95% CI 1.4 to 3.1) and of 30 or above (odds ratio 5.0, 95% CI 3.3 to 7.6).\n\nWhat this study can’t tell you\n\nWhat came first. Weight and diabetes were measured at the same time. This is a cross-sectional study. Diabetes and its treatment can also change the weight.\nIf it is a cause. We didn’t adjust for diet, physical activity or family history, and they may explain a part of the result.\nIf age is fully taken into account. The model expects age to have the same effect at 30 as at 70, which is too simple. We tried a model where the effect of age can change. The weighted odds ratio for a BMI of 30 or above was then 4.7 and not 5.0, so the conclusion is the same.\nWhich type of diabetes. The question didn’t separate type 1 and type 2.\nWhat the missing people would show. About 10% had no blood test, and they may be different from the others.\n\nSay this openly in the discussion. Reviewers will ask.",
     "crumbs": [
       "Health and Medicine",
-      "Epidemiology, Obesity and Diabetes"
+      "Epidemiology (Hard)"
     ]
   },
   {
@@ -637,7 +637,7 @@
     "text": "Try It Yourself\n\nMany studies also adjust for ethnicity, RIDRETH3. The codes are 1 Mexican American, 2 other Hispanic, 3 non-Hispanic White, 4 non-Hispanic Black, 6 non-Hispanic Asian and 7 other. Add it to the adjusted model from step 9, with group 3 as the reference. What happens to the odds ratio for a BMI of 30 or above?\nIs the association different in men and women? Add an interaction to the adjusted model from step 9.\nUse the waist, BMXWAIST, in place of BMI. What is the odds ratio for a waist that is 10 cm larger?\n\n\n\n\n\n\n\nTipTask 1, click to see solution\n\n\n\n\n\n\nanalysis &lt;- analysis %&gt;%\n  mutate(ethnicity = relevel(factor(RIDRETH3), ref = \"3\"))\n\nglm(diabetes ~ bmi_group + age + sex + education + smoking + ethnicity,\n    data = analysis, family = binomial) %&gt;%\n  tidy(exponentiate = TRUE, conf.int = TRUE) %&gt;%\n  filter(str_detect(term, \"bmi_group\")) %&gt;%\n  select(term, estimate, conf.low, conf.high)\n\n# A tibble: 2 × 4\n  term                 estimate conf.low conf.high\n  &lt;chr&gt;                   &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;\n1 bmi_group25 to 29.9      1.93     1.52      2.47\n2 bmi_group30 or above     4.49     3.56      5.71\n\n\nThe odds ratio goes up from 3.8 to 4.5. In this data diabetes is more common in several of the other groups. One of them, non-Hispanic Asian, also has a low BMI on average, and this hid a part of the association.\n\n\n\n\n\n\n\n\n\nTipTask 2, click to see solution\n\n\n\n\n\n\nglm(diabetes ~ bmi_group * sex + age + education + smoking,\n    data = analysis, family = binomial) %&gt;%\n  tidy(exponentiate = TRUE, conf.int = TRUE) %&gt;%\n  filter(str_detect(term, \":\")) %&gt;%\n  select(term, estimate, conf.low, conf.high)\n\n# A tibble: 2 × 4\n  term                         estimate conf.low conf.high\n  &lt;chr&gt;                           &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;\n1 bmi_group25 to 29.9:sexMale     1.12     0.694      1.80\n2 bmi_group30 or above:sexMale    0.897    0.576      1.40\n\n\nBoth intervals contain 1, so we found no clear evidence that the association is different in men and women.\n\n\n\n\n\n\n\n\n\nTipTask 3, click to see solution\n\n\n\n\n\n\nanalysis %&gt;%\n  mutate(waist_10cm = BMXWAIST / 10) %&gt;%\n  glm(diabetes ~ waist_10cm + age + sex + education + smoking,\n      data = ., family = binomial) %&gt;%\n  tidy(exponentiate = TRUE, conf.int = TRUE) %&gt;%\n  filter(term == \"waist_10cm\") %&gt;%\n  select(term, estimate, conf.low, conf.high)\n\n# A tibble: 1 × 4\n  term       estimate conf.low conf.high\n  &lt;chr&gt;         &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;\n1 waist_10cm     1.47     1.40      1.55\n\n\nWhen you divide by 10, one unit is 10 cm. The dot in data = . tells the pipe where to put the data, because glm() doesn’t take it first. Some people have no waist measurement, so this model uses fewer people.",
     "crumbs": [
       "Health and Medicine",
-      "Epidemiology, Obesity and Diabetes"
+      "Epidemiology (Hard)"
     ]
   },
   {
@@ -648,7 +648,7 @@
     "text": "Use It for Your Own Study\n\nThe plan is written before I see the results.\nI know what every code means, also 7, 9 and 99.\nI count the people after each step.\nI compare old and new columns after recoding.\nTable 1 shows the groups I compare.\nI show the crude and the adjusted result.\nI say what the study can’t tell.\n\nMany journals want you to follow the STROBE checklist for observational studies. Read it when you plan your study.\nData source. Centers for Disease Control and Prevention (CDC), National Center for Health Statistics. National Health and Nutrition Examination Survey 2017 to 2018. The data may be used only for statistics, and you must not try to find out who the people are.",
     "crumbs": [
       "Health and Medicine",
-      "Epidemiology, Obesity and Diabetes"
+      "Epidemiology (Hard)"
     ]
   },
   {
@@ -659,7 +659,7 @@
     "text": "1. The Question\nOzone near the ground is bad for the lungs. It is made when sunlight hits polluted air. We want to know if there is more of it on hot days, because hot days are becoming more common.",
     "crumbs": [
       "Environment and Plants",
-      "Environmental Health, Ozone on Hot Days"
+      "Environmental Health (Easy)"
     ]
   },
   {
@@ -670,7 +670,7 @@
     "text": "2. Get the Data\nairquality comes with R, so you don’t need to download anything.\n\nlibrary(tidyverse)\nlibrary(broom)\n\nhead(airquality)\n\n  Ozone Solar.R Wind Temp Month Day\n1    41     190  7.4   67     5   1\n2    36     118  8.0   72     5   2\n3    12     149 12.6   74     5   3\n4    18     313 11.5   62     5   4\n5    NA      NA 14.3   56     5   5\n6    28      NA 14.9   66     5   6\n\n\n\n\n\nColumn\nMeaning\n\n\n\n\nOzone\nOzone, in parts per billion\n\n\nSolar.R\nSunlight\n\n\nWind\nWind, in miles per hour\n\n\nTemp\nHighest temperature of the day, in Fahrenheit",
     "crumbs": [
       "Environment and Plants",
-      "Environmental Health, Ozone on Hot Days"
+      "Environmental Health (Easy)"
     ]
   },
   {
@@ -681,7 +681,7 @@
     "text": "3. Clean the Data\nChange the temperature to Celsius and give the months names.\n\nair &lt;- airquality %&gt;%\n  mutate(\n    temp = (Temp - 32) * 5 / 9,\n    month = factor(Month, levels = 5:9,\n                   labels = c(\"May\", \"June\", \"July\", \"August\", \"September\"))\n  ) %&gt;%\n  select(month, day = Day, ozone = Ozone, sun = Solar.R, wind = Wind, temp)\n\nHow many days have no ozone value?\n\nair %&gt;%\n  group_by(month) %&gt;%\n  summarise(days = n(), missing_ozone = sum(is.na(ozone)))\n\n# A tibble: 5 × 3\n  month      days missing_ozone\n  &lt;fct&gt;     &lt;int&gt;         &lt;int&gt;\n1 May          31             5\n2 June         30            21\n3 July         31             5\n4 August       31             5\n5 September    30             1\n\n\nIn June, 21 of 30 days are missing. So we know very little about June, and we should say so. Now keep the days with an ozone value.\n\nair_ozone &lt;- air %&gt;%\n  filter(!is.na(ozone))\n\nnrow(air_ozone)\n\n[1] 116",
     "crumbs": [
       "Environment and Plants",
-      "Environmental Health, Ozone on Hot Days"
+      "Environmental Health (Easy)"
     ]
   },
   {
@@ -692,7 +692,7 @@
     "text": "4. Summarise\nMake three groups of days.\n\nair_ozone %&gt;%\n  mutate(\n    day_type = case_when(\n      temp &lt; 22 ~ \"Below 22\",\n      temp &lt; 29 ~ \"22 to 28.9\",\n      TRUE ~ \"29 or above\"\n    ),\n    day_type = factor(day_type, levels = c(\"Below 22\", \"22 to 28.9\", \"29 or above\"))\n  ) %&gt;%\n  group_by(day_type) %&gt;%\n  summarise(days = n(), median_ozone = median(ozone), highest = max(ozone))\n\n# A tibble: 3 × 4\n  day_type     days median_ozone highest\n  &lt;fct&gt;       &lt;int&gt;        &lt;dbl&gt;   &lt;int&gt;\n1 Below 22       30           18      41\n2 22 to 28.9     55           28     168\n3 29 or above    31           78     122\n\n\nTRUE ~ at the end of case_when() means “all the others”. The hot days have much more ozone.",
     "crumbs": [
       "Environment and Plants",
-      "Environmental Health, Ozone on Hot Days"
+      "Environmental Health (Easy)"
     ]
   },
   {
@@ -700,10 +700,10 @@
     "href": "case-studies/environment.html#plot",
     "title": "Environmental Health, Ozone on Hot Days",
     "section": "5. Plot",
-    "text": "5. Plot\n\nggplot(air_ozone, aes(x = temp, y = ozone)) +\n  geom_point(color = \"#D55E00\", alpha = 0.6) +\n  geom_smooth(method = \"lm\", color = \"black\") +\n  scale_y_log10() +\n  labs(x = \"Highest temperature (°C)\", y = \"Ozone (ppb, log scale)\") +\n  theme_classic()\n\n\n\n\n\n\n\n\nOzone has many low values and a few very high ones, so we use a log scale.",
+    "text": "5. Plot\n\nggplot(air_ozone, aes(x = temp, y = ozone)) +\n  geom_point(color = \"#D55E00\", alpha = 0.6) +\n  geom_smooth(method = \"lm\", color = \"black\") +\n  scale_y_log10() +\n  labs(x = \"Highest temperature (°C)\", y = \"Ozone (ppb, log scale)\") +\n  theme_classic()\n\n\n\n\n\n\n\n\nOzone has many low values and a few very high ones, so we use a log scale.\nSave the figure in your results folder. ggsave() takes the last plot you made.\n\nggsave(\"results/ozone.png\", width = 6, height = 3.8, dpi = 300)",
     "crumbs": [
       "Environment and Plants",
-      "Environmental Health, Ozone on Hot Days"
+      "Environmental Health (Easy)"
     ]
   },
   {
@@ -714,7 +714,7 @@
     "text": "6. Test and Write\nUse log2(ozone) in the model. To get back to normal numbers, calculate 2^estimate. This says how many times higher the ozone is for each degree.\n\nmodel &lt;- lm(log2(ozone) ~ temp, data = air_ozone)\n\ntidy(model, conf.int = TRUE) %&gt;%\n  filter(term == \"temp\") %&gt;%\n  mutate(\n    percent = 100 * (2^estimate - 1),\n    percent_low = 100 * (2^conf.low - 1),\n    percent_high = 100 * (2^conf.high - 1)\n  ) %&gt;%\n  select(term, percent, percent_low, percent_high)\n\n# A tibble: 1 × 4\n  term  percent percent_low percent_high\n  &lt;chr&gt;   &lt;dbl&gt;       &lt;dbl&gt;        &lt;dbl&gt;\n1 temp     12.9        10.6         15.3\n\n\n\nOzone was 13% higher for each degree the day was warmer (95% CI 11 to 15, linear regression on log ozone, n = 116 days).\n\nBe careful. Today’s weather is like yesterday’s, so the days are not completely independent, and the real interval is a little wider. For long series of days, search for time series regression.",
     "crumbs": [
       "Environment and Plants",
-      "Environmental Health, Ozone on Hot Days"
+      "Environmental Health (Easy)"
     ]
   },
   {
@@ -725,7 +725,7 @@
     "text": "Try It Yourself\n\nHot days are often sunny with little wind. Add wind and sun to the model. Is there still an association with temperature?\nThe US limit for ozone is now 70 ppb over 8 hours. In which months are the most days above 70 in our data?\n\n\n\n\n\n\n\nTipTask 1, click to see solution\n\n\n\n\n\n\nadjusted &lt;- lm(log2(ozone) ~ temp + wind + sun, data = air_ozone)\n\ntidy(adjusted, conf.int = TRUE) %&gt;%\n  filter(term == \"temp\") %&gt;%\n  mutate(\n    percent = 100 * (2^estimate - 1),\n    percent_low = 100 * (2^conf.low - 1),\n    percent_high = 100 * (2^conf.high - 1)\n  ) %&gt;%\n  select(term, percent, percent_low, percent_high)\n\n# A tibble: 1 × 4\n  term  percent percent_low percent_high\n  &lt;chr&gt;   &lt;dbl&gt;       &lt;dbl&gt;        &lt;dbl&gt;\n1 temp     9.25        6.91         11.7\n\nnobs(adjusted)\n\n[1] 111\n\n\nYes. On days with the same wind and sunlight, ozone is about 9% higher for each degree. The model uses 111 days, because sunlight is missing for five of them.\n\n\n\n\n\n\n\n\n\nTipTask 2, click to see solution\n\n\n\n\n\n\nair_ozone %&gt;%\n  group_by(month) %&gt;%\n  summarise(days = n(), above_70 = sum(ozone &gt; 70))\n\n# A tibble: 5 × 3\n  month      days above_70\n  &lt;fct&gt;     &lt;int&gt;    &lt;int&gt;\n1 May          26        1\n2 June          9        1\n3 July         26        9\n4 August       26       10\n5 September    29        4\n\n\nAugust has the most, 10 days, and July has 9. Our data has another type of mean than the limit, so you can compare the months but not say that the limit was broken.",
     "crumbs": [
       "Environment and Plants",
-      "Environmental Health, Ozone on Hot Days"
+      "Environmental Health (Easy)"
     ]
   },
   {
@@ -736,7 +736,7 @@
     "text": "Use It for Your Own Study\nUse the same code for measurements over days, such as pollen, noise, water quality or the number of patients in an emergency department.\nData source. airquality in R, from the New York State Department of Conservation and the National Weather Service.",
     "crumbs": [
       "Environment and Plants",
-      "Environmental Health, Ozone on Hot Days"
+      "Environmental Health (Easy)"
     ]
   },
   {
@@ -747,7 +747,7 @@
     "text": "1. The Question\nPlants need nitrogen (N), phosphate (P) and potassium (K). In this trial, peas were grown on small plots with or without each of them. We want to know which one increases the yield.\nThe soil is not the same everywhere in a field. So the field was divided into 6 blocks with 4 plots in each. Chance decided which plot got which fertiliser. You met blocks in Statistics 1.",
     "crumbs": [
       "Environment and Plants",
-      "Plant Science, Fertiliser in a Field Trial"
+      "Plant Science (Easy)"
     ]
   },
   {
@@ -758,7 +758,7 @@
     "text": "2. Get the Data\nnpk comes with R.\n\nlibrary(tidyverse)\nlibrary(broom)\n\nhead(npk)\n\n  block N P K yield\n1     1 0 1 1  49.5\n2     1 1 1 0  62.8\n3     1 0 0 0  46.8\n4     1 1 0 1  57.0\n5     2 1 0 0  59.8\n6     2 1 1 1  58.5\n\n\nEach row is one plot. In N, P and K, 1 means that the plot got it and 0 that it didn’t. yield is the weight of the peas in pounds.",
     "crumbs": [
       "Environment and Plants",
-      "Plant Science, Fertiliser in a Field Trial"
+      "Plant Science (Easy)"
     ]
   },
   {
@@ -769,7 +769,7 @@
     "text": "3. Clean the Data\nChange the numbers to clear words and pounds to kilograms.\n\npeas &lt;- npk %&gt;%\n  mutate(\n    nitrogen = if_else(N == 1, \"Yes\", \"No\"),\n    phosphate = if_else(P == 1, \"Yes\", \"No\"),\n    potassium = if_else(K == 1, \"Yes\", \"No\"),\n    yield_kg = yield * 0.4536\n  ) %&gt;%\n  select(block, nitrogen, phosphate, potassium, yield_kg)\n\npeas %&gt;%\n  count(nitrogen, phosphate, potassium)\n\n  nitrogen phosphate potassium n\n1       No        No        No 3\n2       No        No       Yes 3\n3       No       Yes        No 3\n4       No       Yes       Yes 3\n5      Yes        No        No 3\n6      Yes        No       Yes 3\n7      Yes       Yes        No 3\n8      Yes       Yes       Yes 3\n\n\nEach combination was used on 3 plots, so the trial is balanced.",
     "crumbs": [
       "Environment and Plants",
-      "Plant Science, Fertiliser in a Field Trial"
+      "Plant Science (Easy)"
     ]
   },
   {
@@ -780,7 +780,7 @@
     "text": "4. Summarise\nWe want the mean with and without each fertiliser. Make the data long first, and then one group_by() is enough.\n\npeas_long &lt;- peas %&gt;%\n  pivot_longer(\n    c(nitrogen, phosphate, potassium),\n    names_to = \"fertiliser\",\n    values_to = \"used\"\n  )\n\npeas_long %&gt;%\n  group_by(fertiliser, used) %&gt;%\n  summarise(plots = n(), mean_yield = mean(yield_kg), .groups = \"drop\") %&gt;%\n  pivot_wider(names_from = used, values_from = mean_yield) %&gt;%\n  mutate(difference = Yes - No)\n\n# A tibble: 3 × 5\n  fertiliser plots    No   Yes difference\n  &lt;chr&gt;      &lt;int&gt; &lt;dbl&gt; &lt;dbl&gt;      &lt;dbl&gt;\n1 nitrogen      12  23.6  26.2      2.55 \n2 phosphate     12  25.2  24.6     -0.537\n3 potassium     12  25.8  24.0     -1.81 \n\n\nPlots with nitrogen gave 2.5 kg more. Plots with potassium gave less.",
     "crumbs": [
       "Environment and Plants",
-      "Plant Science, Fertiliser in a Field Trial"
+      "Plant Science (Easy)"
     ]
   },
   {
@@ -788,10 +788,10 @@
     "href": "case-studies/plant-science.html#plot",
     "title": "Plant Science, Fertiliser in a Field Trial",
     "section": "5. Plot",
-    "text": "5. Plot\n\nggplot(peas_long, aes(x = used, y = yield_kg)) +\n  geom_jitter(width = 0.1, height = 0, color = \"#009E73\") +\n  stat_summary(fun = mean, geom = \"crossbar\", width = 0.4) +\n  facet_wrap(~fertiliser) +\n  labs(x = \"Fertiliser used\", y = \"Yield (kg per plot)\") +\n  theme_classic()",
+    "text": "5. Plot\n\nggplot(peas_long, aes(x = used, y = yield_kg)) +\n  geom_jitter(width = 0.1, height = 0, color = \"#009E73\") +\n  stat_summary(fun = mean, geom = \"crossbar\", width = 0.4) +\n  facet_wrap(~fertiliser) +\n  labs(x = \"Fertiliser used\", y = \"Yield (kg per plot)\") +\n  theme_classic()\n\n\n\n\n\n\n\n\nSave the figure in your results folder. ggsave() takes the last plot you made.\n\nggsave(\"results/peas.png\", width = 7, height = 3.6, dpi = 300)",
     "crumbs": [
       "Environment and Plants",
-      "Plant Science, Fertiliser in a Field Trial"
+      "Plant Science (Easy)"
     ]
   },
   {
@@ -802,7 +802,7 @@
     "text": "6. Test and Write\nPut all three in one model, together with the block.\n\nmodel &lt;- lm(yield_kg ~ nitrogen + phosphate + potassium + block, data = peas)\n\ntidy(model, conf.int = TRUE) %&gt;%\n  filter(!str_detect(term, \"block\"), term != \"(Intercept)\") %&gt;%\n  select(term, estimate, conf.low, conf.high, p.value)\n\n# A tibble: 3 × 5\n  term         estimate conf.low conf.high p.value\n  &lt;chr&gt;           &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;\n1 nitrogenYes     2.55     0.968     4.13  0.00366\n2 phosphateYes   -0.537   -2.12      1.04  0.480  \n3 potassiumYes   -1.81    -3.39     -0.227 0.0277 \n\n\n!str_detect(term, \"block\") removes the rows about the blocks. We need the blocks in the model, but we don’t study them.\n\nNitrogen increased the yield by 2.5 kg per plot (95% CI 1.0 to 4.1, p = 0.004, linear model with block, n = 24 plots). Potassium decreased it by 1.8 kg (95% CI 0.2 to 3.4, p = 0.03). We found no clear effect of phosphate (difference -0.5 kg, 95% CI -2.1 to 1.0).\n\nWe can write “increased”, because chance decided which plots got nitrogen.\nBe careful. This is one field in one year. The soil may already have had enough phosphate. In another place or with other weather, the answer may be different, so field trials are often repeated for several years.",
     "crumbs": [
       "Environment and Plants",
-      "Plant Science, Fertiliser in a Field Trial"
+      "Plant Science (Easy)"
     ]
   },
   {
@@ -813,7 +813,7 @@
     "text": "Try It Yourself\n\nFit the model without block. What happens to the confidence interval for nitrogen?\nWhich block had the highest mean yield?\n\n\n\n\n\n\n\nTipTask 1, click to see solution\n\n\n\n\n\n\nlm(yield_kg ~ nitrogen + phosphate + potassium, data = peas) %&gt;%\n  tidy(conf.int = TRUE) %&gt;%\n  filter(term == \"nitrogenYes\") %&gt;%\n  select(term, estimate, conf.low, conf.high)\n\n# A tibble: 1 × 4\n  term        estimate conf.low conf.high\n  &lt;chr&gt;          &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;\n1 nitrogenYes     2.55    0.461      4.63\n\n\nThe estimate is the same, but the interval is wider. The blocks take away the differences between the parts of the field, so you see the effect more clearly.\n\n\n\n\n\n\n\n\n\nTipTask 2, click to see solution\n\n\n\n\n\n\npeas %&gt;%\n  group_by(block) %&gt;%\n  summarise(mean_yield = mean(yield_kg)) %&gt;%\n  arrange(desc(mean_yield))\n\n# A tibble: 6 × 2\n  block mean_yield\n  &lt;fct&gt;      &lt;dbl&gt;\n1 3           27.6\n2 2           26.1\n3 6           25.6\n4 1           24.5\n5 5           22.9\n6 4           22.7\n\n\nBlock 3 had the highest mean yield, 27.6 kg per plot.",
     "crumbs": [
       "Environment and Plants",
-      "Plant Science, Fertiliser in a Field Trial"
+      "Plant Science (Easy)"
     ]
   },
   {
@@ -824,7 +824,7 @@
     "text": "Use It for Your Own Study\nBlocks are not only for fields. A block can be a day in the lab, a cage, a plate or a litter. If you did the experiment on four days, add day to the model in the same way as block here.\nData source. npk in R, from Imperial College London, published in Venables and Ripley, Modern Applied Statistics with S.",
     "crumbs": [
       "Environment and Plants",
-      "Plant Science, Fertiliser in a Field Trial"
+      "Plant Science (Easy)"
     ]
   },
   {
@@ -835,7 +835,7 @@
     "text": "1. The Question\nResearchers visited 20 dune meadows. At each site they noted the plant species and how much of the ground each one covered. The meadows are used in four ways.\nThe number of species at a site is called species richness.",
     "crumbs": [
       "Environment and Plants",
-      "Ecology, Plant Species in Dune Meadows"
+      "Ecology (Medium)"
     ]
   },
   {
@@ -846,7 +846,7 @@
     "text": "Code\nUse\n\n\n\n\nBF\nBiological farming\n\n\nHF\nHobby farming\n\n\nNM\nNature conservation\n\n\nSF\nStandard farming",
     "crumbs": [
       "Environment and Plants",
-      "Ecology, Plant Species in Dune Meadows"
+      "Ecology (Medium)"
     ]
   },
   {
@@ -857,7 +857,7 @@
     "text": "2. Get the Data\nThe data is in the vegan package, which many ecologists use. Install it once.\n\ninstall.packages(\"vegan\")\n\n\nlibrary(tidyverse)\nlibrary(broom)\nlibrary(vegan)\n\ndata(dune)\ndata(dune.env)\n\ndune[1:4, 1:6]\n\n  Achimill Agrostol Airaprae Alopgeni Anthodor Bellpere\n1        1        0        0        0        0        0\n2        3        0        0        2        0        3\n3        0        4        0        7        0        2\n4        0        8        0        2        0        2\n\nhead(dune.env, 4)\n\n   A1 Moisture Management      Use Manure\n1 2.8        1         SF Haypastu      4\n2 3.5        1         BF Haypastu      2\n3 4.3        2         SF Haypastu      4\n4 4.2        2         SF Haypastu      4\n\n\nThere are two tables. dune has one row for each site and one column for each species. The number says how much ground the species covers, and 0 means that it wasn’t there. dune.env describes the sites.",
     "crumbs": [
       "Environment and Plants",
-      "Ecology, Plant Species in Dune Meadows"
+      "Ecology (Medium)"
     ]
   },
   {
@@ -868,7 +868,7 @@
     "text": "3. Clean the Data\nThe name of the site is only in the row names. Make it a real column with rownames_to_column(). Then make the plant table long, so there is one row for each species at each site.\n\nsites &lt;- dune.env %&gt;%\n  rownames_to_column(\"site\") %&gt;%\n  select(site, use = Management, moisture = Moisture)\n\nplants &lt;- dune %&gt;%\n  rownames_to_column(\"site\") %&gt;%\n  pivot_longer(-site, names_to = \"species\", values_to = \"cover\") %&gt;%\n  filter(cover &gt; 0)\n\nhead(plants)\n\n# A tibble: 6 × 3\n  site  species  cover\n  &lt;chr&gt; &lt;chr&gt;    &lt;dbl&gt;\n1 1     Achimill     1\n2 1     Elymrepe     4\n3 1     Lolipere     7\n4 1     Poaprat      4\n5 1     Poatriv      2\n6 2     Achimill     3\n\n\nfilter(cover &gt; 0) keeps only the species that were found.",
     "crumbs": [
       "Environment and Plants",
-      "Ecology, Plant Species in Dune Meadows"
+      "Ecology (Medium)"
     ]
   },
   {
@@ -879,7 +879,7 @@
     "text": "4. Summarise\nNow the number of species is the number of rows for each site. Then join the description of the sites.\n\nrichness &lt;- plants %&gt;%\n  group_by(site) %&gt;%\n  summarise(species = n()) %&gt;%\n  left_join(sites, by = \"site\")\n\nhead(richness)\n\n# A tibble: 6 × 4\n  site  species use   moisture\n  &lt;chr&gt;   &lt;int&gt; &lt;fct&gt; &lt;ord&gt;   \n1 1           5 SF    1       \n2 10         12 BF    2       \n3 11          9 BF    1       \n4 12          9 SF    4       \n5 13         10 SF    5       \n6 14          7 NM    5       \n\nrichness %&gt;%\n  group_by(use) %&gt;%\n  summarise(sites = n(), mean = mean(species), sd = sd(species))\n\n# A tibble: 4 × 4\n  use   sites  mean    sd\n  &lt;fct&gt; &lt;int&gt; &lt;dbl&gt; &lt;dbl&gt;\n1 BF        3 10.3  1.53 \n2 HF        5 12.6  1.14 \n3 NM        6  8    0.894\n4 SF        6  9.17 2.64 \n\n\nHobby farms have the most species, 12.6 on average, and the nature conservation sites have the fewest, 8.\nWhich species are the most common?\n\nplants %&gt;%\n  count(species, sort = TRUE) %&gt;%\n  head(5)\n\n# A tibble: 5 × 2\n  species      n\n  &lt;chr&gt;    &lt;int&gt;\n1 Scorautu    18\n2 Trifrepe    16\n3 Bracruta    15\n4 Poaprat     14\n5 Poatriv     13",
     "crumbs": [
       "Environment and Plants",
-      "Ecology, Plant Species in Dune Meadows"
+      "Ecology (Medium)"
     ]
   },
   {
@@ -887,10 +887,10 @@
     "href": "case-studies/ecology.html#plot",
     "title": "Ecology, Plant Species in Dune Meadows",
     "section": "5. Plot",
-    "text": "5. Plot\n\nggplot(richness, aes(x = use, y = species)) +\n  geom_jitter(width = 0.1, height = 0, color = \"#009E73\", size = 2) +\n  stat_summary(fun = mean, geom = \"crossbar\", width = 0.4) +\n  scale_x_discrete(labels = c(\"BF\" = \"Biological\", \"HF\" = \"Hobby\",\n                              \"NM\" = \"Conservation\", \"SF\" = \"Standard\")) +\n  labs(x = \"Use of the field\", y = \"Number of species\") +\n  theme_classic()\n\n\n\n\n\n\n\n\nWith so few sites, always show every point.",
+    "text": "5. Plot\n\nggplot(richness, aes(x = use, y = species)) +\n  geom_jitter(width = 0.1, height = 0, color = \"#009E73\", size = 2) +\n  stat_summary(fun = mean, geom = \"crossbar\", width = 0.4) +\n  scale_x_discrete(labels = c(\"BF\" = \"Biological\", \"HF\" = \"Hobby\",\n                              \"NM\" = \"Conservation\", \"SF\" = \"Standard\")) +\n  labs(x = \"Use of the field\", y = \"Number of species\") +\n  theme_classic()\n\n\n\n\n\n\n\n\nWith so few sites, always show every point.\nSave the figure in your results folder. ggsave() takes the last plot you made.\n\nggsave(\"results/species.png\", width = 6, height = 3.6, dpi = 300)",
     "crumbs": [
       "Environment and Plants",
-      "Ecology, Plant Species in Dune Meadows"
+      "Ecology (Medium)"
     ]
   },
   {
@@ -901,7 +901,7 @@
     "text": "6. Test and Write\nWe compare the means of four groups, so we use ANOVA and Tukey’s test. The site is the unit, so n is 20 and not the number of plants.\n\nmodel &lt;- aov(species ~ use, data = richness)\nsummary(model)\n\n            Df Sum Sq Mean Sq F value  Pr(&gt;F)   \nuse          3  61.85  20.617   6.773 0.00369 **\nResiduals   16  48.70   3.044                   \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nTukeyHSD(model) %&gt;%\n  tidy() %&gt;%\n  select(contrast, estimate, conf.low, conf.high, adj.p.value)\n\n# A tibble: 6 × 5\n  contrast estimate conf.low conf.high adj.p.value\n  &lt;chr&gt;       &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;       &lt;dbl&gt;\n1 HF-BF        2.27    -1.38     5.91      0.319  \n2 NM-BF       -2.33    -5.86     1.20      0.270  \n3 SF-BF       -1.17    -4.70     2.36      0.781  \n4 NM-HF       -4.6     -7.62    -1.58      0.00249\n5 SF-HF       -3.43    -6.46    -0.411     0.0234 \n6 SF-NM        1.17    -1.72     4.05      0.660  \n\n\n\nThe number of plant species differed between the four types of use (F(3, 16) = 6.8, p = 0.004, one-way ANOVA, n = 20 sites). Hobby farms had 4.6 more species than nature conservation sites (95% CI 1.6 to 7.6) and 3.4 more than standard farms (95% CI 0.4 to 6.5, Tukey’s test).\n\nBe careful. Nobody chose the use of the fields by chance. The conservation sites may be wetter or have poorer soil, and this may be the real reason. The number of species also doesn’t tell you which species they are. A field with few but rare species can be more valuable.",
     "crumbs": [
       "Environment and Plants",
-      "Ecology, Plant Species in Dune Meadows"
+      "Ecology (Medium)"
     ]
   },
   {
@@ -912,7 +912,7 @@
     "text": "Try It Yourself\n\nmoisture goes from 1 (dry) to 5 (wet). How many sites of each use are there at each level?\nHow many of the 30 species were found only at one site?\n\n\n\n\n\n\n\nTipTask 1, click to see solution\n\n\n\n\n\n\nsites %&gt;%\n  count(use, moisture) %&gt;%\n  pivot_wider(names_from = moisture, values_from = n, values_fill = 0)\n\n# A tibble: 4 × 5\n  use     `1`   `2`   `4`   `5`\n  &lt;fct&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt;\n1 BF        2     1     0     0\n2 HF        3     0     1     1\n3 NM        1     1     0     4\n4 SF        1     2     1     2\n\n\nMost of the conservation sites are at level 5, the wettest. So we can’t separate the effect of the use from the effect of the water. This is confounding.\n\n\n\n\n\n\n\n\n\nTipTask 2, click to see solution\n\n\n\n\n\n\nplants %&gt;%\n  count(species) %&gt;%\n  filter(n == 1)\n\n# A tibble: 3 × 2\n  species      n\n  &lt;chr&gt;    &lt;int&gt;\n1 Chenalbu     1\n2 Cirsarve     1\n3 Empenigr     1\n\n\nThree species were found at only one site.",
     "crumbs": [
       "Environment and Plants",
-      "Ecology, Plant Species in Dune Meadows"
+      "Ecology (Medium)"
     ]
   },
   {
@@ -923,7 +923,7 @@
     "text": "Use It for Your Own Study\nUse the same code for birds, insects, fish, fungi or bacteria that you count at several places. Write the numbers with one row for each site and one column for each species. To compare which species live at the sites, look at metaMDS() and adonis2() in vegan.\nData source. dune and dune.env in the R package vegan, from Jongman, ter Braak and van Tongeren (1987), Data Analysis in Community and Landscape Ecology.",
     "crumbs": [
       "Environment and Plants",
-      "Ecology, Plant Species in Dune Meadows"
+      "Ecology (Medium)"
     ]
   },
   {
@@ -934,7 +934,7 @@
     "text": "1. The Question\nIn this study, people could sleep only 3 hours each night. Every day they did a test of how fast they react. We want to know how much slower they get.\nThe same person is measured many times. This is called repeated measurements, and it is very common in research with patients and animals.",
     "crumbs": [
       "Laboratory, Brain and Genes",
-      "Neuroscience, Reaction Time without Sleep"
+      "Neuroscience (Easy)"
     ]
   },
   {
@@ -945,7 +945,7 @@
     "text": "2. Get the Data\nThe data is in the lme4 package. Install it once.\n\ninstall.packages(\"lme4\")\n\n\nlibrary(tidyverse)\nlibrary(lme4)\n\nhead(sleepstudy)\n\n  Reaction Days Subject\n1 249.5600    0     308\n2 258.7047    1     308\n3 250.8006    2     308\n4 321.4398    3     308\n5 356.8519    4     308\n6 414.6901    5     308\n\n\nReaction is the mean reaction time in milliseconds, Days is the day in the study and Subject is the person.",
     "crumbs": [
       "Laboratory, Brain and Genes",
-      "Neuroscience, Reaction Time without Sleep"
+      "Neuroscience (Easy)"
     ]
   },
   {
@@ -956,7 +956,7 @@
     "text": "3. Clean the Data\nRead the help page with ?sleepstudy. It says that days 0 and 1 were for training, and that day 2 was the last day with normal sleep before it. So we begin at day 2 and count from there.\n\nsleep_data &lt;- sleepstudy %&gt;%\n  filter(Days &gt;= 2) %&gt;%\n  mutate(nights = Days - 2) %&gt;%\n  select(person = Subject, nights, reaction = Reaction)\n\nsleep_data %&gt;%\n  group_by(person) %&gt;%\n  summarise(measurements = n()) %&gt;%\n  count(measurements)\n\n# A tibble: 1 × 2\n  measurements     n\n         &lt;int&gt; &lt;int&gt;\n1            8    18\n\n\nnights is the number of nights with too little sleep. All 18 people have 8 measurements, so nothing is missing.",
     "crumbs": [
       "Laboratory, Brain and Genes",
-      "Neuroscience, Reaction Time without Sleep"
+      "Neuroscience (Easy)"
     ]
   },
   {
@@ -967,7 +967,7 @@
     "text": "4. Summarise\n\nsleep_data %&gt;%\n  group_by(nights) %&gt;%\n  summarise(people = n(), mean_reaction = mean(reaction), sd = sd(reaction))\n\n# A tibble: 8 × 4\n  nights people mean_reaction    sd\n   &lt;dbl&gt;  &lt;int&gt;         &lt;dbl&gt; &lt;dbl&gt;\n1      0     18          265.  29.5\n2      1     18          283.  38.9\n3      2     18          289.  42.5\n4      3     18          309.  51.8\n5      4     18          312.  63.2\n6      5     18          319.  50.1\n7      6     18          337.  60.2\n8      7     18          351.  67.0\n\n\nThe mean goes up every day.",
     "crumbs": [
       "Laboratory, Brain and Genes",
-      "Neuroscience, Reaction Time without Sleep"
+      "Neuroscience (Easy)"
     ]
   },
   {
@@ -975,10 +975,10 @@
     "href": "case-studies/neuroscience.html#plot",
     "title": "Neuroscience, Reaction Time without Sleep",
     "section": "5. Plot",
-    "text": "5. Plot\nThe mean hides what happens to each person. Make one small plot for each.\n\nggplot(sleep_data, aes(x = nights, y = reaction)) +\n  geom_point(size = 1, color = \"#0072B2\") +\n  geom_smooth(method = \"lm\", se = FALSE, color = \"black\", linewidth = 0.6) +\n  facet_wrap(~person, nrow = 3) +\n  labs(x = \"Nights with too little sleep\", y = \"Reaction time (ms)\") +\n  theme_classic()\n\n\n\n\n\n\n\n\nAlmost everyone gets slower, but some much more than others.",
+    "text": "5. Plot\nThe mean hides what happens to each person. Make one small plot for each.\n\nggplot(sleep_data, aes(x = nights, y = reaction)) +\n  geom_point(size = 1, color = \"#0072B2\") +\n  geom_smooth(method = \"lm\", se = FALSE, color = \"black\", linewidth = 0.6) +\n  facet_wrap(~person, nrow = 3) +\n  labs(x = \"Nights with too little sleep\", y = \"Reaction time (ms)\") +\n  theme_classic()\n\n\n\n\n\n\n\n\nAlmost everyone gets slower, but some much more than others.\nSave the figure in your results folder. ggsave() takes the last plot you made.\n\nggsave(\"results/reaction_time.png\", width = 7.5, height = 4.6, dpi = 300)",
     "crumbs": [
       "Laboratory, Brain and Genes",
-      "Neuroscience, Reaction Time without Sleep"
+      "Neuroscience (Easy)"
     ]
   },
   {
@@ -989,7 +989,7 @@
     "text": "6. Test and Write\nWe have 144 measurements but only 18 people. The measurements from one person belong together, so n is 18.\nThe simplest way is to compare the first and the last day in the same person. Put them next to each other and use a paired t-test.\n\nfirst_last &lt;- sleep_data %&gt;%\n  filter(nights %in% c(0, 7)) %&gt;%\n  pivot_wider(names_from = nights, values_from = reaction, names_prefix = \"night_\") %&gt;%\n  mutate(change = night_7 - night_0)\n\nfirst_last %&gt;%\n  summarise(people = n(), mean_change = mean(change), slower = sum(change &gt; 0))\n\n# A tibble: 1 × 3\n  people mean_change slower\n   &lt;int&gt;       &lt;dbl&gt;  &lt;int&gt;\n1     18        85.5     16\n\nt.test(first_last$night_7, first_last$night_0, paired = TRUE)\n\n\n    Paired t-test\n\ndata:  first_last$night_7 and first_last$night_0\nt = 5.9752, df = 17, p-value = 1.506e-05\nalternative hypothesis: true mean difference is not equal to 0\n95 percent confidence interval:\n  55.30351 115.67514\nsample estimates:\nmean difference \n       85.48932 \n\n\n\nAfter 7 nights with 3 hours of sleep, the reaction time was 85 ms longer than before (95% CI 55 to 116, p &lt; 0.001, paired t-test, n = 18 people). It was longer in 16 of 18 people.\n\nBe careful. People may also get slower because they are bored with the test. The full study had other groups with more sleep, but they are not in this data. Without a control group we can’t separate the two reasons.",
     "crumbs": [
       "Laboratory, Brain and Genes",
-      "Neuroscience, Reaction Time without Sleep"
+      "Neuroscience (Easy)"
     ]
   },
   {
@@ -1000,7 +1000,7 @@
     "text": "Try It Yourself\n\nWe used only two of the eight days. Another simple way is to calculate one slope for each person and test the slopes. coef(lm(reaction ~ nights))[2] gives the slope. Use it inside summarise().\nWhich person was affected the least?\n\n\n\n\n\n\n\nTipTask 1, click to see solution\n\n\n\n\n\n\nslopes &lt;- sleep_data %&gt;%\n  group_by(person) %&gt;%\n  summarise(slope = coef(lm(reaction ~ nights))[2])\n\nt.test(slopes$slope)\n\n\n    One Sample t-test\n\ndata:  slopes$slope\nt = 6.1971, df = 17, p-value = 9.749e-06\nalternative hypothesis: true mean is not equal to 0\n95 percent confidence interval:\n  7.542244 15.328613\nsample estimates:\nmean of x \n 11.43543 \n\n\nThe reaction time gets 11.4 ms longer for each night (95% CI 7.5 to 15.3).\n\n\n\n\n\n\n\n\n\nTipTask 2, click to see solution\n\n\n\n\n\nThis uses slopes from task 1, so run that code first.\n\nslopes %&gt;%\n  arrange(slope) %&gt;%\n  head(3)\n\n# A tibble: 3 × 2\n  person slope\n  &lt;fct&gt;  &lt;dbl&gt;\n1 335    -4.21\n2 332     2.40\n3 310     3.90\n\n\nPerson 335 got a little faster.",
     "crumbs": [
       "Laboratory, Brain and Genes",
-      "Neuroscience, Reaction Time without Sleep"
+      "Neuroscience (Easy)"
     ]
   },
   {
@@ -1011,7 +1011,7 @@
     "text": "Use It for Your Own Study\nUse the same code when you follow patients, animals or plants over time. First make one number for each of them, such as the change or the slope, and then test these numbers.\nIf some measurements are missing, or you want to adjust for other variables, use a mixed model. For this data it is lmer(reaction ~ nights + (nights | person), data = sleep_data). You learn it in Repeated Measurements, in the second course.\nData source. Belenky and others (2003), Journal of Sleep Research. The data comes from the R package lme4.",
     "crumbs": [
       "Laboratory, Brain and Genes",
-      "Neuroscience, Reaction Time without Sleep"
+      "Neuroscience (Easy)"
     ]
   },
   {
@@ -1022,7 +1022,7 @@
     "text": "1. The Question\nAn ELISA measures how much of a protein there is in a sample. The plate reader doesn’t give you the concentration. It gives an optical density (OD), a number for how dark the color is. So on each plate you also measure samples where you know the concentration. They are the standards. You draw a curve through them and use it to find the concentration of your own samples.\nThe same idea is used for protein, DNA, hormones and many other things.",
     "crumbs": [
       "Laboratory, Brain and Genes",
-      "Laboratory, Protein from a Standard Curve"
+      "Laboratory (Medium)"
     ]
   },
   {
@@ -1033,7 +1033,7 @@
     "text": "2. Get the Data\nDNase comes with R. It has 11 runs of an ELISA for the protein DNase. We use run 1.\n\nlibrary(tidyverse)\nlibrary(broom)\n\nstandards &lt;- DNase %&gt;%\n  as_tibble() %&gt;%\n  filter(Run == 1) %&gt;%\n  select(conc, od = density)\n\nstandards\n\n# A tibble: 16 × 2\n      conc    od\n     &lt;dbl&gt; &lt;dbl&gt;\n 1  0.0488 0.017\n 2  0.0488 0.018\n 3  0.195  0.121\n 4  0.195  0.124\n 5  0.391  0.206\n 6  0.391  0.215\n 7  0.781  0.377\n 8  0.781  0.374\n 9  1.56   0.614\n10  1.56   0.609\n11  3.12   1.02 \n12  3.12   1.00 \n13  6.25   1.33 \n14  6.25   1.36 \n15 12.5    1.73 \n16 12.5    1.71 \n\n\nEach concentration was measured twice.\nNow type in the samples from the same plate. These numbers are made up. Each sample was diluted 10 times and measured twice.\n\nsamples &lt;- tibble(\n  sample = c(\"A\", \"A\", \"B\", \"B\", \"C\", \"C\"),\n  od = c(0.34, 0.36, 0.91, 0.89, 1.90, 1.94),\n  dilution = 10\n)",
     "crumbs": [
       "Laboratory, Brain and Genes",
-      "Laboratory, Protein from a Standard Curve"
+      "Laboratory (Medium)"
     ]
   },
   {
@@ -1044,7 +1044,7 @@
     "text": "3. Clean the Data\nFirst check that the two measurements of each standard agree. The CV is the SD in percent of the mean. Many labs accept up to 15 or 20%.\n\nstandards %&gt;%\n  group_by(conc) %&gt;%\n  summarise(mean_od = mean(od), cv = 100 * sd(od) / mean(od))\n\n# A tibble: 8 × 3\n     conc mean_od    cv\n    &lt;dbl&gt;   &lt;dbl&gt; &lt;dbl&gt;\n1  0.0488  0.0175 4.04 \n2  0.195   0.122  1.73 \n3  0.391   0.210  3.02 \n4  0.781   0.376  0.565\n5  1.56    0.611  0.578\n6  3.12    1.01   1.26 \n7  6.25    1.35   1.57 \n8 12.5     1.72   0.822\n\n\nAll of them are below 5%, so we keep them all.\nThe two measurements of a sample are technical replicates. Take the mean, so there is one value for each sample.\n\nsample_means &lt;- samples %&gt;%\n  group_by(sample, dilution) %&gt;%\n  summarise(od = mean(od), .groups = \"drop\")\n\nsample_means\n\n# A tibble: 3 × 3\n  sample dilution    od\n  &lt;chr&gt;     &lt;dbl&gt; &lt;dbl&gt;\n1 A            10  0.35\n2 B            10  0.9 \n3 C            10  1.92",
     "crumbs": [
       "Laboratory, Brain and Genes",
-      "Laboratory, Protein from a Standard Curve"
+      "Laboratory (Medium)"
     ]
   },
   {
@@ -1055,7 +1055,7 @@
     "text": "4. Plot the Standards\n\nggplot(standards, aes(x = conc, y = od)) +\n  geom_point(color = \"#0072B2\", size = 2) +\n  scale_x_log10() +\n  labs(x = \"Concentration (log scale)\", y = \"Optical density\") +\n  theme_classic()\n\n\n\n\n\n\n\n\nThe points don’t follow a straight line. They have the shape of an S, which is normal for an ELISA. So lm() doesn’t fit here.",
     "crumbs": [
       "Laboratory, Brain and Genes",
-      "Laboratory, Protein from a Standard Curve"
+      "Laboratory (Medium)"
     ]
   },
   {
@@ -1063,10 +1063,10 @@
     "href": "case-studies/laboratory.html#fit-the-curve",
     "title": "Laboratory, Protein from a Standard Curve",
     "section": "5. Fit the Curve",
-    "text": "5. Fit the Curve\nnls() fits curves that are not straight. SSlogis() is an S-shaped curve that starts at zero, and R finds good start values by itself.\n\ncurve &lt;- nls(od ~ SSlogis(log(conc), top, middle, width), data = standards)\n\ntidy(curve) %&gt;%\n  select(term, estimate, std.error)\n\n# A tibble: 3 × 3\n  term   estimate std.error\n  &lt;chr&gt;     &lt;dbl&gt;     &lt;dbl&gt;\n1 top        2.35    0.0782\n2 middle     1.48    0.0814\n3 width      1.04    0.0323\n\n\ntop is the highest OD the curve can reach. middle is where the curve is halfway to the top, and width says how steep it is.\nDraw the curve on top of the points.\n\ncurve_line &lt;- tibble(conc = exp(seq(log(0.05), log(12.5), length.out = 100))) %&gt;%\n  mutate(od = predict(curve, newdata = .))\n\nggplot(standards, aes(x = conc, y = od)) +\n  geom_line(data = curve_line) +\n  geom_point(color = \"#0072B2\", size = 2) +\n  scale_x_log10() +\n  labs(x = \"Concentration (log scale)\", y = \"Optical density\") +\n  theme_classic()\n\n\n\n\n\n\n\n\nThe curve goes through the points, so it is a good fit.",
+    "text": "5. Fit the Curve\nnls() fits curves that are not straight. SSlogis() is an S-shaped curve that starts at zero, and R finds good start values by itself.\n\ncurve &lt;- nls(od ~ SSlogis(log(conc), top, middle, width), data = standards)\n\ntidy(curve) %&gt;%\n  select(term, estimate, std.error)\n\n# A tibble: 3 × 3\n  term   estimate std.error\n  &lt;chr&gt;     &lt;dbl&gt;     &lt;dbl&gt;\n1 top        2.35    0.0782\n2 middle     1.48    0.0814\n3 width      1.04    0.0323\n\n\ntop is the highest OD the curve can reach. middle is where the curve is halfway to the top, and width says how steep it is.\nDraw the curve on top of the points.\n\ncurve_line &lt;- tibble(conc = exp(seq(log(0.05), log(12.5), length.out = 100))) %&gt;%\n  mutate(od = predict(curve, newdata = .))\n\nggplot(standards, aes(x = conc, y = od)) +\n  geom_line(data = curve_line) +\n  geom_point(color = \"#0072B2\", size = 2) +\n  scale_x_log10() +\n  labs(x = \"Concentration (log scale)\", y = \"Optical density\") +\n  theme_classic()\n\n\n\n\n\n\n\n\nThe curve goes through the points, so it is a good fit.\nSave the figure in your results folder. ggsave() takes the last plot you made.\n\nggsave(\"results/standard_curve.png\", width = 5.5, height = 3.6, dpi = 300)",
     "crumbs": [
       "Laboratory, Brain and Genes",
-      "Laboratory, Protein from a Standard Curve"
+      "Laboratory (Medium)"
     ]
   },
   {
@@ -1077,7 +1077,7 @@
     "text": "6. Find the Concentrations\nWe need to go the other way, from OD to concentration. This function does the calculation. You can copy it and use it as it is.\n\ntop &lt;- coef(curve)[\"top\"]\nmiddle &lt;- coef(curve)[\"middle\"]\nwidth &lt;- coef(curve)[\"width\"]\n\nod_to_conc &lt;- function(od) {\n  exp(middle - width * log(top / od - 1))\n}\n\nTest it on the standards, where you know the answer. Many labs want the result to be from 80 to 120% of the true value.\n\nstandards %&gt;%\n  group_by(conc) %&gt;%\n  summarise(od = mean(od)) %&gt;%\n  mutate(\n    calculated = od_to_conc(od),\n    percent = 100 * calculated / conc\n  )\n\n# A tibble: 8 × 4\n     conc     od calculated percent\n    &lt;dbl&gt;  &lt;dbl&gt;      &lt;dbl&gt;   &lt;dbl&gt;\n1  0.0488 0.0175     0.0270    55.4\n2  0.195  0.122      0.215    110. \n3  0.391  0.210      0.395    101. \n4  0.781  0.376      0.784    100. \n5  1.56   0.611      1.49      95.3\n6  3.12   1.01       3.29     105. \n7  6.25   1.35       6.04      96.7\n8 12.5    1.72      12.6      101. \n\n\nAt the lowest concentration the result is far too low, only 55% of the true value. All the others are good. So we trust only values from 0.195 to 12.5.\nNow the samples. Say if a value is outside this range, and multiply by the dilution.\n\nsample_means %&gt;%\n  mutate(\n    measured = od_to_conc(od),\n    in_range = if_else(measured &gt;= 0.195 & measured &lt;= 12.5, \"Yes\", \"No\"),\n    original = measured * dilution\n  )\n\n# A tibble: 3 × 6\n  sample dilution    od measured in_range original\n  &lt;chr&gt;     &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt; &lt;chr&gt;       &lt;dbl&gt;\n1 A            10  0.35    0.719 Yes          7.19\n2 B            10  0.9     2.69  Yes         26.9 \n3 C            10  1.92   21.2   No         212.  \n\n\nSamples A and B are fine. Sample C is above the highest standard, so its number is only a guess. Don’t report it. Dilute the sample more and measure it again.\n\nConcentrations were calculated from a three-parameter logistic standard curve. Samples and standards were measured twice and the mean was used. The range of the assay was 0.195 to 12.5.\n\nBe careful. Two wells with the same sample are technical replicates. They show that the pipetting was good. To say something about patients or animals, you need several of them.",
     "crumbs": [
       "Laboratory, Brain and Genes",
-      "Laboratory, Protein from a Standard Curve"
+      "Laboratory (Medium)"
     ]
   },
   {
@@ -1088,7 +1088,7 @@
     "text": "Try It Yourself\n\nUse run 2 in place of run 1. Is top about the same?\nSample D has an OD of 0.60 and was diluted 5 times. What is the concentration in the original sample, with the curve from run 1?\n\n\n\n\n\n\n\nTipTask 1, click to see solution\n\n\n\n\n\n\nrun_2 &lt;- DNase %&gt;%\n  as_tibble() %&gt;%\n  filter(Run == 2)\n\nnls(density ~ SSlogis(log(conc), top, middle, width), data = run_2) %&gt;%\n  tidy() %&gt;%\n  select(term, estimate)\n\n# A tibble: 3 × 2\n  term   estimate\n  &lt;chr&gt;     &lt;dbl&gt;\n1 top        2.60\n2 middle     1.46\n3 width      1.00\n\n\ntop is 2.60 in run 2 and 2.35 in run 1. The curve is a little different in each run. This is why you need standards on every plate.\n\n\n\n\n\n\n\n\n\nTipTask 2, click to see solution\n\n\n\n\n\n\ntibble(sample = \"D\", od = 0.60, dilution = 5) %&gt;%\n  mutate(measured = od_to_conc(od), original = measured * dilution)\n\n# A tibble: 1 × 5\n  sample    od dilution measured original\n  &lt;chr&gt;  &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;\n1 D        0.6        5     1.45     7.25\n\n\nThe diluted sample is 1.45, which is inside the range of the assay. The original sample is 7.25, in the same unit as the standards.",
     "crumbs": [
       "Laboratory, Brain and Genes",
-      "Laboratory, Protein from a Standard Curve"
+      "Laboratory (Medium)"
     ]
   },
   {
@@ -1099,7 +1099,7 @@
     "text": "Use It for Your Own Study\nPut your own standards and samples in two CSV files with the same column names, and run the code again. For curves that don’t start at zero, use a curve with four parameters. The drc package is made for this, and also for IC50 values.\nData source. DNase in R, from Davidian and Giltinan (1995), Nonlinear Models for Repeated Measurement Data. The help page doesn’t give the unit of the concentration.",
     "crumbs": [
       "Laboratory, Brain and Genes",
-      "Laboratory, Protein from a Standard Curve"
+      "Laboratory (Medium)"
     ]
   },
   {
@@ -1110,7 +1110,7 @@
     "text": "1. The Question\nLDL cholesterol is the “bad” cholesterol that gives heart disease. It runs in families, so genes play a role. To find them, researchers do a genome-wide association study (GWAS). They measure millions of small differences in the DNA, called SNPs, and test each of them. Do people with one version have higher LDL than people with the other?\nThe GWAS itself is done with special programs on a large computer. The result is one long table, and R is very good for that part.",
     "crumbs": [
       "Laboratory, Brain and Genes",
-      "Genetics, Genes for Cholesterol"
+      "Genetics (Medium)"
     ]
   },
   {
@@ -1121,7 +1121,7 @@
     "text": "2. Get the Data\n\nlibrary(tidyverse)\n\ngwas &lt;- read_csv(\"https://sufyansuleman.github.io/R_research/data/gwas/ldl_gwas.csv\")\n\n\nhead(gwas)\n\n# A tibble: 6 × 10\n    chr     pos snp      effect_allele other_allele  freq    beta     se       p\n  &lt;dbl&gt;   &lt;dbl&gt; &lt;chr&gt;    &lt;chr&gt;         &lt;chr&gt;        &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;\n1     1  796338 rs58276… C             T            0.122 -0.0049 0.0037 1.84e-1\n2     1  817186 rs30943… A             G            0.843 -0.0107 0.0065 1.03e-1\n3     1  899257 rs34941… A             AC           0.024  0.0183 0.0078 1.87e-2\n4     1  946247 rs22727… A             G            0.651 -0.0056 0.0022 1.24e-2\n5     1  999842 rs22982… A             C            0.615 -0.0059 0.0022 7.73e-3\n6     1 1025029 rs49703… C             G            0.605 -0.0087 0.0022 9.34e-5\n# ℹ 1 more variable: log_p &lt;dbl&gt;\n\nnrow(gwas)\n\n[1] 53219\n\n\nEach row is one SNP.\n\n\n\n\n\n\n\nColumn\nMeaning\n\n\n\n\nchr, pos\nThe chromosome and the position on it\n\n\nsnp\nThe name of the SNP\n\n\neffect_allele, other_allele\nThe two versions of the SNP\n\n\nfreq\nHow common the effect allele is, from 0 to 1\n\n\nbeta, se\nThe change in LDL for each copy of the effect allele, in standard deviations, and its standard error\n\n\np\nThe p-value\n\n\nlog_p\nThe p-value on another scale, which you will see below\n\n\n\nThe full table has 20 million rows. To make it small, we divided the genome into pieces of 50 000 positions and kept only the SNP with the lowest p-value in each piece. We also removed rare SNPs.",
     "crumbs": [
       "Laboratory, Brain and Genes",
-      "Genetics, Genes for Cholesterol"
+      "Genetics (Medium)"
     ]
   },
   {
@@ -1132,7 +1132,7 @@
     "text": "3. Clean the Data\nAlways check a GWAS table before you use it.\n\ngwas %&gt;%\n  summarise(\n    chromosomes = n_distinct(chr),\n    missing_p = sum(is.na(p)),\n    lowest_freq = min(freq),\n    highest_freq = max(freq)\n  )\n\n# A tibble: 1 × 4\n  chromosomes missing_p lowest_freq highest_freq\n        &lt;int&gt;     &lt;int&gt;       &lt;dbl&gt;        &lt;dbl&gt;\n1          22         0        0.01         0.99\n\n\nNothing is missing. Now look at the lowest p-values.\n\ngwas %&gt;%\n  arrange(desc(log_p)) %&gt;%\n  select(snp, p, log_p) %&gt;%\n  head(4)\n\n# A tibble: 4 × 3\n  snp                 p log_p\n  &lt;chr&gt;           &lt;dbl&gt; &lt;dbl&gt;\n1 rs7412      2.91e-305 3040.\n2 rs41290120  8.68e-305 1387.\n3 rs118147862 3.07e-305 1151.\n4 rs62117160  7.19e-305  715.\n\n\nThe numbers in p are wrong here. The real p-value of rs7412 is 2.9 × 10⁻³⁰⁴⁰. R can’t store a number that is so close to 0. read_csv() shows another number and gives no warning. Other functions, such as read.csv(), show 0 for this SNP.\nThis is why the table also has log_p, which is -log10 of the real p-value. A p-value of 0.01 gives 2, and 0.001 gives 3. The higher the number, the stronger the evidence. Use log_p when you sort and plot.",
     "crumbs": [
       "Laboratory, Brain and Genes",
-      "Genetics, Genes for Cholesterol"
+      "Genetics (Medium)"
     ]
   },
   {
@@ -1143,7 +1143,7 @@
     "text": "4. Find the Important SNPs\nWe test millions of SNPs. With the usual limit of 0.05, a very large number would be below it only by chance. So in a GWAS the limit is 5 × 10⁻⁸. In R you write 5e-8.\n\nhits &lt;- gwas %&gt;%\n  filter(p &lt; 5e-8)\n\nnrow(hits)\n\n[1] 1087\n\n\nSNPs that are close to each other are often inherited together. So many hits can come from the same gene. Take the strongest SNP on each chromosome first.\n\nhits %&gt;%\n  group_by(chr) %&gt;%\n  slice_max(log_p, n = 1) %&gt;%\n  ungroup() %&gt;%\n  arrange(desc(log_p)) %&gt;%\n  select(chr, pos, snp, beta, log_p) %&gt;%\n  head(8)\n\n# A tibble: 8 × 5\n    chr       pos snp            beta  log_p\n  &lt;dbl&gt;     &lt;dbl&gt; &lt;chr&gt;         &lt;dbl&gt;  &lt;dbl&gt;\n1    19  44908822 rs7412      -0.477  3040. \n2     1 109274968 rs12740374  -0.117   410. \n3     2  21041028 rs1367117    0.0803  246. \n4     5  75360714 rs12916      0.0602  172. \n5     8 125487789 rs28601761  -0.0553  132. \n6     9 133266456 rs977371848 -0.0562   99.5\n7     6 160564494 rs118039278  0.0819   78.7\n8    16  72067626 rs34042070   0.0465   71.4\n\n\nThe strongest SNP, rs7412, is in the gene APOE. The beta is below 0, so people with the effect allele have lower LDL.\nTo see which gene a SNP is in, search for its name on Ensembl or dbSNP.",
     "crumbs": [
       "Laboratory, Brain and Genes",
-      "Genetics, Genes for Cholesterol"
+      "Genetics (Medium)"
     ]
   },
   {
@@ -1151,10 +1151,10 @@
     "href": "case-studies/genetics.html#make-a-manhattan-plot",
     "title": "Genetics, Genes for Cholesterol",
     "section": "5. Make a Manhattan Plot",
-    "text": "5. Make a Manhattan Plot\nA Manhattan plot shows all SNPs along the genome. The high towers are the places that matter. It got the name because it looks like the skyline of Manhattan.\nThe positions start again at 1 on each chromosome. To put the chromosomes next to each other, first find where each one must begin.\n\nchr_start &lt;- gwas %&gt;%\n  group_by(chr) %&gt;%\n  summarise(length = max(pos)) %&gt;%\n  mutate(start = cumsum(length) - length)\n\nplot_data &lt;- gwas %&gt;%\n  filter(log_p &gt; 1) %&gt;%\n  left_join(chr_start, by = \"chr\") %&gt;%\n  mutate(\n    place = start + pos,\n    color_group = if_else(chr %% 2 == 0, \"even\", \"odd\")\n  )\n\nchr_labels &lt;- chr_start %&gt;%\n  mutate(middle = start + length / 2)\n\nfilter(log_p &gt; 1) leaves out SNPs with a p-value above 0.1, because they tell us nothing.\nchr %% 2 == 0 is true for even numbers. We use it to give every second chromosome another color.\nNow add the names of some known genes. We looked them up by their position.\n\nknown_genes &lt;- tribble(\n  ~snp, ~gene,\n  \"rs11591147\", \"PCSK9\",\n  \"rs1367117\", \"APOB\",\n  \"rs12916\", \"HMGCR\",\n  \"rs118039278\", \"LPA\",\n  \"rs139306531\", \"LDLR\",\n  \"rs7412\", \"APOE\"\n)\n\ngene_labels &lt;- plot_data %&gt;%\n  inner_join(known_genes, by = \"snp\")\n\n\nggplot(plot_data, aes(x = place, y = log_p, color = color_group)) +\n  geom_point(size = 0.6) +\n  geom_hline(yintercept = -log10(5e-8), linetype = \"dashed\") +\n  geom_text(\n    data = gene_labels, aes(label = gene),\n    color = \"black\", size = 3, fontface = \"italic\", nudge_y = 0.08\n  ) +\n  scale_x_continuous(\n    breaks = chr_labels$middle, labels = chr_labels$chr,\n    guide = guide_axis(n.dodge = 2)\n  ) +\n  scale_y_log10(breaks = c(1, 10, 100, 1000)) +\n  scale_color_manual(values = c(\"odd\" = \"#0072B2\", \"even\" = \"#56B4E9\")) +\n  labs(x = \"Chromosome\", y = \"-log10 of the p-value (log scale)\") +\n  theme_classic() +\n  theme(legend.position = \"none\")\n\n\n\n\n\n\n\n\nThe dashed line is the limit of 5 × 10⁻⁸. The y-axis has a log scale, because APOE is so much stronger than all the others.",
+    "text": "5. Make a Manhattan Plot\nA Manhattan plot shows all SNPs along the genome. The high towers are the places that matter. It got the name because it looks like the skyline of Manhattan.\nThe positions start again at 1 on each chromosome. To put the chromosomes next to each other, first find where each one must begin.\n\nchr_start &lt;- gwas %&gt;%\n  group_by(chr) %&gt;%\n  summarise(length = max(pos)) %&gt;%\n  mutate(start = cumsum(length) - length)\n\nplot_data &lt;- gwas %&gt;%\n  filter(log_p &gt; 1) %&gt;%\n  left_join(chr_start, by = \"chr\") %&gt;%\n  mutate(\n    place = start + pos,\n    color_group = if_else(chr %% 2 == 0, \"even\", \"odd\")\n  )\n\nchr_labels &lt;- chr_start %&gt;%\n  mutate(middle = start + length / 2)\n\nfilter(log_p &gt; 1) leaves out SNPs with a p-value above 0.1, because they tell us nothing.\nchr %% 2 == 0 is true for even numbers. We use it to give every second chromosome another color.\nNow add the names of some known genes. We looked them up by their position.\n\nknown_genes &lt;- tribble(\n  ~snp, ~gene,\n  \"rs11591147\", \"PCSK9\",\n  \"rs1367117\", \"APOB\",\n  \"rs12916\", \"HMGCR\",\n  \"rs118039278\", \"LPA\",\n  \"rs139306531\", \"LDLR\",\n  \"rs7412\", \"APOE\"\n)\n\ngene_labels &lt;- plot_data %&gt;%\n  inner_join(known_genes, by = \"snp\")\n\n\nggplot(plot_data, aes(x = place, y = log_p, color = color_group)) +\n  geom_point(size = 0.6) +\n  geom_hline(yintercept = -log10(5e-8), linetype = \"dashed\") +\n  geom_text(\n    data = gene_labels, aes(label = gene),\n    color = \"black\", size = 3, fontface = \"italic\", nudge_y = 0.08\n  ) +\n  scale_x_continuous(\n    breaks = chr_labels$middle, labels = chr_labels$chr,\n    guide = guide_axis(n.dodge = 2)\n  ) +\n  scale_y_log10(breaks = c(1, 10, 100, 1000)) +\n  scale_color_manual(values = c(\"odd\" = \"#0072B2\", \"even\" = \"#56B4E9\")) +\n  labs(x = \"Chromosome\", y = \"-log10 of the p-value (log scale)\") +\n  theme_classic() +\n  theme(legend.position = \"none\")\n\n\n\n\n\n\n\n\nThe dashed line is the limit of 5 × 10⁻⁸. The y-axis has a log scale, because APOE is so much stronger than all the others.\nSave the figure in your results folder. ggsave() takes the last plot you made.\n\nggsave(\"results/manhattan_plot.png\", width = 8.5, height = 4.2, dpi = 300)",
     "crumbs": [
       "Laboratory, Brain and Genes",
-      "Genetics, Genes for Cholesterol"
+      "Genetics (Medium)"
     ]
   },
   {
@@ -1165,7 +1165,7 @@
     "text": "6. Understand and Write\nLook at two of the towers.\n\nHMGCR makes the protein that statins block. Statins are the most used medicine for high cholesterol.\nPCSK9 led to a newer group of medicines. People with the T allele of rs11591147 have lower LDL, so researchers made medicines that block the protein.\n\nSo a GWAS can show where to look for new medicines.\nCalculate a confidence interval for the SNPs you want to write about.\n\ngwas %&gt;%\n  filter(snp %in% c(\"rs7412\", \"rs11591147\")) %&gt;%\n  mutate(low = beta - 1.96 * se, high = beta + 1.96 * se) %&gt;%\n  select(snp, effect_allele, freq, beta, low, high)\n\n# A tibble: 2 × 6\n  snp        effect_allele  freq   beta    low   high\n  &lt;chr&gt;      &lt;chr&gt;         &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;\n1 rs11591147 T             0.018 -0.348 -0.366 -0.331\n2 rs7412     T             0.073 -0.477 -0.485 -0.469\n\n\n\nEach copy of the T allele of rs11591147 in PCSK9 was associated with 0.35 standard deviations lower LDL cholesterol (95% CI 0.33 to 0.37, n = 416 487 people).\n\nBe careful. The gene closest to a SNP is not always the gene that matters. It must be tested in other ways. The people in this study were from the UK and Japan, and the results may be different in other populations.",
     "crumbs": [
       "Laboratory, Brain and Genes",
-      "Genetics, Genes for Cholesterol"
+      "Genetics (Medium)"
     ]
   },
   {
@@ -1176,7 +1176,7 @@
     "text": "Try It Yourself\n\nHow many hits are there on each chromosome? Which chromosome has the most?\nMake a plot of only chromosome 1, from position 54 000 000 to 56 000 000. Which gene is the tower?\n\n\n\n\n\n\n\nTipTask 1, click to see solution\n\n\n\n\n\n\nhits %&gt;%\n  count(chr, sort = TRUE) %&gt;%\n  head(5)\n\n# A tibble: 5 × 2\n    chr     n\n  &lt;dbl&gt; &lt;int&gt;\n1     6   169\n2     2   151\n3     1   112\n4    19   109\n5    12    77\n\n\nChromosome 6 has the most, 169. Most of them are in a region called HLA, with many genes for the immune system. SNPs there are inherited together over long distances, so many hits don’t mean many different genes.\n\n\n\n\n\n\n\n\n\nTipTask 2, click to see solution\n\n\n\n\n\n\ngwas %&gt;%\n  filter(chr == 1, pos &gt; 54000000, pos &lt; 56000000) %&gt;%\n  ggplot(aes(x = pos / 1e6, y = log_p)) +\n  geom_point(color = \"#0072B2\") +\n  geom_hline(yintercept = -log10(5e-8), linetype = \"dashed\") +\n  labs(x = \"Position on chromosome 1 (millions)\", y = \"-log10 of the p-value\") +\n  theme_classic()\n\n\n\n\n\n\n\n\nIt is PCSK9, close to position 55 million.",
     "crumbs": [
       "Laboratory, Brain and Genes",
-      "Genetics, Genes for Cholesterol"
+      "Genetics (Medium)"
     ]
   },
   {
@@ -1187,7 +1187,7 @@
     "text": "Use It for Your Own Study\nThe GWAS Catalog has free results for thousands of diseases and traits. Look for “Full summary statistics”. The columns may have other names, so use rename() first. Check also which version of the genome the positions are from. Here it is GRCh38.\nData source. Sakaue and others (2021), Nature Genetics, GWAS Catalog GCST90018961, free to use (CC0).",
     "crumbs": [
       "Laboratory, Brain and Genes",
-      "Genetics, Genes for Cholesterol"
+      "Genetics (Medium)"
     ]
   },
   {
@@ -1198,7 +1198,7 @@
     "text": "1. The Question\nDexamethasone is a steroid used for asthma. The researchers took muscle cells from the airways of four people. From each person, some cells were treated and some were not. Then they measured the activity of all genes with RNA sequencing.\nWe want to know which genes become more active, and which become less active.",
     "crumbs": [
       "Laboratory, Brain and Genes",
-      "Gene Expression, Cells Treated with a Steroid"
+      "Gene Expression (Hard)"
     ]
   },
   {
@@ -1209,7 +1209,7 @@
     "text": "2. Get the Data\nDESeq2 is one of the most used packages for this. It is not on CRAN but on Bioconductor, a collection of R packages for biology. Install it once. It takes some minutes.\n\ninstall.packages(\"BiocManager\")\nBiocManager::install(\"DESeq2\")\n\nLoad DESeq2 before tidyverse. Both have functions with the same name, and R uses the package you loaded last.\n\nlibrary(DESeq2)\nlibrary(tidyverse)\n\nYou need two tables. One has the counts and the other says what each sample is.\n\nsite &lt;- \"https://sufyansuleman.github.io/R_research/data/airway/\"\n\ncounts &lt;- read_csv(paste0(site, \"counts.csv\"))\nsamples &lt;- read_csv(paste0(site, \"samples.csv\"))\n\n\nsamples\n\n# A tibble: 8 × 3\n  sample     cells   treatment\n  &lt;chr&gt;      &lt;chr&gt;   &lt;chr&gt;    \n1 SRR1039508 N61311  Untreated\n2 SRR1039509 N61311  Treated  \n3 SRR1039512 N052611 Untreated\n4 SRR1039513 N052611 Treated  \n5 SRR1039516 N080611 Untreated\n6 SRR1039517 N080611 Treated  \n7 SRR1039520 N061011 Untreated\n8 SRR1039521 N061011 Treated  \n\n\n\ncounts %&gt;%\n  select(gene, SRR1039508, SRR1039509) %&gt;%\n  head()\n\n# A tibble: 6 × 3\n  gene     SRR1039508 SRR1039509\n  &lt;chr&gt;         &lt;dbl&gt;      &lt;dbl&gt;\n1 TSPAN6          679        448\n2 DPM1            467        515\n3 SCYL3           260        211\n4 C1orf112         60         55\n5 CFH            3251       3679\n6 FUCA2          1433       1062\n\n\nEach row in counts is one gene and each column is one sample. The number says how many pieces of RNA came from this gene. Genes with almost no counts have been removed.",
     "crumbs": [
       "Laboratory, Brain and Genes",
-      "Gene Expression, Cells Treated with a Steroid"
+      "Gene Expression (Hard)"
     ]
   },
   {
@@ -1220,7 +1220,7 @@
     "text": "3. Clean the Data\nFirst look at the total number of counts in each sample.\n\ncounts_long &lt;- counts %&gt;%\n  pivot_longer(starts_with(\"SRR\"), names_to = \"sample\", values_to = \"count\") %&gt;%\n  left_join(samples, by = \"sample\")\n\ncounts_long %&gt;%\n  group_by(sample, cells, treatment) %&gt;%\n  summarise(million_counts = sum(count) / 1e6, .groups = \"drop\")\n\n# A tibble: 8 × 4\n  sample     cells   treatment million_counts\n  &lt;chr&gt;      &lt;chr&gt;   &lt;chr&gt;              &lt;dbl&gt;\n1 SRR1039508 N61311  Untreated           20.6\n2 SRR1039509 N61311  Treated             18.8\n3 SRR1039512 N052611 Untreated           25.3\n4 SRR1039513 N052611 Treated             15.2\n5 SRR1039516 N080611 Untreated           24.4\n6 SRR1039517 N080611 Treated             30.8\n7 SRR1039520 N061011 Untreated           19.1\n8 SRR1039521 N061011 Treated             21.2\n\n\nSome samples have more counts than others. This is only because they were sequenced more, so you can’t compare the raw counts. DESeq2 corrects for it.\nDESeq2 wants the counts as a matrix with the gene as row name.\n\ncount_matrix &lt;- counts %&gt;%\n  select(-gene) %&gt;%\n  column_to_rownames(\"gene_id\") %&gt;%\n  as.matrix()\n\nall(colnames(count_matrix) == samples$sample)\n\n[1] TRUE\n\n\nThe last line is important. The columns of the counts must be in the same order as the rows of the samples. It must say TRUE.",
     "crumbs": [
       "Laboratory, Brain and Genes",
-      "Gene Expression, Cells Treated with a Steroid"
+      "Gene Expression (Hard)"
     ]
   },
   {
@@ -1231,7 +1231,7 @@
     "text": "4. Run DESeq2\n\nsamples &lt;- samples %&gt;%\n  mutate(\n    cells = factor(cells),\n    treatment = factor(treatment, levels = c(\"Untreated\", \"Treated\"))\n  )\n\ndds &lt;- DESeqDataSetFromMatrix(\n  countData = count_matrix,\n  colData = samples,\n  design = ~ cells + treatment\n)\n\ndds &lt;- DESeq(dds)\n\ndesign is the model. cells is in it because treated and untreated cells come from the same person. It works like the blocks in the plant study. The variable you want to study comes last.",
     "crumbs": [
       "Laboratory, Brain and Genes",
-      "Gene Expression, Cells Treated with a Steroid"
+      "Gene Expression (Hard)"
     ]
   },
   {
@@ -1242,7 +1242,7 @@
     "text": "5. Look at the Samples\nBefore you look at genes, check that the samples are as you expect. A PCA plot puts samples that are alike close to each other.\n\npca &lt;- plotPCA(vst(dds), intgroup = c(\"treatment\", \"cells\"), returnData = TRUE)\n\nggplot(pca, aes(x = PC1, y = PC2, color = treatment, shape = cells)) +\n  geom_point(size = 3) +\n  scale_color_manual(values = c(\"Untreated\" = \"grey50\", \"Treated\" = \"#D55E00\")) +\n  labs(color = \"Treatment\", shape = \"Cells from\") +\n  theme_classic()\n\n\n\n\n\n\n\n\nUntreated samples are on the left and treated samples on the right. So the treatment makes the largest difference. The samples also differ between the four people, which is why cells is in the design.",
     "crumbs": [
       "Laboratory, Brain and Genes",
-      "Gene Expression, Cells Treated with a Steroid"
+      "Gene Expression (Hard)"
     ]
   },
   {
@@ -1250,10 +1250,10 @@
     "href": "case-studies/gene-expression.html#find-the-genes",
     "title": "Gene Expression, Cells Treated with a Steroid",
     "section": "6. Find the Genes",
-    "text": "6. Find the Genes\nGet the results and add the gene names.\n\nresults_table &lt;- results(dds, contrast = c(\"treatment\", \"Treated\", \"Untreated\")) %&gt;%\n  as.data.frame() %&gt;%\n  rownames_to_column(\"gene_id\") %&gt;%\n  as_tibble() %&gt;%\n  left_join(counts %&gt;% select(gene_id, gene), by = \"gene_id\") %&gt;%\n  mutate(\n    change = case_when(\n      padj &lt; 0.05 & log2FoldChange &gt; 1 ~ \"Higher\",\n      padj &lt; 0.05 & log2FoldChange &lt; -1 ~ \"Lower\",\n      TRUE ~ \"No clear change\"\n    )\n  )\n\nresults_table %&gt;%\n  count(change)\n\n# A tibble: 3 × 2\n  change              n\n  &lt;chr&gt;           &lt;int&gt;\n1 Higher            531\n2 Lower             487\n3 No clear change 21351\n\n\nMost genes don’t change. Genes with very low counts have no padj and are also in this group.\nTwo columns are important.\n\nlog2FoldChange is how much the gene changed. 1 means two times higher, 2 means four times higher and -1 means half.\npadj is the adjusted p-value. We test thousands of genes, so many would have p &lt; 0.05 only by chance. Always use padj and not pvalue.\n\nThese are the genes with the strongest evidence.\n\nresults_table %&gt;%\n  arrange(padj) %&gt;%\n  select(gene, log2FoldChange, lfcSE, padj) %&gt;%\n  head(8)\n\n# A tibble: 8 × 4\n  gene    log2FoldChange  lfcSE      padj\n  &lt;chr&gt;            &lt;dbl&gt;  &lt;dbl&gt;     &lt;dbl&gt;\n1 SPARCL1           4.57 0.184  7.41e-132\n2 CACNB2            3.29 0.133  4.02e-131\n3 DUSP1             2.95 0.122  1.82e-125\n4 SAMHD1            3.77 0.156  3.46e-125\n5 MAOA              3.35 0.142  1.88e-119\n6 GPX3              3.73 0.166  7.77e-108\n7 STEAP2            1.98 0.0904 1.57e-102\n8 NEXN              2.04 0.0947 3.53e- 99\n\n\nA volcano plot shows all genes at once.\n\nknown_genes &lt;- results_table %&gt;%\n  filter(gene %in% c(\"DUSP1\", \"KLF15\", \"PER1\", \"FKBP5\", \"CRISPLD2\"))\n\nggplot(results_table, aes(x = log2FoldChange, y = -log10(padj), color = change)) +\n  geom_point(size = 0.8, alpha = 0.6) +\n  geom_text(data = known_genes, aes(label = gene), color = \"black\", size = 3, nudge_y = 5) +\n  scale_color_manual(\n    values = c(\"Higher\" = \"#D55E00\", \"Lower\" = \"#0072B2\", \"No clear change\" = \"grey75\")\n  ) +\n  labs(x = \"Change (log2)\", y = \"-log10 of the adjusted p-value\", color = NULL) +\n  theme_classic()\n\n\n\n\n\n\n\n\nThe genes with names are known to respond to steroids, so the experiment worked.\n\nWe compared airway muscle cells from four people with and without dexamethasone (DESeq2, adjusted for the person). Among the genes that changed (adjusted p &lt; 0.05), 531 had an estimated activity more than two times higher and 487 less than half. DUSP1 was 7.7 times higher (95% CI 6.5 to 9.1).\n\nBe careful. The p-value tests if a gene changed at all, not if it changed two times. If you want to show that, add lfcThreshold = 1 inside results(). Then only 149 genes are higher and 94 lower.\nThe cells also came from only four people. A list of genes is a start, and the most important ones must be tested again in new samples.",
+    "text": "6. Find the Genes\nGet the results and add the gene names.\n\nresults_table &lt;- results(dds, contrast = c(\"treatment\", \"Treated\", \"Untreated\")) %&gt;%\n  as.data.frame() %&gt;%\n  rownames_to_column(\"gene_id\") %&gt;%\n  as_tibble() %&gt;%\n  left_join(counts %&gt;% select(gene_id, gene), by = \"gene_id\") %&gt;%\n  mutate(\n    change = case_when(\n      padj &lt; 0.05 & log2FoldChange &gt; 1 ~ \"Higher\",\n      padj &lt; 0.05 & log2FoldChange &lt; -1 ~ \"Lower\",\n      TRUE ~ \"No clear change\"\n    )\n  )\n\nresults_table %&gt;%\n  count(change)\n\n# A tibble: 3 × 2\n  change              n\n  &lt;chr&gt;           &lt;int&gt;\n1 Higher            531\n2 Lower             487\n3 No clear change 21351\n\n\nMost genes don’t change. Genes with very low counts have no padj and are also in this group.\nTwo columns are important.\n\nlog2FoldChange is how much the gene changed. 1 means two times higher, 2 means four times higher and -1 means half.\npadj is the adjusted p-value. We test thousands of genes, so many would have p &lt; 0.05 only by chance. Always use padj and not pvalue.\n\nThese are the genes with the strongest evidence.\n\nresults_table %&gt;%\n  arrange(padj) %&gt;%\n  select(gene, log2FoldChange, lfcSE, padj) %&gt;%\n  head(8)\n\n# A tibble: 8 × 4\n  gene    log2FoldChange  lfcSE      padj\n  &lt;chr&gt;            &lt;dbl&gt;  &lt;dbl&gt;     &lt;dbl&gt;\n1 SPARCL1           4.57 0.184  7.41e-132\n2 CACNB2            3.29 0.133  4.02e-131\n3 DUSP1             2.95 0.122  1.82e-125\n4 SAMHD1            3.77 0.156  3.46e-125\n5 MAOA              3.35 0.142  1.88e-119\n6 GPX3              3.73 0.166  7.77e-108\n7 STEAP2            1.98 0.0904 1.57e-102\n8 NEXN              2.04 0.0947 3.53e- 99\n\n\nA volcano plot shows all genes at once.\n\nknown_genes &lt;- results_table %&gt;%\n  filter(gene %in% c(\"DUSP1\", \"KLF15\", \"PER1\", \"FKBP5\", \"CRISPLD2\"))\n\nggplot(results_table, aes(x = log2FoldChange, y = -log10(padj), color = change)) +\n  geom_point(size = 0.8, alpha = 0.6) +\n  geom_text(data = known_genes, aes(label = gene), color = \"black\", size = 3, nudge_y = 5) +\n  scale_color_manual(\n    values = c(\"Higher\" = \"#D55E00\", \"Lower\" = \"#0072B2\", \"No clear change\" = \"grey75\")\n  ) +\n  labs(x = \"Change (log2)\", y = \"-log10 of the adjusted p-value\", color = NULL) +\n  theme_classic()\n\n\n\n\n\n\n\n\nThe genes with names are known to respond to steroids, so the experiment worked.\nSave the figure in your results folder. ggsave() takes the last plot you made.\n\nggsave(\"results/volcano_plot.png\", width = 6.5, height = 4.4, dpi = 300)\n\n\nWe compared airway muscle cells from four people with and without dexamethasone (DESeq2, adjusted for the person). Among the genes that changed (adjusted p &lt; 0.05), 531 had an estimated activity more than two times higher and 487 less than half. DUSP1 was 7.7 times higher (95% CI 6.5 to 9.1).\n\nBe careful. The p-value tests if a gene changed at all, not if it changed two times. If you want to show that, add lfcThreshold = 1 inside results(). Then only 149 genes are higher and 94 lower.\nThe cells also came from only four people. A list of genes is a start, and the most important ones must be tested again in new samples.",
     "crumbs": [
       "Laboratory, Brain and Genes",
-      "Gene Expression, Cells Treated with a Steroid"
+      "Gene Expression (Hard)"
     ]
   },
   {
@@ -1264,7 +1264,7 @@
     "text": "Try It Yourself\n\nMake a table of the 10 genes that decreased the most, with padj below 0.05.\nPlot the counts of KLF15 in treated and untreated cells. Use counts_long, and connect the two samples from the same person with a line.\n\n\n\n\n\n\n\nTipTask 1, click to see solution\n\n\n\n\n\n\nresults_table %&gt;%\n  filter(padj &lt; 0.05) %&gt;%\n  arrange(log2FoldChange) %&gt;%\n  select(gene, log2FoldChange, padj) %&gt;%\n  head(10)\n\n# A tibble: 10 × 3\n   gene      log2FoldChange     padj\n   &lt;chr&gt;              &lt;dbl&gt;    &lt;dbl&gt;\n 1 MCHR1              -5.33 2.18e- 4\n 2 LINC00906          -4.61 1.65e-10\n 3 CYP24A1            -4.32 5.82e- 6\n 4 GRIN2A             -4.26 1.91e- 3\n 5 LRRTM2             -4.21 5.60e-14\n 6 SLC14A1            -4.12 2.07e- 3\n 7 CCL8               -4.04 7.75e- 6\n 8 ADCY8              -4.03 5.33e- 7\n 9 VASH2              -3.95 2.66e- 8\n10 RAMP3              -3.78 1.04e- 3\n\n\nMCHR1 decreased the most. But it has very low counts, so the number is uncertain. Look also at padj and the counts before you choose a gene to study.\n\n\n\n\n\n\n\n\n\nTipTask 2, click to see solution\n\n\n\n\n\n\ncounts_long %&gt;%\n  filter(gene == \"KLF15\") %&gt;%\n  mutate(treatment = factor(treatment, levels = c(\"Untreated\", \"Treated\"))) %&gt;%\n  ggplot(aes(x = treatment, y = count, group = cells)) +\n  geom_line(color = \"grey60\") +\n  geom_point(color = \"#D55E00\", size = 2.5) +\n  labs(x = NULL, y = \"Counts of KLF15\") +\n  theme_classic()\n\n\n\n\n\n\n\n\nThe gene goes up in the cells from every person.",
     "crumbs": [
       "Laboratory, Brain and Genes",
-      "Gene Expression, Cells Treated with a Steroid"
+      "Gene Expression (Hard)"
     ]
   },
   {
@@ -1275,7 +1275,7 @@
     "text": "Use It for Your Own Study\nYou need a table with raw counts, not TPM or FPKM, and a table about the samples. The core facility that did the sequencing can usually give you the counts. Use at least three biological replicates in each group. More is better.\nData source. Himes and others (2014), PLoS ONE, GSE52778. The counts come from the Bioconductor package airway (LGPL licence). We removed genes with fewer than 10 counts in total.",
     "crumbs": [
       "Laboratory, Brain and Genes",
-      "Gene Expression, Cells Treated with a Steroid"
+      "Gene Expression (Hard)"
     ]
   },
   {
@@ -1338,7 +1338,7 @@
     "href": "programme/plan-your-project.html#start-from-this-document",
     "title": "Plan Your Project",
     "section": "5. Start from This Document",
-    "text": "5. Start from This Document\nMake a new Quarto document called analysis.qmd and paste this into it. It has the same steps as the case studies.\n---\ntitle: \"My question\"\nauthor: \"My name\"\ndate: today\nformat:\n  html:\n    toc: true\n    embed-resources: true\n---\n\n## 1. The question\n\n## 2. Get the data\n\n```{r}\nlibrary(tidyverse)\n\nraw &lt;- read_csv(\"data_raw/my_file.csv\")\nglimpse(raw)\n```\n\n## 3. Clean the data\n\n```{r}\nclean &lt;- raw %&gt;%\n  rename() %&gt;%\n  mutate() %&gt;%\n  filter()\n\n# how many rows did I lose, and why?\nnrow(raw)\nnrow(clean)\n\nwrite_csv(clean, \"data/clean.csv\")\n```\n\n## 4. Summarise\n\n```{r}\nclean %&gt;%\n  group_by() %&gt;%\n  summarise(n = n())\n```\n\n## 5. Plot\n\n```{r}\nggplot(clean, aes())\n```\n\n## 6. Test and write\n\n## What this study can't tell\n\n## Versions\n\n```{r}\nsessionInfo()\n```\nembed-resources: true puts the figures inside the HTML file, so you can send one file to your supervisor.",
+    "text": "5. Start from This Document\nMake a new Quarto document called analysis.qmd and paste this into it. It has the same steps as the case studies.\n---\ntitle: \"My question\"\nauthor: \"My name\"\ndate: today\nformat:\n  html:\n    toc: true\n    embed-resources: true\n---\n\n## 1. The question\n\n## 2. Get the data\n\n```{r}\nlibrary(tidyverse)\n\nraw &lt;- read_csv(\"data_raw/my_file.csv\")\nglimpse(raw)\n```\n\n## 3. Clean the data\n\n```{r}\nclean &lt;- raw %&gt;%\n  rename() %&gt;%\n  mutate() %&gt;%\n  filter()\n\n# how many rows did I lose, and why?\nnrow(raw)\nnrow(clean)\n\nwrite_csv(clean, \"data/clean.csv\")\n```\n\n## 4. Summarise\n\n```{r}\nclean %&gt;%\n  group_by() %&gt;%\n  summarise(n = n())\n```\n\n## 5. Plot\n\n```{r}\nggplot(clean, aes())\n\nggsave(\"results/figure_1.png\", width = 6, height = 4, dpi = 300)\n```\n\n## 6. Test and write\n\n## What this study can't tell\n\n## Versions\n\n```{r}\nsessionInfo()\n```\nembed-resources: true puts the figures inside the HTML file, so you can send one file to your supervisor.",
     "crumbs": [
       "Your Own Project",
       "Plan Your Project"
@@ -1382,7 +1382,7 @@
     "href": "programme/own-case-study.html#do-the-six-steps",
     "title": "Your Own Case Study",
     "section": "Do the Six Steps",
-    "text": "Do the Six Steps\n\n\n\n\n\n\nTipThe Question\n\n\n\n\n\n\nMy question is one sentence.\nI explain in two or three sentences why it matters.\nThe plan is written.\n\n\n\n\n\n\n\n\n\n\nTipGet the Data\n\n\n\n\n\n\nThe original file is in data_raw, and I never change it.\nI have looked at it with glimpse().\nI know what each column means, and its unit.\nI can say what one row is.\n\n\n\n\n\n\n\n\n\n\nTipClean the Data\n\n\n\n\n\n\nThe columns have short, clear names.\nI have looked for rows that are there twice.\nI have looked for missing values, also those written as -99 or 999.\nI have looked at the smallest and the largest value of each number.\nI have compared old and new columns with count().\nI know how many rows I lost in each step.\n\n\n\n\n\n\n\n\n\n\nTipSummarise\n\n\n\n\n\n\nI show n for each group.\nI show the mean and SD, or the median if the values are very skewed.\nI have checked if the groups are alike in other ways, such as age and sex.\n\n\n\n\n\n\n\n\n\n\nTipPlot\n\n\n\n\n\n\nThe plot answers my question.\nI show all the points if there are not too many.\nThe axes have titles and units.\nThe colors work for people with reduced color vision.\n\n\n\n\n\n\n\n\n\n\nTipTest and Write\n\n\n\n\n\n\nI used the test from my plan.\nI checked the model with a plot.\nI wrote one sentence with the effect, the 95% confidence interval and n.\nI wrote what the study can’t tell.",
+    "text": "Do the Six Steps\n\n\n\n\n\n\nTipThe Question\n\n\n\n\n\n\nMy question is one sentence.\nI explain in two or three sentences why it matters.\nThe plan is written.\n\n\n\n\n\n\n\n\n\n\nTipGet the Data\n\n\n\n\n\n\nThe original file is in data_raw, and I never change it.\nI have looked at it with glimpse().\nI know what each column means, and its unit.\nI can say what one row is.\n\n\n\n\n\n\n\n\n\n\nTipClean the Data\n\n\n\n\n\n\nThe columns have short, clear names.\nI have looked for rows that are there twice.\nI have looked for missing values, also those written as -99 or 999.\nI have looked at the smallest and the largest value of each number.\nI have compared old and new columns with count().\nI know how many rows I lost in each step.\n\n\n\n\n\n\n\n\n\n\nTipSummarise\n\n\n\n\n\n\nI show n for each group.\nI show the mean and SD, or the median if the values are very skewed.\nI have checked if the groups are alike in other ways, such as age and sex.\n\n\n\n\n\n\n\n\n\n\nTipPlot\n\n\n\n\n\n\nThe plot answers my question.\nI show all the points if there are not too many.\nThe axes have titles and units.\nThe colors work for people with reduced color vision.\nI saved the figure in results with ggsave().\n\n\n\n\n\n\n\n\n\n\nTipTest and Write\n\n\n\n\n\n\nI used the test from my plan.\nI checked the model with a plot.\nI wrote one sentence with the effect, the 95% confidence interval and n.\nI wrote what the study can’t tell.",
     "crumbs": [
       "Your Own Project",
       "Your Own Case Study"
@@ -1532,11 +1532,22 @@
     ]
   },
   {
+    "objectID": "appendix/troubleshooting.html#cannot-find-directory-results",
+    "href": "appendix/troubleshooting.html#cannot-find-directory-results",
+    "title": "Appendix C — Troubleshooting & FAQ",
+    "section": "C.8 Cannot find directory 'results'",
+    "text": "C.8 Cannot find directory 'results'\nggsave() can’t save the figure, because the folder doesn’t exist. Make it once in the console, and run ggsave() again.\ndir.create(\"results\")",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>C</span>  <span class='chapter-title'>Troubleshooting & FAQ</span>"
+    ]
+  },
+  {
     "objectID": "appendix/troubleshooting.html#my-mean-is-na",
     "href": "appendix/troubleshooting.html#my-mean-is-na",
     "title": "Appendix C — Troubleshooting & FAQ",
-    "section": "C.8 My Mean Is NA",
-    "text": "C.8 My Mean Is NA\nAt least one value is missing. Count the missing values first, and then leave them out.\nairquality %&gt;%\n  summarise(missing = sum(is.na(Ozone)), mean_ozone = mean(Ozone, na.rm = TRUE))",
+    "section": "C.9 My Mean Is NA",
+    "text": "C.9 My Mean Is NA\nAt least one value is missing. Count the missing values first, and then leave them out.\nairquality %&gt;%\n  summarise(missing = sum(is.na(Ozone)), mean_ozone = mean(Ozone, na.rm = TRUE))",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>C</span>  <span class='chapter-title'>Troubleshooting & FAQ</span>"
@@ -1546,8 +1557,8 @@
     "objectID": "appendix/troubleshooting.html#the-console-shows-and-nothing-happens",
     "href": "appendix/troubleshooting.html#the-console-shows-and-nothing-happens",
     "title": "Appendix C — Troubleshooting & FAQ",
-    "section": "C.9 The Console Shows + and Nothing Happens",
-    "text": "C.9 The Console Shows + and Nothing Happens\nR is waiting for more code, because a bracket or a quote is not closed. Press Esc, find the missing ) or \", and run the code again.",
+    "section": "C.10 The Console Shows + and Nothing Happens",
+    "text": "C.10 The Console Shows + and Nothing Happens\nR is waiting for more code, because a bracket or a quote is not closed. Press Esc, find the missing ) or \", and run the code again.",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>C</span>  <span class='chapter-title'>Troubleshooting & FAQ</span>"
@@ -1557,8 +1568,8 @@
     "objectID": "appendix/troubleshooting.html#my-numbers-are-not-the-same-as-on-the-page",
     "href": "appendix/troubleshooting.html#my-numbers-are-not-the-same-as-on-the-page",
     "title": "Appendix C — Troubleshooting & FAQ",
-    "section": "C.10 My Numbers Are Not the Same as on the Page",
-    "text": "C.10 My Numbers Are Not the Same as on the Page\n\nSmall differences in the last digit can come from another version of R or a package.\nLarge differences usually come from a step you skipped or ran twice. Restart R and run the page from the top.\nIf you read the newest file from the WHO in the tuberculosis case study, the numbers change every year.",
+    "section": "C.11 My Numbers Are Not the Same as on the Page",
+    "text": "C.11 My Numbers Are Not the Same as on the Page\n\nSmall differences in the last digit can come from another version of R or a package.\nLarge differences usually come from a step you skipped or ran twice. Restart R and run the page from the top.\nIf you read the newest file from the WHO in the tuberculosis case study, the numbers change every year.",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>C</span>  <span class='chapter-title'>Troubleshooting & FAQ</span>"
@@ -1568,8 +1579,8 @@
     "objectID": "appendix/troubleshooting.html#still-stuck",
     "href": "appendix/troubleshooting.html#still-stuck",
     "title": "Appendix C — Troubleshooting & FAQ",
-    "section": "C.11 Still Stuck?",
-    "text": "C.11 Still Stuck?\n\nOpen the help page of a function with a question mark, for example ?left_join. See Read a Help Page.\nSearch for the error message on Stack Overflow or in the Posit Community. Leave out your own file names, and never post data about people.\nLook up new words in the Glossary.\nTake a break. Many errors are easy to see ten minutes later.",
+    "section": "C.12 Still Stuck?",
+    "text": "C.12 Still Stuck?\n\nOpen the help page of a function with a question mark, for example ?left_join. See Read a Help Page.\nSearch for the error message on Stack Overflow or in the Posit Community. Leave out your own file names, and never post data about people.\nLook up new words in the Glossary.\nTake a break. Many errors are easy to see ten minutes later.",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>C</span>  <span class='chapter-title'>Troubleshooting & FAQ</span>"
