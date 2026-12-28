@@ -1,0 +1,157 @@
+# Plant Science, Fertiliser in a Field Trial {.unnumbered #sec-case-plants}
+
+```{r setup}
+#| include: false
+#| eval: true
+source(here::here("R/functions.R"))
+source(here::here("R/load-packages.R"))
+knitr::opts_knit$set(root.dir = here::here())
+```
+
+::: {.callout-note appearance="default" icon="false"}
+## Case Study Overview
+
+**Estimated time.** About 30 minutes
+
+**Level.** Easy
+
+**The question.** Which fertiliser gives a higher yield of peas?
+
+**The data.** 24 plots in a field trial with three types of fertiliser
+
+**What you practise.** `mutate()`, `pivot_longer()`, `group_by()`, `summarise()` and a linear model with blocks
+
+**The method.** Learn more in [Design and Estimates](https://sufyansuleman.github.io/R_analysis/sessions/stats-design.html) and [Regression](https://sufyansuleman.github.io/R_analysis/sessions/regression.html).
+:::
+
+## 1. The Question
+
+Plants need nitrogen (N), phosphate (P) and potassium (K). In this trial, peas were grown on small plots with or without each of them. We want to know which one increases
+the yield.
+
+The soil is not the same everywhere in a field. So the field was divided into 6 **blocks** with 4 plots in each. Chance decided which plot got which fertiliser. You met blocks
+in [Statistics 1](https://sufyansuleman.github.io/R_analysis/sessions/stats-design.html).
+
+## 2. Get the Data
+
+`npk` comes with R.
+
+```{r}
+#| message: false
+#| warning: false
+library(tidyverse)
+library(broom)
+
+head(npk)
+```
+
+Each row is one plot. In `N`, `P` and `K`, 1 means that the plot got it and 0 that it didn't. `yield` is the weight of the peas in pounds.
+
+## 3. Clean the Data
+
+Change the numbers to clear words and pounds to kilograms.
+
+```{r}
+peas <- npk %>%
+  mutate(
+    nitrogen = if_else(N == 1, "Yes", "No"),
+    phosphate = if_else(P == 1, "Yes", "No"),
+    potassium = if_else(K == 1, "Yes", "No"),
+    yield_kg = yield * 0.4536
+  ) %>%
+  select(block, nitrogen, phosphate, potassium, yield_kg)
+
+peas %>%
+  count(nitrogen, phosphate, potassium)
+```
+
+Each combination was used on 3 plots, so the trial is balanced.
+
+## 4. Summarise
+
+We want the mean with and without each fertiliser. Make the data long first, and then one `group_by()` is enough.
+
+```{r}
+peas_long <- peas %>%
+  pivot_longer(
+    c(nitrogen, phosphate, potassium),
+    names_to = "fertiliser",
+    values_to = "used"
+  )
+
+peas_long %>%
+  group_by(fertiliser, used) %>%
+  summarise(plots = n(), mean_yield = mean(yield_kg), .groups = "drop") %>%
+  pivot_wider(names_from = used, values_from = mean_yield) %>%
+  mutate(difference = Yes - No)
+```
+
+Plots with nitrogen gave 2.5 kg more. Plots with potassium gave less.
+
+## 5. Plot
+
+```{r}
+#| fig-width: 7
+#| fig-height: 3.6
+#| fig-alt: "Yield of peas on 24 plots with and without nitrogen, phosphate and potassium, with a line at each mean. The yield is higher with nitrogen, about the same with phosphate and lower with potassium"
+ggplot(peas_long, aes(x = used, y = yield_kg)) +
+  geom_jitter(width = 0.1, height = 0, color = "#009E73") +
+  stat_summary(fun = mean, geom = "crossbar", width = 0.4) +
+  facet_wrap(~fertiliser) +
+  labs(x = "Fertiliser used", y = "Yield (kg per plot)") +
+  theme_classic()
+```
+
+## 6. Test and Write
+
+Put all three in one model, together with the block.
+
+```{r}
+model <- lm(yield_kg ~ nitrogen + phosphate + potassium + block, data = peas)
+
+tidy(model, conf.int = TRUE) %>%
+  filter(!str_detect(term, "block"), term != "(Intercept)") %>%
+  select(term, estimate, conf.low, conf.high, p.value)
+```
+
+`!str_detect(term, "block")` removes the rows about the blocks. We need the blocks in the model, but we don't study them.
+
+> Nitrogen increased the yield by 2.5 kg per plot (95% CI 1.0 to 4.1, p = 0.004, linear model with block, n = 24 plots). Potassium decreased it by 1.8 kg (95% CI 0.2 to 3.4, p =
+> 0.03). We found no clear effect of phosphate (difference -0.5 kg, 95% CI -2.1 to 1.0).
+
+We can write "increased", because chance decided which plots got nitrogen.
+
+**Be careful.** This is one field in one year. The soil may already have had enough phosphate. In another place or with other weather, the answer may be different, so field trials are often repeated for
+several years.
+
+## Try It Yourself
+
+1.  Fit the model **without** `block`. What happens to the confidence interval for nitrogen?
+2.  Which block had the highest mean yield?
+
+::: {.callout-tip collapse="true" title="Click to see solution"}
+```{r}
+# 1
+lm(yield_kg ~ nitrogen + phosphate + potassium, data = peas) %>%
+  tidy(conf.int = TRUE) %>%
+  filter(term == "nitrogenYes") %>%
+  select(term, estimate, conf.low, conf.high)
+```
+
+The estimate is the same, but the interval is wider. The blocks take away the differences between the parts of the field, so you see the effect more clearly.
+
+```{r}
+# 2
+peas %>%
+  group_by(block) %>%
+  summarise(mean_yield = mean(yield_kg)) %>%
+  arrange(desc(mean_yield))
+```
+:::
+
+## Use It for Your Own Study
+
+Blocks are not only for fields. A block can be a day in the lab, a cage, a plate or a litter. If you did the experiment on four days, add `day` to the model in the same way as `block`
+here.
+
+**Data source.** `npk` in R, from Imperial College London, published in Venables and Ripley, Modern Applied Statistics with S.

@@ -1,0 +1,210 @@
+# Laboratory, Protein from a Standard Curve {.unnumbered #sec-case-lab}
+
+```{r setup}
+#| include: false
+#| eval: true
+source(here::here("R/functions.R"))
+source(here::here("R/load-packages.R"))
+knitr::opts_knit$set(root.dir = here::here())
+```
+
+::: {.callout-note appearance="default" icon="false"}
+## Case Study Overview
+
+**Estimated time.** About 45 minutes
+
+**Level.** Medium
+
+**The question.** How much protein is in my samples?
+
+**The data.** A real ELISA with 8 known concentrations, and three made-up samples
+
+**What you practise.** `filter()`, `group_by()`, `summarise()`, `mutate()`, fitting a curve and checking an assay
+
+**The method.** Learn more in [What Is a Replicate?](https://sufyansuleman.github.io/R_analysis/sessions/stats-design.html#what-is-a-replicate). Fitting a curve is explained here.
+:::
+
+## 1. The Question
+
+An ELISA measures how much of a protein there is in a sample. The plate reader doesn't give you the concentration. It gives an **optical density** (OD), a number for how dark the color
+is. So on each plate you also measure samples where you know the concentration. They are the **standards**. You draw a curve through them and use it to find the
+concentration of your own samples.
+
+The same idea is used for protein, DNA, hormones and many other things.
+
+## 2. Get the Data
+
+`DNase` comes with R. It has 11 runs of an ELISA for the protein DNase. We use run 1.
+
+```{r}
+#| message: false
+#| warning: false
+library(tidyverse)
+library(broom)
+
+standards <- DNase %>%
+  as_tibble() %>%
+  filter(Run == 1) %>%
+  select(conc, od = density)
+
+standards
+```
+
+Each concentration was measured twice.
+
+Now type in the samples from the same plate. These numbers are made up. Each sample was diluted 10 times and measured twice.
+
+```{r}
+samples <- tibble(
+  sample = c("A", "A", "B", "B", "C", "C"),
+  od = c(0.34, 0.36, 0.91, 0.89, 1.90, 1.94),
+  dilution = 10
+)
+```
+
+## 3. Clean the Data
+
+First check that the two measurements of each standard agree. The CV is the SD in percent of the mean. Many labs accept up to 15 or 20%.
+
+```{r}
+standards %>%
+  group_by(conc) %>%
+  summarise(mean_od = mean(od), cv = 100 * sd(od) / mean(od))
+```
+
+All of them are below 5%, so we keep them all.
+
+The two measurements of a sample are **technical replicates**. Take the mean, so there is one value for each sample.
+
+```{r}
+sample_means <- samples %>%
+  group_by(sample, dilution) %>%
+  summarise(od = mean(od), .groups = "drop")
+
+sample_means
+```
+
+## 4. Plot the Standards
+
+```{r}
+#| fig-width: 5.5
+#| fig-height: 3.6
+#| fig-alt: "Optical density of the standards against the concentration on a log scale. The points form an S-shaped curve"
+ggplot(standards, aes(x = conc, y = od)) +
+  geom_point(color = "#0072B2", size = 2) +
+  scale_x_log10() +
+  labs(x = "Concentration (log scale)", y = "Optical density") +
+  theme_classic()
+```
+
+The points don't follow a straight line. They have the shape of an S, which is normal for an ELISA. So `lm()` doesn't fit here.
+
+## 5. Fit the Curve
+
+`nls()` fits curves that are not straight. `SSlogis()` is an S-shaped curve that starts at zero, and R finds good start values by itself.
+
+```{r}
+curve <- nls(od ~ SSlogis(log(conc), top, middle, width), data = standards)
+
+tidy(curve) %>%
+  select(term, estimate, std.error)
+```
+
+`top` is the highest OD the curve can reach. `middle` is where the curve is halfway to the top, and `width` says how steep it is.
+
+Draw the curve on top of the points.
+
+```{r}
+#| fig-width: 5.5
+#| fig-height: 3.6
+#| fig-alt: "The standards with the fitted S-shaped curve, which goes through all the points"
+curve_line <- tibble(conc = exp(seq(log(0.05), log(12.5), length.out = 100))) %>%
+  mutate(od = predict(curve, newdata = .))
+
+ggplot(standards, aes(x = conc, y = od)) +
+  geom_line(data = curve_line) +
+  geom_point(color = "#0072B2", size = 2) +
+  scale_x_log10() +
+  labs(x = "Concentration (log scale)", y = "Optical density") +
+  theme_classic()
+```
+
+The curve goes through the points, so it is a good fit.
+
+## 6. Find the Concentrations
+
+We need to go the other way, from OD to concentration. This function does the calculation. You can copy it and use it as it is.
+
+```{r}
+top <- coef(curve)["top"]
+middle <- coef(curve)["middle"]
+width <- coef(curve)["width"]
+
+od_to_conc <- function(od) {
+  exp(middle - width * log(top / od - 1))
+}
+```
+
+**Test it on the standards**, where you know the answer. Many labs want the result to be from 80 to 120% of the true value.
+
+```{r}
+standards %>%
+  group_by(conc) %>%
+  summarise(od = mean(od)) %>%
+  mutate(
+    calculated = od_to_conc(od),
+    percent = 100 * calculated / conc
+  )
+```
+
+At the lowest concentration the result is far too low, only 55% of the true value. All the others are good. So we trust only values from 0.195 to 12.5.
+
+Now the samples. Say if a value is outside this range, and multiply by the dilution.
+
+```{r}
+sample_means %>%
+  mutate(
+    measured = od_to_conc(od),
+    in_range = if_else(measured >= 0.195 & measured <= 12.5, "Yes", "No"),
+    original = measured * dilution
+  )
+```
+
+Samples A and B are fine. Sample C is above the highest standard, so its number is only a guess. **Don't report it.** Dilute the sample more and measure it again.
+
+> Concentrations were calculated from a three-parameter logistic standard curve. Samples and standards were measured twice and the mean was used. The range of the assay was 0.195 to 12.5.
+
+**Be careful.** Two wells with the same sample are technical replicates. They show that the pipetting was good. To say something about patients or animals, you need several of **them**.
+
+## Try It Yourself
+
+1.  Use run 2 in place of run 1. Is `top` about the same?
+2.  Sample D has an OD of 0.60 and was diluted 5 times. What is the concentration in the original sample, with the curve from run 1?
+
+::: {.callout-tip collapse="true" title="Click to see solution"}
+```{r}
+# 1
+run_2 <- DNase %>%
+  as_tibble() %>%
+  filter(Run == 2)
+
+nls(density ~ SSlogis(log(conc), top, middle, width), data = run_2) %>%
+  tidy() %>%
+  select(term, estimate)
+```
+
+The curve is a little different in each run. This is why you need standards on **every** plate.
+
+```{r}
+# 2
+tibble(sample = "D", od = 0.60, dilution = 5) %>%
+  mutate(measured = od_to_conc(od), original = measured * dilution)
+```
+:::
+
+## Use It for Your Own Study
+
+Put your own standards and samples in two CSV files with the same column names, and run the code again. For curves that don't start at zero, use a curve with four parameters. The `drc`
+package is made for this, and also for IC50 values.
+
+**Data source.** `DNase` in R, from Davidian and Giltinan (1995), Nonlinear Models for Repeated Measurement Data. The help page doesn't give the unit of the concentration.

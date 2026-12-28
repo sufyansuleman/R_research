@@ -1,0 +1,158 @@
+# Neuroscience, Reaction Time without Sleep {.unnumbered #sec-case-sleep}
+
+```{r setup}
+#| include: false
+#| eval: true
+source(here::here("R/functions.R"))
+source(here::here("R/load-packages.R"))
+knitr::opts_knit$set(root.dir = here::here())
+```
+
+::: {.callout-note appearance="default" icon="false"}
+## Case Study Overview
+
+**Estimated time.** About 30 minutes
+
+**Level.** Easy
+
+**The question.** Do people react more slowly when they sleep too little?
+
+**The data.** Reaction time of 18 people, measured every day in a sleep study
+
+**What you practise.** Data with several measurements of each person, `group_by()`, `summarise()`, `pivot_wider()` and a paired test
+
+**The method.** Learn more in [Repeated Measurements](https://sufyansuleman.github.io/R_analysis/sessions/repeated-measurements.html).
+:::
+
+## 1. The Question
+
+In this study, people could sleep only 3 hours each night. Every day they did a test of how fast they react. We want to know how much slower they get.
+
+The same person is measured many times. This is called **repeated measurements**, and it is very common in research with patients and animals.
+
+## 2. Get the Data
+
+The data is in the `lme4` package. Install it once.
+
+```{r}
+#| eval: false
+install.packages("lme4")
+```
+
+```{r}
+#| message: false
+#| warning: false
+library(tidyverse)
+library(lme4)
+
+head(sleepstudy)
+```
+
+`Reaction` is the mean reaction time in milliseconds, `Days` is the day in the study and `Subject` is the person.
+
+## 3. Clean the Data
+
+Read the help page with `?sleepstudy`. It says that days 0 and 1 were for training, and that day 2 was the last day with normal sleep before it. So we begin at day 2 and count from there.
+
+```{r}
+sleep_data <- sleepstudy %>%
+  filter(Days >= 2) %>%
+  mutate(nights = Days - 2) %>%
+  select(person = Subject, nights, reaction = Reaction)
+
+sleep_data %>%
+  group_by(person) %>%
+  summarise(measurements = n()) %>%
+  count(measurements)
+```
+
+`nights` is the number of nights with too little sleep. All 18 people have 8 measurements, so nothing is missing.
+
+## 4. Summarise
+
+```{r}
+sleep_data %>%
+  group_by(nights) %>%
+  summarise(people = n(), mean_reaction = mean(reaction), sd = sd(reaction))
+```
+
+The mean goes up every day.
+
+## 5. Plot
+
+The mean hides what happens to each person. Make one small plot for each.
+
+```{r}
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 4.6
+#| fig-alt: "Reaction time over 7 nights with too little sleep, in one small plot for each of 18 people, with a straight line. The reaction time goes up in almost everyone, but much more in some than in others"
+ggplot(sleep_data, aes(x = nights, y = reaction)) +
+  geom_point(size = 1, color = "#0072B2") +
+  geom_smooth(method = "lm", se = FALSE, color = "black", linewidth = 0.6) +
+  facet_wrap(~person, nrow = 3) +
+  labs(x = "Nights with too little sleep", y = "Reaction time (ms)") +
+  theme_classic()
+```
+
+Almost everyone gets slower, but some much more than others.
+
+## 6. Test and Write
+
+We have 144 measurements but only **18 people**. The measurements from one person belong together, so `n` is 18.
+
+The simplest way is to compare the first and the last day in the same person. Put them next to each other and use a paired t-test.
+
+```{r}
+first_last <- sleep_data %>%
+  filter(nights %in% c(0, 7)) %>%
+  pivot_wider(names_from = nights, values_from = reaction, names_prefix = "night_") %>%
+  mutate(change = night_7 - night_0)
+
+first_last %>%
+  summarise(people = n(), mean_change = mean(change), slower = sum(change > 0))
+
+t.test(first_last$night_7, first_last$night_0, paired = TRUE)
+```
+
+> After 7 nights with 3 hours of sleep, the reaction time was 85 ms longer than before (95% CI 55 to 116, p < 0.001, paired t-test, n = 18 people). It was longer in 16 of 18 people.
+
+**Be careful.** People may also get slower because they are bored with the test. The full study had other groups with more sleep, but they are not in this data.
+Without a control group we can't separate the two reasons.
+
+## Try It Yourself
+
+1.  We used only two of the eight days. Another simple way is to calculate one slope for each person and test the slopes. `coef(lm(reaction ~ nights))[2]` gives the slope. Use it inside
+    `summarise()`.
+2.  Which person was affected the least?
+
+::: {.callout-tip collapse="true" title="Click to see solution"}
+```{r}
+# 1
+slopes <- sleep_data %>%
+  group_by(person) %>%
+  summarise(slope = coef(lm(reaction ~ nights))[2])
+
+t.test(slopes$slope)
+```
+
+The reaction time gets 11.4 ms longer for each night (95% CI 7.5 to 15.3).
+
+```{r}
+# 2
+slopes %>%
+  arrange(slope) %>%
+  head(3)
+```
+
+Person 335 got a little faster.
+:::
+
+## Use It for Your Own Study
+
+Use the same code when you follow patients, animals or plants over time. First make one number for each of them, such as the change or the slope, and then test these numbers.
+
+If some measurements are missing, or you want to adjust for other variables, use a **mixed model**. For this data it is
+`lmer(reaction ~ nights + (nights | person), data = sleep_data)`. You learn it in [Repeated Measurements](https://sufyansuleman.github.io/R_analysis/sessions/repeated-measurements.html), in the second course.
+
+**Data source.** Belenky and others (2003), Journal of Sleep Research. The data comes from the R package `lme4`.

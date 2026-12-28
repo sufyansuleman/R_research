@@ -1,0 +1,107 @@
+# Troubleshooting & FAQ {#sec-troubleshooting}
+
+Errors are a normal part of writing R code. Even experienced
+programmers see them every day. This page collects the errors and
+issues that beginners run into most often, with tips for fixing them
+yourself.
+
+::: {.callout-tip title="General advice"}
+Read error messages from the top down, and look for the **last** line first. It usually summarises the problem. Then check whether you can
+find the line of code mentioned in the error. If you're stuck, search
+for the exact error message online (e.g. on Stack Overflow), or check
+the [Glossary](glossary.qmd) for unfamiliar terms.
+:::
+
+## `could not find function "..."`
+
+**What it means.** R doesn't recognise the function name you typed.
+
+**Common causes**
+
+-   **Typo in the function name.** R is case-sensitive, so `Read_csv()`
+    is not the same as `read_csv()`.
+-   **The package isn't loaded yet.** Functions like `read_csv()` (from
+    `readr`) or `ggplot()` (from `ggplot2`) only become available after
+    you run `library(readr)` or `library(ggplot2)`. See [Packages and Getting
+    Help](https://sufyansuleman.github.io/R_basic/sessions/packages-libraries.html).
+-   **The package isn't installed.** If `library(packageName)` itself
+    gives an error like `there is no package called 'packageName'`, you
+    need to run `install.packages("packageName")` first.
+
+## `object '...' not found`
+
+**What it means.** R doesn't recognise the variable (object) name you
+used.
+
+**Common causes**
+
+-   **Typo or different capitalisation.** `my_data` and `My_Data` are
+    different objects in R. See the "Common Mistakes" box in [Basic R
+    Syntax and Operations](https://sufyansuleman.github.io/R_basic/sessions/basic-syntax.html).
+-   **The object hasn't been created yet (or the chunk wasn't run).** In
+    Quarto documents, code chunks must be run in order. If you skipped an earlier chunk, objects it created won't exist yet.
+-   **The object was removed.** If you ran `rm(my_data)` or
+    `my_data <- NULL`, the object (or its contents) is gone and needs to
+    be recreated.
+
+## Mismatched quotes, parentheses, or brackets
+
+**What it means.** R is still waiting for you to "close" something you opened. This is often shown as a `+` prompt in the console instead of the
+usual `>`, or an error like `unexpected end of input` or `unexpected ')'`.
+
+**Common causes and fixes**
+
+-   **Count your brackets.** Every `(`, `[`, and `{` needs a matching
+    `)`, `]`, or `}`. RStudio highlights matching brackets when your
+    cursor is next to one. Use this to spot the mismatch.
+-   **Check your quotes.** A string must start and end with the same
+    type of quote (`"..."` or `'...'`). A stray `"` partway through your
+    code will make R think the string continues onto the next line.
+-   **Stuck at a `+` prompt?** Press `Esc` in the console to cancel the
+    incomplete command, then fix and re-run it.
+
+## `package not found` before `library()`
+
+**What it means.** You tried to `library(packageName)` a package that
+hasn't been installed on this computer yet.
+
+**Fix.** Run `install.packages("packageName")` once (it needs an
+internet connection), then `library(packageName)` will work for the
+rest of this session and every future session. See [Packages and Getting
+    Help](https://sufyansuleman.github.io/R_basic/sessions/packages-libraries.html).
+
+## Working directory and file path issues
+
+**What it means.** `read_csv()` (or another import function) gives an
+error like `cannot open file` or `No such file or directory`.
+
+**Common causes and fixes**
+
+-   **Open your project first.** Double-click the `.Rproj` file, so R
+    starts in the right folder. See [Projects and
+    Quarto](https://sufyansuleman.github.io/R_basic/sessions/projects-quarto.html).
+-   **Check your working directory** with `getwd()`. Relative paths
+    (like `"data/cells.csv"`) are interpreted relative to this
+    folder.
+-   **Check the path is relative to the right place.** If your file is
+    in `data/` but your script is in `sessions/`, you may need
+    `"../data/cells.csv"` (the `../` means "go up one folder
+    first"). See [Basic Data
+    Import](https://sufyansuleman.github.io/R_basic/sessions/basic-import.html#tell-r-where-the-file-is).
+-   **Check the file extension and spelling.** Windows sometimes hides
+    file extensions, so a file you think is named `data.csv` might
+    actually be `data.csv.txt`.
+-   **Avoid OneDrive/cloud-synced folders if possible.** These can
+    occasionally cause file-locking issues that produce confusing
+    errors.
+
+## Still stuck?
+
+-   Use `?functionName` or `help(functionName)` to check a function's
+    arguments. See [Packages and Getting
+    Help](https://sufyansuleman.github.io/R_basic/sessions/packages-libraries.html#read-a-help-page).
+-   Search for the exact error message on [Stack
+    Overflow](https://stackoverflow.com/questions/tagged/r) or the
+    [Posit Community](https://forum.posit.co/).
+-   Take a break! A surprising number of bugs become obvious after
+    stepping away for a few minutes.

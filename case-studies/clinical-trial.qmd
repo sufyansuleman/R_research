@@ -1,0 +1,202 @@
+# Clinical Trial, Streptomycin for Tuberculosis {.unnumbered #sec-case-trial}
+
+```{r setup}
+#| include: false
+#| eval: true
+source(here::here("R/functions.R"))
+source(here::here("R/load-packages.R"))
+knitr::opts_knit$set(root.dir = here::here())
+```
+
+::: {.callout-note appearance="default" icon="false"}
+## Case Study Overview
+
+**Estimated time.** About 30 minutes
+
+**Level.** Easy
+
+**The question.** Did streptomycin help patients with tuberculosis?
+
+**The data.** 107 patients from a famous trial in 1948, one of the first with random treatment groups
+
+**What you practise.** `count()`, `filter()`, `mutate()`, `group_by()`, `summarise()`, a bar plot and a test for two
+percentages
+
+**The method.** Learn more in [Counts and Percentages](https://sufyansuleman.github.io/R_analysis/sessions/stats-tests.html#counts-and-percentages).
+:::
+
+## 1. The Question
+
+Streptomycin was a new antibiotic after the Second World War. Nobody knew if it worked against tuberculosis of the lungs.
+There was not enough for everyone, so chance decided who got it. All the patients stayed in bed, which was the normal
+treatment. One group also got streptomycin.
+
+After 6 months doctors looked at X-ray pictures of the lungs. They didn't know which treatment the patient had.
+
+## 2. Get the Data
+
+The data is in the `medicaldata` package. Install it once.
+
+```{r}
+#| eval: false
+install.packages("medicaldata")
+```
+
+```{r}
+#| message: false
+#| warning: false
+library(tidyverse)
+library(medicaldata)
+
+glimpse(strep_tb)
+```
+
+Each row is one patient. We need these columns.
+
+| Column | Meaning |
+|---|---|
+| `arm` | Treatment, `Streptomycin` or `Control` |
+| `baseline_condition` | Condition at the start, good, fair or poor |
+| `radiologic_6m` | Result on the X-ray after 6 months |
+| `improved` | `TRUE` if the X-ray was better |
+
+## 3. Clean the Data
+
+Keep the columns we need and give them short names. The condition is written as `1_Good`, so remove the number.
+
+```{r}
+trial <- strep_tb %>%
+  select(patient_id, arm, baseline_condition, radiologic_6m, improved) %>%
+  rename(treatment = arm, condition = baseline_condition, xray = radiologic_6m) %>%
+  mutate(
+    condition = str_remove(condition, "[0-9]_"),
+    died = if_else(xray == "1_Death", "Yes", "No"),
+    improved = if_else(improved, "Yes", "No")
+  )
+
+head(trial)
+```
+
+Always check a new column. All the patients who died should have `1_Death`.
+
+```{r}
+trial %>%
+  count(xray, died, improved)
+```
+
+## 4. Summarise
+
+First check that the groups were similar at the start.
+
+```{r}
+trial %>%
+  count(treatment, condition) %>%
+  pivot_wider(names_from = condition, values_from = n)
+```
+
+They are not exactly the same. There were a few more patients in poor condition in the streptomycin group. That makes it
+**harder** for streptomycin to look good.
+
+Now compare the results.
+
+```{r}
+results <- trial %>%
+  group_by(treatment) %>%
+  summarise(
+    patients = n(),
+    improved = sum(improved == "Yes"),
+    died = sum(died == "Yes")
+  ) %>%
+  mutate(
+    improved_percent = 100 * improved / patients,
+    died_percent = 100 * died / patients
+  )
+
+results
+```
+
+With streptomycin 69% improved, and in the control group 33%.
+
+## 5. Plot
+
+Was the effect the same for all patients? Make one group of bars for each condition.
+
+```{r}
+by_condition <- trial %>%
+  group_by(condition, treatment) %>%
+  summarise(
+    patients = n(),
+    percent = 100 * mean(improved == "Yes"),
+    .groups = "drop"
+  ) %>%
+  mutate(condition = factor(condition, levels = c("Good", "Fair", "Poor")))
+
+by_condition
+```
+
+```{r}
+#| fig-width: 6
+#| fig-height: 3.6
+#| fig-alt: "Percentage of patients who improved, for streptomycin and control, in three groups by condition at the start. Everyone in good condition improved. In poor condition about half improved with streptomycin and nobody in the control group"
+ggplot(by_condition, aes(x = condition, y = percent, fill = treatment)) +
+  geom_col(position = "dodge") +
+  scale_fill_brewer(palette = "Dark2") +
+  labs(x = "Condition at the start", y = "Improved after 6 months (%)", fill = "Treatment") +
+  theme_classic()
+```
+
+All patients in good condition improved, with or without the medicine. The difference is in the others. Among patients in
+poor condition, about half improved with streptomycin and nobody did without it. The groups are small, so be careful with the
+exact numbers.
+
+## 6. Test and Write
+
+We compare two percentages, so we use `prop.test()`. Give it the number who improved and the number of patients in each
+group.
+
+```{r}
+prop.test(x = c(38, 17), n = c(55, 52))
+```
+
+> After 6 months, 38 of 55 patients (69%) had improved with streptomycin and 17 of 52 (33%) in the control group, a
+> difference of 36 percentage points (95% CI 17 to 56, p < 0.001).
+
+Because chance decided the treatment, we can say that streptomycin **caused** the difference. We couldn't say that in the
+[epidemiology](epidemiology.qmd) case study.
+
+**Be careful.** The X-ray after 6 months doesn't tell us how the patients were years later. When the doctors followed them, many bacteria had become resistant to streptomycin. This is why
+tuberculosis is now treated with several medicines at the same time.
+
+## Try It Yourself
+
+1.  How many patients died in each group? Test the difference.
+2.  Keep only the patients in fair condition. What percentage improved in each group?
+
+::: {.callout-tip collapse="true" title="Click to see solution"}
+```{r}
+# 1
+trial %>%
+  count(treatment, died)
+
+prop.test(x = c(14, 4), n = c(52, 55))
+```
+
+In the control group 14 of 52 (27%) died, and with streptomycin 4 of 55 (7%). The difference is 20 percentage points (95%
+CI 4 to 35).
+
+```{r}
+# 2
+trial %>%
+  filter(condition == "Fair") %>%
+  group_by(treatment) %>%
+  summarise(patients = n(), percent = 100 * mean(improved == "Yes"))
+```
+:::
+
+## Use It for Your Own Study
+
+You can use the same code for any study with two groups and a yes or no result, such as infected or not, pregnant or not, and
+alive or dead. Change the column names in step 3, and the rest is almost the same.
+
+**Data source.** Medical Research Council (1948). Streptomycin treatment of pulmonary tuberculosis. BMJ, 2, 769-782. The data
+comes from the R package `medicaldata`.

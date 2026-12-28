@@ -1,0 +1,11 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+_site
+_build.qmd
+/.quarto/
+_book/
+Thumbs.db
+
+**/*.quarto_ipynb

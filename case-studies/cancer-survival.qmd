@@ -1,0 +1,214 @@
+# Cancer Research, Survival after Treatment {.unnumbered #sec-case-survival}
+
+```{r setup}
+#| include: false
+#| eval: true
+source(here::here("R/functions.R"))
+source(here::here("R/load-packages.R"))
+knitr::opts_knit$set(root.dir = here::here())
+```
+
+::: {.callout-note appearance="default" icon="false"}
+## Case Study Overview
+
+**Estimated time.** About 45 minutes
+
+**Level.** Medium
+
+**The question.** Do patients with colon cancer live longer when they get medicine after the operation?
+
+**The data.** 929 patients from a trial with three treatment groups
+
+**What you practise.** `filter()`, `mutate()`, `case_when()`, survival curves and Cox regression
+
+**The method.** Learn more in [Regression](https://sufyansuleman.github.io/R_analysis/sessions/regression.html). Survival analysis is explained here.
+:::
+
+## 1. The Question
+
+After an operation for colon cancer, some cancer cells may still be in the body. In this trial, patients were randomly given one of
+three treatments after the operation.
+
+-   No medicine
+-   Levamisole
+-   Levamisole and fluorouracil (5-FU)
+
+The doctors followed the patients for up to 9 years.
+
+### Why Can't We Just Compare the Mean Time?
+
+When the study ended, many patients were still alive. We know that they lived **at least** until then, but not how long. This
+is called **censored** data. If we leave these patients out, we lose the ones who did best. Survival analysis is made for this.
+
+You need two columns for each patient.
+
+| Column | Meaning |
+|---|---|
+| Time | How long we followed the patient |
+| Status | 1 if the patient died, 0 if the patient was alive the last time we knew |
+
+## 2. Get the Data
+
+The data is in the `survival` package, which comes with R.
+
+```{r}
+#| message: false
+#| warning: false
+library(tidyverse)
+library(survival)
+library(broom)
+
+head(colon)
+```
+
+Look at the first two rows. They have the same `id`. Each patient has **two rows**, one for the time until the cancer came back
+(`etype` 1) and one for the time until death (`etype` 2).
+
+## 3. Clean the Data
+
+Keep the rows about death, so there is one row for each patient. Change the days to years and give the treatments clear names.
+
+```{r}
+patients <- colon %>%
+  filter(etype == 2) %>%
+  mutate(
+    years = time / 365.25,
+    treatment = case_when(
+      rx == "Obs" ~ "No medicine",
+      rx == "Lev" ~ "Levamisole",
+      rx == "Lev+5FU" ~ "Levamisole + 5-FU"
+    ),
+    treatment = factor(treatment,
+                       levels = c("No medicine", "Levamisole", "Levamisole + 5-FU"))
+  ) %>%
+  select(id, treatment, years, status, age, sex, nodes)
+
+nrow(patients)
+n_distinct(patients$id)
+```
+
+The two numbers are the same, so there is one row for each patient.
+
+## 4. Summarise
+
+```{r}
+patients %>%
+  group_by(treatment) %>%
+  summarise(
+    n = n(),
+    mean_age = mean(age),
+    died = sum(status == 1),
+    alive = sum(status == 0)
+  )
+```
+
+The groups have about the same size and age. Fewer patients died in the group with both medicines.
+
+## 5. Plot
+
+A **Kaplan-Meier curve** shows how many are still alive over time. `Surv()` puts the time and the status together, and
+`survfit()` calculates the curve.
+
+```{r}
+curves <- survfit(Surv(years, status) ~ treatment, data = patients)
+
+curve_data <- tidy(curves) %>%
+  mutate(
+    treatment = str_remove(strata, "treatment="),
+    treatment = factor(treatment, levels = levels(patients$treatment))
+  )
+```
+
+```{r}
+#| fig-width: 7
+#| fig-height: 4
+#| fig-alt: "Kaplan-Meier curves for three treatments over 9 years. The curves for no medicine and levamisole lie on top of each other, and the curve for levamisole with 5-FU is higher from about two years"
+ggplot(curve_data, aes(x = time, y = 100 * estimate, color = treatment)) +
+  geom_step(linewidth = 0.8) +
+  scale_color_brewer(palette = "Dark2") +
+  scale_y_continuous(limits = c(0, 100)) +
+  labs(x = "Years after the start of the study", y = "Still alive (%)", color = "Treatment") +
+  theme_classic()
+```
+
+A step down means that a patient died. Levamisole alone gives the same curve as no medicine. The curve for both medicines is higher.
+
+How many were alive after 5 years?
+
+```{r}
+summary(curves, times = 5)
+```
+
+Look at the column `survival`. After 5 years 63% were alive with both medicines, and 53% without medicine.
+
+## 6. Test and Write
+
+**Cox regression** compares the risk of dying between the groups. It gives a **hazard ratio**.
+
+| Hazard ratio | Meaning |
+|---|---|
+| 1 | The same risk at any time |
+| Below 1 | Lower risk than the reference group |
+| Above 1 | Higher risk than the reference group |
+
+The first level of the factor is the reference, here "No medicine".
+
+```{r}
+model <- coxph(Surv(years, status) ~ treatment, data = patients)
+
+tidy(model, exponentiate = TRUE, conf.int = TRUE) %>%
+  select(term, estimate, conf.low, conf.high, p.value)
+```
+
+With both medicines the hazard ratio is 0.69. At any time, the risk of dying was 31% lower than without medicine.
+
+The model expects this ratio to be about the same during the whole study. Check it with `cox.zph()`. A small p-value is a warning.
+
+```{r}
+cox.zph(model)
+```
+
+The p-value is 0.48, so there is no sign of a problem.
+
+> Patients who got levamisole and 5-FU after the operation had a lower risk of dying than patients without medicine (hazard ratio
+> 0.69, 95% CI 0.55 to 0.87, p = 0.002, n = 929 patients in three groups, 452 deaths). After 5 years 63% were alive with both medicines and
+> 53% without. We found no clear effect of levamisole alone (hazard ratio 0.97, 95% CI 0.78 to 1.21).
+
+**Be careful.** Patients in a trial are often younger and healthier than other patients, so the effect may be different in a normal hospital. The trial is also old, and there are newer treatments now.
+
+## Try It Yourself
+
+1.  Use the rows with `etype == 1`, the time until the cancer came back. What is the hazard ratio for both medicines?
+2.  Cancer in many lymph nodes (`nodes`) is a bad sign. Add it to the model for death. What does the hazard ratio mean?
+
+::: {.callout-tip collapse="true" title="Click to see solution"}
+```{r}
+# 1
+cancer_back <- colon %>%
+  filter(etype == 1) %>%
+  mutate(years = time / 365.25)
+
+coxph(Surv(years, status) ~ rx, data = cancer_back) %>%
+  tidy(exponentiate = TRUE, conf.int = TRUE) %>%
+  select(term, estimate, conf.low, conf.high)
+```
+
+The hazard ratio is 0.60 (95% CI 0.48 to 0.76), so the cancer came back less often with both medicines.
+
+```{r}
+# 2
+coxph(Surv(years, status) ~ treatment + nodes, data = patients) %>%
+  tidy(exponentiate = TRUE, conf.int = TRUE) %>%
+  select(term, estimate, conf.low, conf.high)
+```
+
+For each extra lymph node with cancer, the risk of dying at any time is about 10% higher, for patients with the same treatment.
+:::
+
+## Use It for Your Own Study
+
+You can use the same code for the time until any event, such as a relapse, the birth of a child, a machine that breaks or a seed that
+germinates. You need one row for each patient or sample, with a time and a status.
+
+**Data source.** Moertel and others studied levamisole and fluorouracil after surgery for colon cancer. The data comes from the R
+package `survival`.

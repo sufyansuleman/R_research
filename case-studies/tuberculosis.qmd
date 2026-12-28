@@ -1,0 +1,209 @@
+# Infectious Disease, Tuberculosis in the World {.unnumbered #sec-case-tuberculosis}
+
+```{r setup}
+#| include: false
+#| eval: true
+source(here::here("R/functions.R"))
+source(here::here("R/load-packages.R"))
+knitr::opts_knit$set(root.dir = here::here())
+```
+
+::: {.callout-note appearance="default" icon="false"}
+## Case Study Overview
+
+**Estimated time.** About 30 minutes
+
+**Level.** Easy
+
+**The question.** Are there fewer new cases of tuberculosis in the world than in the year 2000?
+
+**The data.** Numbers for each country and year from the World Health Organization (WHO)
+
+**What you practise.** `select()`, `filter()`, `mutate()`, `group_by()`, `summarise()`, `pivot_wider()` and line plots
+
+**The method.** Learn more in [Reshaping and Joining Data](https://sufyansuleman.github.io/R_analysis/sessions/reshape-join.html).
+:::
+
+## 1. The Question
+
+Tuberculosis is one of the infectious diseases that kill the most people. The WHO estimates how many people get it in each country
+every year. We want to see where the number goes up and where it goes down.
+
+## 2. Get the Data
+
+Read the file directly from the WHO.
+
+```{r}
+#| message: false
+#| warning: false
+library(tidyverse)
+
+url <- "https://extranet.who.int/tme/generateCSV.asp?ds=estimates"
+tb_raw <- read_csv(url)
+
+dim(tb_raw)
+```
+
+The WHO updates the file every year. We read it in December 2026, so your numbers may be a little different.
+
+## 3. Clean the Data
+
+There are 50 columns. Keep the ones we need and give them better names. You can rename a column inside `select()`.
+
+```{r}
+tb <- tb_raw %>%
+  select(
+    country,
+    region = g_whoregion,
+    year,
+    population = e_pop_num,
+    cases = e_inc_num,
+    rate = e_inc_100k,
+    rate_low = e_inc_100k_lo,
+    rate_high = e_inc_100k_hi
+  )
+
+head(tb)
+```
+
+`cases` is the number of new cases in a year. `rate` is the number of new cases for every 100 000 people. `rate_low` and `rate_high` are the
+limits of the 95% interval.
+
+Look for missing values.
+
+```{r}
+tb %>%
+  filter(is.na(rate)) %>%
+  count(country)
+```
+
+One country has no estimate in any year. We take it out and remember to write it.
+
+```{r}
+tb <- tb %>%
+  filter(!is.na(rate))
+```
+
+## 4. Summarise
+
+**Use rates to compare countries.** A large country has many cases only because many people live there.
+
+```{r}
+tb %>%
+  filter(year == 2024) %>%
+  arrange(desc(cases)) %>%
+  select(country, cases, rate) %>%
+  head(5)
+
+tb %>%
+  filter(year == 2024, population > 1000000) %>%
+  arrange(desc(rate)) %>%
+  select(country, cases, rate) %>%
+  head(5)
+```
+
+The two lists are very different. Only the Philippines is on both.
+
+Now look at the whole world. Add up the cases and the people, and then calculate the rate. Don't take the mean of the rates, because then
+a small island would count as much as India.
+
+```{r}
+world <- tb %>%
+  group_by(year) %>%
+  summarise(cases = sum(cases), population = sum(population)) %>%
+  mutate(rate = 100000 * cases / population)
+
+world %>%
+  filter(year %in% c(2000, 2010, 2020, 2024))
+```
+
+This is the answer to our question. The rate fell from 189 to 130 new cases per 100 000 people. The **number** of cases fell much less,
+from 11.6 to 10.6 million, because there are more people in the world. Since 2020 the rate has not gone down.
+
+## 5. Plot
+
+```{r}
+#| fig-width: 7
+#| fig-height: 3.8
+#| fig-alt: "Estimated new cases of tuberculosis per 100 000 people from 2000 to 2024 in Ethiopia, India, Indonesia and South Africa, with a band for the 95% interval. The rate in South Africa rises until about 2008 and then falls. It falls in Ethiopia and India, and is about the same in Indonesia"
+four_countries <- tb %>%
+  filter(country %in% c("Ethiopia", "India", "Indonesia", "South Africa"))
+
+ggplot(four_countries, aes(x = year, y = rate)) +
+  geom_ribbon(aes(ymin = rate_low, ymax = rate_high), fill = "#0072B2", alpha = 0.2) +
+  geom_line(color = "#0072B2", linewidth = 0.8) +
+  facet_wrap(~country, nrow = 1) +
+  scale_x_continuous(breaks = c(2000, 2010, 2020)) +
+  labs(x = "Year", y = "New cases per 100 000 people") +
+  theme_classic()
+```
+
+`geom_ribbon()` draws the band for the 95% interval. In South Africa the rate went up until about 2008, and later it fell quickly. In
+Indonesia it has not gone down.
+
+The bands are wide. Nobody can count all the cases, because many people never see a doctor.
+
+## 6. Compare and Write
+
+How much did the rate change from 2000 to 2024? Put the two years next to each other with `pivot_wider()`.
+
+```{r}
+change <- four_countries %>%
+  filter(year %in% c(2000, 2024)) %>%
+  select(country, year, rate) %>%
+  pivot_wider(names_from = year, values_from = rate, names_prefix = "rate_") %>%
+  mutate(change_percent = 100 * (rate_2024 - rate_2000) / rate_2000)
+
+change
+```
+
+**Why is there no test here?** We have all the countries and not a sample of them. The numbers are not exact, but the WHO has already calculated
+the uncertainty. So we give their interval and not a p-value.
+
+> The estimated rate of new tuberculosis cases in the world fell from 189 per 100 000 people in 2000 to 130 in 2024. North Korea is not included
+> because it has no estimate. In South Africa the rate was 762 per 100 000 people in 2000 (95% interval 416 to 1210), 1230 in 2010 (622 to
+> 2050) and 389 in 2024 (242 to 571).
+
+**Be careful.** This shows **what** happened and not **why**. Treatment of HIV became common in South Africa in the same years, and HIV makes people get tuberculosis
+more easily. But you need another study to show that this is the reason.
+
+## Try It Yourself
+
+1.  Plot the rate for your own country and two of its neighbours.
+2.  Calculate the rate for each `region` in 2000 and 2024, in the same way as for the world. In which region did it fall the most in percent?
+
+::: {.callout-tip collapse="true" title="Click to see solution"}
+```{r}
+#| fig-width: 6
+#| fig-height: 3.6
+#| fig-alt: "New cases of tuberculosis per 100 000 people in Denmark, Germany and Sweden from 2000 to 2024. All the rates are low"
+# 1
+tb %>%
+  filter(country %in% c("Denmark", "Germany", "Sweden")) %>%
+  ggplot(aes(x = year, y = rate, color = country)) +
+  geom_line(linewidth = 0.8) +
+  scale_color_brewer(palette = "Dark2") +
+  labs(x = "Year", y = "New cases per 100 000 people", color = "Country") +
+  theme_classic()
+```
+
+```{r}
+# 2
+tb %>%
+  filter(year %in% c(2000, 2024)) %>%
+  group_by(region, year) %>%
+  summarise(rate = 100000 * sum(cases) / sum(population), .groups = "drop") %>%
+  pivot_wider(names_from = year, values_from = rate, names_prefix = "rate_") %>%
+  mutate(change_percent = 100 * (rate_2024 - rate_2000) / rate_2000) %>%
+  arrange(change_percent)
+```
+
+The rate fell the most in `EUR`, the European region.
+:::
+
+## Use It for Your Own Study
+
+You can use the same code for any disease or number that is counted for places and years, such as malaria, vaccination, or cases in the regions of
+one country. You need one row for each place and year.
+
+**Data source.** World Health Organization, Global Tuberculosis Programme, estimates of tuberculosis burden, downloaded in December 2026.

@@ -1,0 +1,252 @@
+# Genetics, Genes for Cholesterol {.unnumbered #sec-case-gwas}
+
+```{r setup}
+#| include: false
+#| eval: true
+source(here::here("R/functions.R"))
+source(here::here("R/load-packages.R"))
+knitr::opts_knit$set(root.dir = here::here())
+```
+
+::: {.callout-note appearance="default" icon="false"}
+## Case Study Overview
+
+**Estimated time.** About 45 minutes
+
+**Level.** Medium
+
+**The question.** Where in the genome are the genes that affect cholesterol?
+
+**The data.** Results from a genetic study of LDL cholesterol in 416 487 people
+
+**What you practise.** `filter()`, `arrange()`, `group_by()`, `slice_min()`, `left_join()` and making a Manhattan plot
+
+**The method.** Learn more in [Many Tests at the Same Time](https://sufyansuleman.github.io/R_analysis/sessions/stats-tests.html#many-tests-at-the-same-time).
+:::
+
+## 1. The Question
+
+LDL cholesterol is the "bad" cholesterol that gives heart disease. It runs in families, so genes play a role. To find them, researchers do a **genome-wide association study**
+(GWAS). They measure millions of small differences in the DNA, called **SNPs**, and test each of them. Do people with one version have higher LDL than people with the other?
+
+The GWAS itself is done with special programs on a large computer. The result is one long table, and R is very good for that part.
+
+## 2. Get the Data
+
+```{r}
+#| eval: false
+library(tidyverse)
+
+gwas <- read_csv("https://sufyansuleman.github.io/R_research/data/gwas/ldl_gwas.csv")
+```
+
+```{r}
+#| include: false
+library(tidyverse)
+gwas <- read_csv("data/gwas/ldl_gwas.csv")
+```
+
+```{r}
+head(gwas)
+nrow(gwas)
+```
+
+Each row is one SNP.
+
+| Column | Meaning |
+|---|---|
+| `chr`, `pos` | The chromosome and the position on it |
+| `snp` | The name of the SNP |
+| `effect_allele`, `other_allele` | The two versions of the SNP |
+| `freq` | How common the effect allele is, from 0 to 1 |
+| `beta`, `se` | The change in LDL for each copy of the effect allele, in standard deviations, and its standard error |
+| `p` | The p-value |
+| `log_p` | The p-value on another scale, which you will see below |
+
+: {tbl-colwidths="[35,65]"}
+
+The full table has 20 million rows. To make it small, we divided the genome into pieces of 50 000 positions and kept only the SNP with the lowest p-value in each piece. We also removed rare SNPs.
+
+## 3. Clean the Data
+
+Always check a GWAS table before you use it.
+
+```{r}
+gwas %>%
+  summarise(
+    chromosomes = n_distinct(chr),
+    missing_p = sum(is.na(p)),
+    lowest_freq = min(freq),
+    highest_freq = max(freq)
+  )
+```
+
+Nothing is missing. Now look at the lowest p-values.
+
+```{r}
+gwas %>%
+  arrange(desc(log_p)) %>%
+  select(snp, p, log_p) %>%
+  head(4)
+```
+
+**The numbers in `p` are wrong here.** The real p-value of `rs7412` is 2.9 × 10⁻³⁰⁴⁰. R can't store a number that is so close to 0, so it shows another number, and there is no warning.
+
+This is why the table also has `log_p`, which is -log10 of the real p-value. A p-value of 0.01 gives 2, and 0.001 gives 3. The higher the number, the stronger the evidence. Use `log_p` when
+you sort and plot.
+
+## 4. Find the Important SNPs
+
+We test millions of SNPs. With the usual limit of 0.05, a very large number would be below it only by chance. So in a GWAS the limit is **5 × 10⁻⁸**. In R you write `5e-8`.
+
+```{r}
+hits <- gwas %>%
+  filter(p < 5e-8)
+
+nrow(hits)
+```
+
+SNPs that are close to each other are often inherited together. So many hits can come from the same gene. Take the strongest SNP on each chromosome first.
+
+```{r}
+hits %>%
+  group_by(chr) %>%
+  slice_max(log_p, n = 1) %>%
+  ungroup() %>%
+  arrange(desc(log_p)) %>%
+  select(chr, pos, snp, beta, log_p) %>%
+  head(8)
+```
+
+The strongest SNP, `rs7412`, is in the gene *APOE*. The `beta` is below 0, so people with the effect allele have **lower** LDL.
+
+To see which gene a SNP is in, search for its name on [Ensembl](https://www.ensembl.org) or [dbSNP](https://www.ncbi.nlm.nih.gov/snp/).
+
+## 5. Make a Manhattan Plot
+
+A **Manhattan plot** shows all SNPs along the genome. The high towers are the places that matter. It got the name because it looks like the skyline of Manhattan.
+
+The positions start again at 1 on each chromosome. To put the chromosomes next to each other, first find where each one must begin.
+
+```{r}
+chr_start <- gwas %>%
+  group_by(chr) %>%
+  summarise(length = max(pos)) %>%
+  mutate(start = cumsum(length) - length)
+
+plot_data <- gwas %>%
+  filter(log_p > 1) %>%
+  left_join(chr_start, by = "chr") %>%
+  mutate(
+    place = start + pos,
+    color_group = if_else(chr %% 2 == 0, "even", "odd")
+  )
+
+chr_labels <- chr_start %>%
+  mutate(middle = start + length / 2)
+```
+
+`filter(log_p > 1)` leaves out SNPs with a p-value above 0.1, because they tell us nothing.
+
+`chr %% 2 == 0` is true for even numbers. We use it to give every second chromosome another color.
+
+Now add the names of some known genes. We looked them up by their position.
+
+```{r}
+known_genes <- tribble(
+  ~snp, ~gene,
+  "rs11591147", "PCSK9",
+  "rs1367117", "APOB",
+  "rs12916", "HMGCR",
+  "rs118039278", "LPA",
+  "rs139306531", "LDLR",
+  "rs7412", "APOE"
+)
+
+gene_labels <- plot_data %>%
+  inner_join(known_genes, by = "snp")
+```
+
+```{r}
+#| fig-width: 8.5
+#| fig-height: 4.2
+#| fig-alt: "Manhattan plot of LDL cholesterol. Each point is a SNP along the 22 chromosomes. High towers are at known cholesterol genes such as PCSK9, APOB, HMGCR, LDLR and APOE"
+ggplot(plot_data, aes(x = place, y = log_p, color = color_group)) +
+  geom_point(size = 0.6) +
+  geom_hline(yintercept = -log10(5e-8), linetype = "dashed") +
+  geom_text(
+    data = gene_labels, aes(label = gene),
+    color = "black", size = 3, fontface = "italic", nudge_y = 0.08
+  ) +
+  scale_x_continuous(
+    breaks = chr_labels$middle, labels = chr_labels$chr,
+    guide = guide_axis(n.dodge = 2)
+  ) +
+  scale_y_log10(breaks = c(1, 10, 100, 1000)) +
+  scale_color_manual(values = c("odd" = "#0072B2", "even" = "#56B4E9")) +
+  labs(x = "Chromosome", y = "-log10 of the p-value (log scale)") +
+  theme_classic() +
+  theme(legend.position = "none")
+```
+
+The dashed line is the limit of 5 × 10⁻⁸. The y-axis has a log scale, because *APOE* is so much stronger than all the others.
+
+## 6. Understand and Write
+
+Look at two of the towers.
+
+-   *HMGCR* makes the protein that **statins** block. Statins are the most used medicine for high cholesterol.
+-   *PCSK9* led to a newer group of medicines. People with the T allele of `rs11591147` have lower LDL, so researchers made medicines that block the protein.
+
+So a GWAS can show where to look for new medicines.
+
+Calculate a confidence interval for the SNPs you want to write about.
+
+```{r}
+gwas %>%
+  filter(snp %in% c("rs7412", "rs11591147")) %>%
+  mutate(low = beta - 1.96 * se, high = beta + 1.96 * se) %>%
+  select(snp, effect_allele, freq, beta, low, high)
+```
+
+> Each copy of the T allele of rs11591147 in *PCSK9* was associated with 0.35 standard deviations lower LDL cholesterol (95% CI 0.33 to 0.37, n = 416 487 people).
+
+**Be careful.** The gene closest to a SNP is not always the gene that matters. It must be tested in other ways. The people in this study were from the UK and Japan, and
+the results may be different in other populations.
+
+## Try It Yourself
+
+1.  How many hits are there on each chromosome? Which chromosome has the most?
+2.  Make a plot of only chromosome 1, from position 54 000 000 to 56 000 000. Which gene is the tower?
+
+::: {.callout-tip collapse="true" title="Click to see solution"}
+```{r}
+# 1
+hits %>%
+  count(chr, sort = TRUE) %>%
+  head(5)
+```
+
+```{r}
+#| fig-width: 5.5
+#| fig-height: 3.4
+#| fig-alt: "The SNPs on chromosome 1 between position 54 and 56 million. There is one high tower at 55 million, which is the gene PCSK9"
+# 2
+gwas %>%
+  filter(chr == 1, pos > 54000000, pos < 56000000) %>%
+  ggplot(aes(x = pos / 1e6, y = log_p)) +
+  geom_point(color = "#0072B2") +
+  geom_hline(yintercept = -log10(5e-8), linetype = "dashed") +
+  labs(x = "Position on chromosome 1 (millions)", y = "-log10 of the p-value") +
+  theme_classic()
+```
+
+It is *PCSK9*, close to position 55 million.
+:::
+
+## Use It for Your Own Study
+
+The [GWAS Catalog](https://www.ebi.ac.uk/gwas/) has free results for thousands of diseases and traits. Look for "Full summary statistics". The columns may have other names, so use
+`rename()` first. Check also which version of the genome the positions are from. Here it is GRCh38.
+
+**Data source.** Sakaue and others (2021), Nature Genetics, [GWAS Catalog GCST90018961](https://www.ebi.ac.uk/gwas/studies/GCST90018961), free to use (CC0).

@@ -1,0 +1,12 @@
+# Acknowledgements
+
+This course was inspired by **Luke W. Johnston** and **Anders Askeland**
+R-cubed's courses, in collaboration with the Danish Diabetes and
+Endocrinology Academy. Its design and style owe in part to these
+courses, and we are grateful for their work, which had a large influence on how this course was developed.
+
+We also thank the following individuals for their review and feedback.
+
+**Asieh Azarm**
+
+**Naveed Ahmad**

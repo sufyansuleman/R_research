@@ -1,0 +1,88 @@
+# Before You Start {.unnumbered}
+
+```{r setup}
+#| include: false
+#| eval: true
+source(here::here("R/functions.R"))
+source(here::here("R/load-packages.R"))
+knitr::opts_knit$set(root.dir = here::here())
+```
+
+This page takes about 15 minutes. You check if you know enough R, install the packages and make a project.
+
+## What You Need to Know
+
+You need the basics of R from the first course, [Getting Started with R](https://sufyansuleman.github.io/R_basic/).
+
+-   A project and a Quarto document ([Projects and Quarto](https://sufyansuleman.github.io/R_basic/sessions/projects-quarto.html))
+-   Vectors and data frames ([Data Frames and Lists](https://sufyansuleman.github.io/R_basic/sessions/df-lists.html))
+-   Reading a CSV file ([Basic Data Import](https://sufyansuleman.github.io/R_basic/sessions/basic-import.html))
+-   `filter()`, `mutate()`, `group_by()` and `summarise()` ([Data Wrangling with dplyr](https://sufyansuleman.github.io/R_basic/sessions/data-wrangling.html))
+-   A simple plot with `ggplot2` ([Basic Data Visualization](https://sufyansuleman.github.io/R_basic/sessions/basic-visualization.html))
+
+Some statistics also helps. If p-values and confidence intervals are new to you, read [Design and Estimates](https://sufyansuleman.github.io/R_analysis/sessions/stats-design.html) and
+[Choosing and Running Tests](https://sufyansuleman.github.io/R_analysis/sessions/stats-tests.html) in the second course.
+
+## Test Yourself
+
+Look at this code and answer the questions.
+
+```{r}
+#| eval: false
+patients %>%
+  mutate(group = if_else(age >= 60, "Older", "Younger")) %>%
+  group_by(group) %>%
+  summarise(people = n(), mean_bp = mean(blood_pressure, na.rm = TRUE))
+```
+
+1. In which group is a person who is 60 years old?
+`r mcq(c(answer = "Older", "Younger", "Neither of them"))`
+
+2. What does `na.rm = TRUE` do?
+`r mcq(c("Changes missing values to 0", answer = "Leaves out missing values when it calculates the mean", "Gives an error if a value is missing"))`
+
+3. What does `n()` count?
+`r mcq(c("The columns", answer = "The rows in each group", "The groups"))`
+
+4. The difference between two groups is 5 mmHg (95% CI -1 to 11). What can you say?
+`r mcq(c("There is no difference", answer = "The data can't tell if there is a difference", "The difference is certainly 5"))`
+
+5. True or false? If two things go together in a study, one of them must cause the other.
+`r torf(FALSE)`
+
+**Four or five correct.** You are ready.
+
+**Two or three correct.** Start with an easy case study, such as the [Clinical Trial](../case-studies/clinical-trial.qmd), and look up what you don't know.
+
+**None or one correct.** Take [Getting Started with R](https://sufyansuleman.github.io/R_basic/) first. It is free and takes 8 to 11 hours.
+
+## Install the Packages
+
+You need R and RStudio on your computer. If you don't have them, follow [Overview of R and RStudio](https://sufyansuleman.github.io/R_basic/sessions/introduction.html).
+
+All case studies use these two packages. Run this once in the console.
+
+```{r}
+#| eval: false
+install.packages(c("tidyverse", "broom"))
+```
+
+Some case studies need one or two more. Each of them tells you which.
+
+## Make a Project
+
+Make one project for the whole course, so all your files are in the same place.
+
+1.  In RStudio, choose **File**, **New Project**, **New Directory** and **New Project**.
+2.  Give it the name `r-research` and choose where to save it.
+3.  Run these lines in the console. They make one folder for the data files and one for your figures.
+
+```{r}
+#| eval: false
+dir.create("data")
+dir.create("results")
+```
+
+4.  Make a Quarto document for each case study and type the code there.
+
+Now [choose a case study](../index.qmd#choose-a-case-study).

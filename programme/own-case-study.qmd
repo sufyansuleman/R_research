@@ -1,0 +1,94 @@
+# Your Own Case Study {.unnumbered}
+
+This is the last part of the course. You make a case study like the ones you have read, with your own question.
+
+Plan for **one or two days** of work. Write your [plan](plan-your-project.qmd) first.
+
+## Choose the Data
+
+Your own data is best. If you don't have any yet, take one of these. All of them are free.
+
+| Field | Source | What you find |
+|---|---|---|
+| Health | [NHANES](https://wwwn.cdc.gov/nchs/nhanes/) | Health, food and blood tests of people in the USA |
+| Global health | [Our World in Data](https://ourworldindata.org/) | Health, food, energy and much more, for each country and year |
+| Infectious disease | [WHO data](https://www.who.int/data) | Numbers from countries |
+| Ecology | [GBIF](https://www.gbif.org/) | Where plants and animals have been seen |
+| Environment | [European Environment Agency](https://www.eea.europa.eu/en/datahub) | Air, water and nature in Europe |
+| Gene expression | [GEO](https://www.ncbi.nlm.nih.gov/geo/) | Data from thousands of experiments |
+| Genetics | [GWAS Catalog](https://www.ebi.ac.uk/gwas/) | Results from genetic studies |
+| Any field | [Dryad](https://datadryad.org/) and [Zenodo](https://zenodo.org/) | Data behind published papers |
+
+Choose a small file that you understand. A table with 100 rows and 5 columns is enough. Read the terms of use, and write where the data comes from.
+
+::: callout-important
+**Is your data about people?** Ask first if you are allowed to use it and where you may store it. Never put it on a website, in an online tool or on GitHub.
+:::
+
+## Do the Six Steps
+
+::: {.callout-tip collapse="true" title="1. The Question"}
+-   [ ] My question is one sentence.
+-   [ ] I explain in two or three sentences why it matters.
+-   [ ] The plan is written.
+:::
+
+::: {.callout-tip collapse="true" title="2. Get the Data"}
+-   [ ] The original file is in `data_raw`, and I never change it.
+-   [ ] I have looked at it with `glimpse()`.
+-   [ ] I know what each column means, and its unit.
+-   [ ] I can say what one row is.
+:::
+
+::: {.callout-tip collapse="true" title="3. Clean the Data"}
+-   [ ] The columns have short, clear names.
+-   [ ] I have looked for rows that are there twice.
+-   [ ] I have looked for missing values, also those written as -99 or 999.
+-   [ ] I have looked at the smallest and the largest value of each number.
+-   [ ] I have compared old and new columns with `count()`.
+-   [ ] I know how many rows I lost in each step.
+:::
+
+::: {.callout-tip collapse="true" title="4. Summarise"}
+-   [ ] I show `n` for each group.
+-   [ ] I show the mean and SD, or the median if the values are very skewed.
+-   [ ] I have checked if the groups are alike in other ways, such as age and sex.
+:::
+
+::: {.callout-tip collapse="true" title="5. Plot"}
+-   [ ] The plot answers my question.
+-   [ ] I show all the points if there are not too many.
+-   [ ] The axes have titles and units.
+-   [ ] The colors work for people with reduced color vision.
+:::
+
+::: {.callout-tip collapse="true" title="6. Test and Write"}
+-   [ ] I used the test from my plan.
+-   [ ] I checked the model with a plot.
+-   [ ] I wrote one sentence with the effect, the 95% confidence interval and `n`.
+-   [ ] I wrote what the study can't tell.
+:::
+
+## Look at It the Next Day
+
+Close it, sleep, and read it again. Then ask yourself these questions.
+
+1.  Does it still work after **Session**, **Restart R** and **Render**?
+2.  Does my sentence say more than the data can show? Did I write "causes" in a study without random groups?
+3.  Would the answer change if I took out the most extreme value? If so, say it.
+4.  Can a person from another field understand the figure?
+
+## Get Someone to Read It
+
+Send the HTML file to a colleague, and ask three questions. What did I find? What don't you believe? What is hard to understand?
+
+If you can, let them run the code too. This is the best test there is.
+
+## Well Done
+
+You have now done a whole project, from the question to the text. The next one will be faster.
+
+-   To make it ready for a paper, use [Write Up Your Results](https://sufyansuleman.github.io/R_analysis/reference/writing-results.html) and [Plots for
+    Papers](https://sufyansuleman.github.io/R_analysis/sessions/paper-plots.html).
+-   To share it, see [Reproducible Research](https://sufyansuleman.github.io/R_analysis/sessions/reproducible.html).
+-   To learn a new method, do one more [case study](../index.qmd#choose-a-case-study), also from a field that is not yours.

@@ -1,0 +1,99 @@
+# Research with R
+
+**Case studies with real data from biology and health**
+
+A free Quarto book for master's students, PhD students and other researchers in biology and health. It has 12 small projects with
+real data and simple tidyverse code, from the question to the sentence in the paper.
+
+**Live site** https://sufyansuleman.github.io/R_research/
+
+## Three Courses
+
+| Course | Website | Repository |
+| --- | --- | --- |
+| 1. Getting Started with R | [Open](https://sufyansuleman.github.io/R_basic/) | R_basic |
+| 2. Data Analysis with R | [Open](https://sufyansuleman.github.io/R_analysis/) | R_analysis |
+| 3. Research with R | [Open](https://sufyansuleman.github.io/R_research/) | R_research |
+
+## Content
+
+- [Clinical Trial, Streptomycin for Tuberculosis](case-studies/clinical-trial.qmd)
+- [Global Health, Income and Life Expectancy](case-studies/global-health.qmd)
+- [Infectious Disease, Tuberculosis in the World](case-studies/tuberculosis.qmd)
+- [Cancer Research, Survival after Treatment](case-studies/cancer-survival.qmd)
+- [Epidemiology, Obesity and Diabetes](case-studies/epidemiology.qmd)
+- [Environmental Health, Ozone on Hot Days](case-studies/environment.qmd)
+- [Plant Science, Fertiliser in a Field Trial](case-studies/plant-science.qmd)
+- [Ecology, Plant Species in Dune Meadows](case-studies/ecology.qmd)
+- [Neuroscience, Reaction Time without Sleep](case-studies/neuroscience.qmd)
+- [Laboratory, Protein from a Standard Curve](case-studies/laboratory.qmd)
+- [Genetics, Genes for Cholesterol](case-studies/genetics.qmd)
+- [Gene Expression, Cells Treated with a Steroid](case-studies/gene-expression.qmd)
+
+Two more pages, [Plan Your Project](programme/plan-your-project.qmd) and
+[Your Own Case Study](programme/own-case-study.qmd), help learners do the same with their own data.
+
+## Running the Book Locally
+
+1. Clone this repository and open `R_research.Rproj` in RStudio.
+2. Install the required packages.
+
+   ```r
+   install.packages(c(
+     "here", "tidyverse", "usethis", "webexercises", "knitr",
+     "rmarkdown", "broom", "haven", "gtsummary", "survey",
+     "survival", "medicaldata", "gapminder", "vegan", "lme4",
+     "BiocManager"
+   ))
+   BiocManager::install("DESeq2")
+   ```
+
+3. Install [Quarto](https://quarto.org/docs/get-started/), then run `quarto preview` for a live preview or `quarto render`
+   to build the site in `_book/`.
+
+## Project Structure
+
+| Path | Description |
+| --- | --- |
+| `case-studies/` | The case studies |
+| `programme/` | Start page and pages for your own project |
+| `appendix/` | Glossary, troubleshooting, references, acknowledgements |
+| `data/` | Datasets used in the course |
+| `R/` | Helper scripts |
+| `includes/` | Shared assets |
+
+## Data
+
+The license below covers the text and the code of the course. The data has its own terms.
+
+| Folder | Source | Terms |
+| --- | --- | --- |
+| `data/nhanes/` | [NHANES 2017-2018](https://wwwn.cdc.gov/nchs/nhanes/), CDC | Public domain |
+| `data/airway/` | Himes and others (2014), from the Bioconductor package `airway` | LGPL |
+| `data/gwas/` | Sakaue and others (2021), [GWAS Catalog GCST90018961](https://www.ebi.ac.uk/gwas/studies/GCST90018961) | CC0 |
+
+## License
+
+This work is licensed under a
+[Creative Commons Attribution 4.0 International License](LICENSE.md)
+(CC BY 4.0).
+
+## Authors
+
+- **Sufyan Suleman** - Novo Nordisk Foundation Center for Basic
+  Metabolic Research, University of Copenhagen, Denmark
+- **Asmat Ullah** - Department of Biomedicine, Faculty of Health,
+  Aarhus University, Denmark
+
+## Citation
+
+> Suleman, S., & Ullah, A. (2026). *Research with R*. <https://sufyansuleman.github.io/R_research/>
+
+```bibtex
+@misc{suleman_r_in_real_research,
+  author = {Suleman, Sufyan and Ullah, Asmat},
+  title  = {Research with R},
+  year   = {2026},
+  url    = {https://sufyansuleman.github.io/R_research/}
+}
+```

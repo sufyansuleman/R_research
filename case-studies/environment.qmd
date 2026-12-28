@@ -1,0 +1,180 @@
+# Environmental Health, Ozone on Hot Days {.unnumbered #sec-case-environment}
+
+```{r setup}
+#| include: false
+#| eval: true
+source(here::here("R/functions.R"))
+source(here::here("R/load-packages.R"))
+knitr::opts_knit$set(root.dir = here::here())
+```
+
+::: {.callout-note appearance="default" icon="false"}
+## Case Study Overview
+
+**Estimated time.** About 30 minutes
+
+**Level.** Easy
+
+**The question.** Is there more ozone in the air on hot days?
+
+**The data.** Measurements from New York for 153 days in the summer of 1973
+
+**What you practise.** Missing values, `mutate()`, `case_when()`, `group_by()`, `summarise()` and linear regression with adjustment
+
+**The method.** Learn more in [Regression](https://sufyansuleman.github.io/R_analysis/sessions/regression.html) and [Dates, Text and Missing Values](https://sufyansuleman.github.io/R_analysis/sessions/dates-text-missing.html).
+:::
+
+## 1. The Question
+
+Ozone near the ground is bad for the lungs. It is made when sunlight hits polluted air. We want to know if there is more of it on hot days, because hot days are
+becoming more common.
+
+## 2. Get the Data
+
+`airquality` comes with R, so you don't need to download anything.
+
+```{r}
+#| message: false
+#| warning: false
+library(tidyverse)
+library(broom)
+
+head(airquality)
+```
+
+| Column | Meaning |
+|---|---|
+| `Ozone` | Ozone, in parts per billion |
+| `Solar.R` | Sunlight |
+| `Wind` | Wind, in miles per hour |
+| `Temp` | Highest temperature of the day, in Fahrenheit |
+
+## 3. Clean the Data
+
+Change the temperature to Celsius and give the months names.
+
+```{r}
+air <- airquality %>%
+  mutate(
+    temp = (Temp - 32) * 5 / 9,
+    month = factor(Month, levels = 5:9,
+                   labels = c("May", "June", "July", "August", "September"))
+  ) %>%
+  select(month, day = Day, ozone = Ozone, sun = Solar.R, wind = Wind, temp)
+```
+
+How many days have no ozone value?
+
+```{r}
+air %>%
+  group_by(month) %>%
+  summarise(days = n(), missing_ozone = sum(is.na(ozone)))
+```
+
+In June, 21 of 30 days are missing. So we know very little about June, and we should say so. Now keep the days with an ozone value.
+
+```{r}
+air_ozone <- air %>%
+  filter(!is.na(ozone))
+
+nrow(air_ozone)
+```
+
+## 4. Summarise
+
+Make three groups of days.
+
+```{r}
+air_ozone %>%
+  mutate(
+    day_type = case_when(
+      temp < 22 ~ "Below 22",
+      temp < 29 ~ "22 to 28.9",
+      TRUE ~ "29 or above"
+    ),
+    day_type = factor(day_type, levels = c("Below 22", "22 to 28.9", "29 or above"))
+  ) %>%
+  group_by(day_type) %>%
+  summarise(days = n(), median_ozone = median(ozone), highest = max(ozone))
+```
+
+`TRUE ~` at the end of `case_when()` means "all the others". The hot days have much more ozone.
+
+## 5. Plot
+
+```{r}
+#| message: false
+#| fig-width: 6
+#| fig-height: 3.8
+#| fig-alt: "Ozone against the highest temperature of the day for 116 days, with a straight line and a log scale for ozone. There is more ozone on warmer days"
+ggplot(air_ozone, aes(x = temp, y = ozone)) +
+  geom_point(color = "#D55E00", alpha = 0.6) +
+  geom_smooth(method = "lm", color = "black") +
+  scale_y_log10() +
+  labs(x = "Highest temperature (°C)", y = "Ozone (ppb, log scale)") +
+  theme_classic()
+```
+
+Ozone has many low values and a few very high ones, so we use a log scale.
+
+## 6. Test and Write
+
+Use `log2(ozone)` in the model. To get back to normal numbers, calculate `2^estimate`. This says how many **times** higher the ozone is for each degree.
+
+```{r}
+model <- lm(log2(ozone) ~ temp, data = air_ozone)
+
+tidy(model, conf.int = TRUE) %>%
+  filter(term == "temp") %>%
+  mutate(
+    percent = 100 * (2^estimate - 1),
+    percent_low = 100 * (2^conf.low - 1),
+    percent_high = 100 * (2^conf.high - 1)
+  ) %>%
+  select(term, percent, percent_low, percent_high)
+```
+
+> Ozone was 13% higher for each degree the day was warmer (95% CI 11 to 15, linear regression on log ozone, n = 116 days).
+
+**Be careful.** Today's weather is like yesterday's, so the days are not completely independent, and the real interval is a little wider. For long series of days, search for
+**time series regression**.
+
+## Try It Yourself
+
+1.  Hot days are often sunny with little wind. Add `wind` and `sun` to the model. Is there still an association with temperature?
+2.  The US limit for ozone is now 70 ppb over 8 hours. In which months are the most days above 70 in our data?
+
+::: {.callout-tip collapse="true" title="Click to see solution"}
+```{r}
+# 1
+adjusted <- lm(log2(ozone) ~ temp + wind + sun, data = air_ozone)
+
+tidy(adjusted, conf.int = TRUE) %>%
+  filter(term == "temp") %>%
+  mutate(
+    percent = 100 * (2^estimate - 1),
+    percent_low = 100 * (2^conf.low - 1),
+    percent_high = 100 * (2^conf.high - 1)
+  ) %>%
+  select(term, percent, percent_low, percent_high)
+
+nobs(adjusted)
+```
+
+Yes. On days with the same wind and sunlight, ozone is about 9% higher for each degree. The model uses 111 days, because sunlight is missing for five of them.
+
+```{r}
+# 2
+air_ozone %>%
+  group_by(month) %>%
+  summarise(days = n(), above_70 = sum(ozone > 70))
+```
+
+Our data has another type of mean than the limit, so you can compare the months but not say that the limit was broken.
+:::
+
+## Use It for Your Own Study
+
+Use the same code for measurements over days, such as pollen, noise, water quality or the number of patients in an emergency department.
+
+**Data source.** `airquality` in R, from the New York State Department of Conservation and the National Weather Service.

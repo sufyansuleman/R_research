@@ -1,0 +1,112 @@
+---
+description: "Free case studies in R for master's students, PhD students and researchers in biology and health. Twelve small projects with real data, from the question to the sentence in your paper."
+---
+
+# Course Overview {.unnumbered}
+
+How do people in your field use R? Here are 12 small projects with real data. Each one goes from the question to the
+sentence you write in your paper. The code is short and simple, so you can copy it and use it for your own data.
+
+[Start here](programme/before-you-start.qmd){.btn .btn-primary role="button"}
+[Go to an easy case study](case-studies/clinical-trial.qmd){.btn .btn-outline-primary role="button"}
+
+## Where Should You Start? {.unnumbered}
+
+This course doesn't teach R from the beginning. If you haven't taken the first two courses, look here first.
+
+| If this is you | Start here |
+|---|---|
+| I have never used R | [Getting Started with R](https://sufyansuleman.github.io/R_basic/), the first course |
+| I know R, but p-values and regression are new to me | [Data Analysis with R](https://sufyansuleman.github.io/R_analysis/), the second course |
+| I'm not sure if I know enough | [Before You Start](programme/before-you-start.qmd), with a short self-test |
+| I have taken both courses | Choose a case study below |
+| I have my own data and a question | [Plan Your Project](programme/plan-your-project.qmd) |
+
+## Choose a Case Study {.unnumbered}
+
+You can do them in any order. Choose one that is close to your field, or one with a method you need. If you are not sure, begin with an easy one, such as
+the clinical trial.
+
+### Health and Medicine {.unnumbered}
+
+| Field | Question | What you practise | Level | Time |
+|---|---|---|---|---|
+| [Clinical trial](case-studies/clinical-trial.qmd) | Did streptomycin help patients with tuberculosis? | Compare two groups with a yes or no result | Easy | 30 min |
+| [Global health](case-studies/global-health.qmd) | Do people live longer in richer countries? | Log scale, linear regression and confounding | Easy | 30 min |
+| [Infectious disease](case-studies/tuberculosis.qmd) | Are there fewer new cases of tuberculosis in the world? | Rates, countries and changes over time | Easy | 30 min |
+| [Cancer research](case-studies/cancer-survival.qmd) | Do patients live longer with medicine after the operation? | Kaplan-Meier curves and Cox regression | Medium | 45 min |
+| [Epidemiology](case-studies/epidemiology.qmd) | Do adults with obesity have diabetes more often? | Join files, make a Table 1, logistic regression, survey weights | Hard | 90 min |
+
+: {tbl-colwidths="[21,29,28,11,11]"}
+
+### Environment and Plants {.unnumbered}
+
+| Field | Question | What you practise | Level | Time |
+|---|---|---|---|---|
+| [Environmental health](case-studies/environment.qmd) | Is there more ozone in the air on hot days? | Missing values and adjustment | Easy | 30 min |
+| [Plant science](case-studies/plant-science.qmd) | Which fertiliser gives a higher yield of peas? | Experiments with blocks | Easy | 30 min |
+| [Ecology](case-studies/ecology.qmd) | Does the use of a field change how many plant species grow there? | Species counts and ANOVA | Medium | 45 min |
+
+: {tbl-colwidths="[21,29,28,11,11]"}
+
+### Laboratory, Brain and Genes {.unnumbered}
+
+| Field | Question | What you practise | Level | Time |
+|---|---|---|---|---|
+| [Neuroscience](case-studies/neuroscience.qmd) | Do people react more slowly when they sleep too little? | Several measurements of the same person | Easy | 30 min |
+| [Laboratory](case-studies/laboratory.qmd) | How much protein is in my samples? | Fit a curve and check an assay | Medium | 45 min |
+| [Genetics](case-studies/genetics.qmd) | Where in the genome are the genes that affect cholesterol? | Results from a GWAS and a Manhattan plot | Medium | 45 min |
+| [Gene expression](case-studies/gene-expression.qmd) | Which genes change when lung cells are treated with a steroid? | RNA sequencing with DESeq2, PCA and volcano plot | Hard | 45 min |
+
+: {tbl-colwidths="[21,29,28,11,11]"}
+
+## Find a Method {.unnumbered}
+
+| I want to | Look at |
+|---|---|
+| Compare two groups with a yes or no result | [Clinical trial](case-studies/clinical-trial.qmd) |
+| Compare three or more groups | [Ecology](case-studies/ecology.qmd) |
+| Analyse an experiment with blocks or batches | [Plant science](case-studies/plant-science.qmd) |
+| Compare the same people or animals over time | [Neuroscience](case-studies/neuroscience.qmd) |
+| Study how a number changes with another number | [Global health](case-studies/global-health.qmd) and [environmental health](case-studies/environment.qmd) |
+| Adjust for age, sex or other variables | [Epidemiology](case-studies/epidemiology.qmd) |
+| Study the time until something happens | [Cancer research](case-studies/cancer-survival.qmd) |
+| Calculate concentrations from a standard curve | [Laboratory](case-studies/laboratory.qmd) |
+| Find genes that change in RNA sequencing | [Gene expression](case-studies/gene-expression.qmd) |
+| Look at results from a GWAS | [Genetics](case-studies/genetics.qmd) |
+
+## Three Courses {.unnumbered}
+
+This is course 3 of three. Each one works on its own, and together they take you from zero to your own research.
+
+| Course | For you if |
+|---|---|
+| [1. Getting Started with R](https://sufyansuleman.github.io/R_basic/) | You have never used R |
+| [2. Data Analysis with R](https://sufyansuleman.github.io/R_analysis/) | You know the basics and want to analyse your own data |
+| [3. Research with R](https://sufyansuleman.github.io/R_research/) | You want to see whole projects with real data in your field |
+
+: {tbl-colwidths="[40,60]"}
+
+## What a Case Study Looks Like {.unnumbered}
+
+1.  **The question.** What we want to know, and why.
+2.  **The data.** Where it comes from, and code to read it.
+3.  **The analysis.** Clean, summarise, plot and test.
+4.  **The result.** A sentence for a paper.
+5.  **Be careful.** What the study can't tell you.
+6.  **Try It Yourself.** Small tasks with a solution that you can open.
+7.  **Use It for Your Own Study.** What to change when you use your own data.
+
+New words are in the [Glossary](appendix/glossary.qmd). If you get an error, look in [Troubleshooting & FAQ](appendix/troubleshooting.qmd).
+
+## Then Do It with Your Own Data {.unnumbered}
+
+When you have done two or three case studies, it is your turn.
+
+-   [Plan Your Project](programme/plan-your-project.qmd) helps you to write a plan, and gives you folders and a document to start from.
+-   [Your Own Case Study](programme/own-case-study.qmd) takes you through the steps, with a list to check your work. If you don't have data yet, it shows you where to find some.
+
+## What This Course Is Not {.unnumbered}
+
+The case studies are short, so you can learn from them. A real study needs more checks and often help from a statistician. Don't use the results
+here as medical advice.

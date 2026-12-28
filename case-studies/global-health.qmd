@@ -1,0 +1,163 @@
+# Global Health, Income and Life Expectancy {.unnumbered #sec-case-global-health}
+
+```{r setup}
+#| include: false
+#| eval: true
+source(here::here("R/functions.R"))
+source(here::here("R/load-packages.R"))
+knitr::opts_knit$set(root.dir = here::here())
+```
+
+::: {.callout-note appearance="default" icon="false"}
+## Case Study Overview
+
+**Estimated time.** About 30 minutes
+
+**Level.** Easy
+
+**The question.** Do people live longer in richer countries?
+
+**The data.** 142 countries, every fifth year from 1952 to 2007
+
+**What you practise.** `filter()`, `group_by()`, `summarise()`, `mutate()`, scatter plots with a log scale and linear regression
+
+**The method.** Learn more in [Regression](https://sufyansuleman.github.io/R_analysis/sessions/regression.html).
+:::
+
+## 1. The Question
+
+Life expectancy is the number of years a newborn child can expect to live, if nothing changes. We want to know if it is higher in countries with
+a higher income.
+
+## 2. Get the Data
+
+The data is in the `gapminder` package. Install it once.
+
+```{r}
+#| eval: false
+install.packages("gapminder")
+```
+
+```{r}
+#| message: false
+#| warning: false
+library(tidyverse)
+library(broom)
+library(gapminder)
+
+head(gapminder)
+```
+
+Each row is one country in one year. `lifeExp` is life expectancy in years, `pop` is the number of people, and `gdpPercap` is the income per
+person in US dollars, corrected for prices.
+
+## 3. Clean the Data
+
+This data is already clean. We give the columns simple names and check for missing values.
+
+```{r}
+countries <- gapminder %>%
+  rename(life = lifeExp, people = pop, income = gdpPercap)
+
+sum(is.na(countries))
+
+countries %>%
+  filter(year == 2007) %>%
+  count(continent)
+```
+
+There are only two countries from Oceania, so we can't say much about that group.
+
+## 4. Summarise
+
+```{r}
+countries %>%
+  filter(year == 2007) %>%
+  group_by(continent) %>%
+  summarise(
+    countries = n(),
+    median_life = median(life),
+    median_income = median(income)
+  ) %>%
+  arrange(median_life)
+```
+
+In 2007 the median life expectancy was 53 years in Africa and 79 years in Europe.
+
+## 5. Plot
+
+```{r}
+latest <- countries %>%
+  filter(year == 2007)
+```
+
+```{r}
+#| message: false
+#| fig-width: 7
+#| fig-height: 4
+#| fig-alt: "Life expectancy against income per person for 142 countries in 2007, with a log scale for income and a straight line. Countries with a higher income have a higher life expectancy, and many African countries are below the line"
+ggplot(latest, aes(x = income, y = life)) +
+  geom_point(aes(color = continent), size = 2, alpha = 0.8) +
+  geom_smooth(method = "lm", color = "black", se = FALSE) +
+  scale_x_log10(labels = scales::comma) +
+  scale_color_brewer(palette = "Dark2") +
+  labs(x = "Income per person (US dollars, log scale)", y = "Life expectancy (years)", color = "Continent") +
+  theme_classic()
+```
+
+On a **log scale** each step multiplies the income by the same number. This fits here, because 1000 dollars more matters a lot in a poor country and
+very little in a rich one. Try the plot without `scale_x_log10()` and you will see a curve.
+
+## 6. Test and Write
+
+Use `log2()` in the model. Then the slope tells you what happens when the income is **twice as high**.
+
+```{r}
+model <- lm(life ~ log2(income), data = latest)
+
+tidy(model, conf.int = TRUE) %>%
+  select(term, estimate, conf.low, conf.high)
+
+glance(model)$r.squared
+```
+
+> In 2007, life expectancy was 5.0 years higher for each doubling of the income per person (95% CI 4.4 to 5.6, linear regression, n = 142
+> countries). Income explained 65% of the variation between countries.
+
+**Be careful.** This is about countries, not about persons. We can't say that a person who earns twice as much lives 5 years longer. This mistake is
+called the **ecological fallacy**. Richer countries also have better schools, clean water and more doctors, so income may not be the direct reason.
+
+## Try It Yourself
+
+1.  Add `continent` to the model. What happens to the slope?
+2.  In which countries did life expectancy fall from 1952 to 2007? Use `pivot_wider()`.
+
+::: {.callout-tip collapse="true" title="Click to see solution"}
+```{r}
+# 1
+lm(life ~ log2(income) + continent, data = latest) %>%
+  tidy(conf.int = TRUE) %>%
+  filter(term == "log2(income)") %>%
+  select(term, estimate, conf.low, conf.high)
+```
+
+Inside the same continent, the difference is 3.2 years for each doubling. A part of the first slope was a difference between continents.
+
+```{r}
+# 2
+countries %>%
+  filter(year %in% c(1952, 2007)) %>%
+  select(country, year, life) %>%
+  pivot_wider(names_from = year, values_from = life, names_prefix = "life_") %>%
+  mutate(change = life_2007 - life_1952) %>%
+  filter(change < 0)
+```
+
+It fell in two countries, Zimbabwe and Swaziland (now called Eswatini). Both had many deaths from HIV in these years.
+:::
+
+## Use It for Your Own Study
+
+Use the same code when you have one number for each country, region, hospital or school. You need one row for each place.
+
+**Data source.** The R package `gapminder`, a part of the data from [Gapminder](https://www.gapminder.org/).

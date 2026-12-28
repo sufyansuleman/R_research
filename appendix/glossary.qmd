@@ -1,0 +1,274 @@
+# Glossary {#sec-glossary}
+
+A quick reference for terms used throughout this course, in alphabetical
+order. If you come across a word you don't recognise while working
+through a session, check here first.
+
+**Allele**
+:   One of the versions of a SNP or a gene.
+    See [Genetics](../case-studies/genetics.qmd).
+
+**ANOVA**
+:   A test that compares the means of three or more groups at once.
+    See [Statistics 2, Choosing and Running
+    Tests](https://sufyansuleman.github.io/R_analysis/sessions/stats-tests.html).
+
+**Argument**
+:   What you give to a function inside the parentheses, such as `x` in
+    `mean(x)`. A default value is used when you leave it out.
+    See [Functions and Repeated
+    Work](https://sufyansuleman.github.io/R_analysis/sessions/functions-loops.html).
+
+**Block**
+:   A group of plots, animals or samples that are alike, such as those from the same day or the same part of a field. You compare treatments inside each block.
+    See [Plant Science](../case-studies/plant-science.qmd).
+
+**Censored**
+:   We don't know when the event happened, only that it had not happened when we last saw the person.
+    See [Cancer Research](../case-studies/cancer-survival.qmd).
+
+**Commit**
+:   A saved version of your files in Git, with a short message about
+    what you changed.
+    See [Reproducible Research](https://sufyansuleman.github.io/R_analysis/sessions/reproducible.html).
+
+**Confidence interval**
+:   A range around an estimate that shows how uncertain it is. In the
+    long run, 95 of 100 such 95% intervals contain the true value.
+    See [Statistics 1, Design and
+    Estimates](https://sufyansuleman.github.io/R_analysis/sessions/stats-design.html).
+
+**Confounder**
+:   A variable that affects both what you study and the result, such as
+    age. It can hide an effect or create a false one.
+    See [Regression](https://sufyansuleman.github.io/R_analysis/sessions/regression.html).
+
+**Console**
+:   The pane in RStudio where you type R code directly and see results
+    immediately, without saving it to a file. Introduced in [Overview
+    of R and RStudio](https://sufyansuleman.github.io/R_basic/sessions/introduction.html).
+
+**CRAN (Comprehensive R Archive Network)**
+:   The main online repository of R packages. When you run
+    `install.packages()`, R usually downloads the package from CRAN.
+    See [Packages and Getting
+    Help](https://sufyansuleman.github.io/R_basic/sessions/packages-libraries.html).
+
+**Data dictionary**
+:   A small table that explains every column in a dataset, with units and
+    allowed values. See [Organising Research
+    Data](https://sufyansuleman.github.io/R_analysis/sessions/research-data.html).
+
+**Data frame**
+:   A table-like data structure where each column is a variable (and
+    can be a different type) and each row is an observation, similar
+    to a spreadsheet. See [Data Frames and
+    Lists](https://sufyansuleman.github.io/R_basic/sessions/df-lists.html).
+
+**Environment**
+:   The current collection of objects (variables, data frames,
+    functions, etc.) that R has stored in memory for your session.
+    Visible in RStudio's Environment pane. See [Overview of R and
+    RStudio](https://sufyansuleman.github.io/R_basic/sessions/introduction.html).
+
+**Experimental unit**
+:   The thing that gets the treatment independently of the others, such
+    as a mouse or a tank. The number of units is your `n`.
+    See [Statistics 1, Design and
+    Estimates](https://sufyansuleman.github.io/R_analysis/sessions/stats-design.html).
+
+**Exposure and outcome**
+:   The exposure is what you think may matter, such as smoking. The
+    outcome is what it may lead to, such as a disease. See [Epidemiology,
+    Obesity and Diabetes](../case-studies/epidemiology.qmd).
+
+**Factor**
+:   A data structure used to represent categorical data. A factor
+    stores its values as a fixed set of categories, called *levels*.
+    See [Vectors and Factors](https://sufyansuleman.github.io/R_basic/sessions/vectors.html).
+
+**False discovery rate (FDR)**
+:   The expected share of false results among the findings you call
+    significant. It is used when you do many tests.
+    See [Statistics 2, Choosing and Running
+    Tests](https://sufyansuleman.github.io/R_analysis/sessions/stats-tests.html).
+
+**Fold change**
+:   How many times higher or lower something is. On the log2 scale, 1 means two times higher and -1 means half.
+    See [Gene Expression](../case-studies/gene-expression.qmd).
+
+**Function**
+:   A reusable piece of code that performs a specific task, e.g.
+    `c()`, `mean()`, or `read_csv()`. Functions take *arguments* (inputs)
+    inside parentheses and usually return a result.
+
+**Git**
+:   A program that keeps the history of your files. GitHub is a website
+    where you can keep a copy.
+    See [Reproducible Research](https://sufyansuleman.github.io/R_analysis/sessions/reproducible.html).
+
+**GWAS**
+:   Genome-wide association study. It tests millions of SNPs, one at a time, for a link to a disease or a trait.
+    See [Genetics](../case-studies/genetics.qmd).
+
+**Hazard ratio**
+:   Compares how fast an event happens in two groups. Below 1 means slower.
+    See [Cancer Research](../case-studies/cancer-survival.qmd).
+
+**Kaplan-Meier curve**
+:   A plot of how many people have not had the event yet, over time.
+    See [Cancer Research](../case-studies/cancer-survival.qmd).
+
+**Key**
+:   A column that connects two tables, such as a sample ID. See [Reshaping and
+    Joining Data](https://sufyansuleman.github.io/R_analysis/sessions/reshape-join.html).
+
+**Level**
+:   One of the distinct categories that a *factor* can take. For
+    example, a factor for treatment might have the levels "Control",
+    "Low" and "High". See [Vectors and
+    Factors](https://sufyansuleman.github.io/R_basic/sessions/vectors.html).
+
+**Library**
+:   The folder on your computer where installed R packages are stored.
+    Load a package from your library into your session with
+    `library()`. See [Packages and Getting
+    Help](https://sufyansuleman.github.io/R_basic/sessions/packages-libraries.html).
+
+**List**
+:   A flexible data structure that can hold elements of different types
+    and lengths, including other lists (a *nested list*). Access
+    elements with `[[ ]]` or `$`. See [Data Frames and
+    Lists](https://sufyansuleman.github.io/R_basic/sessions/df-lists.html).
+
+**Long and wide data**
+:   In long data each measurement has its own row. In wide data several
+    measurements are in the same row, for example one column for each week. See
+    [Reshaping and Joining Data](https://sufyansuleman.github.io/R_analysis/sessions/reshape-join.html).
+
+**Loop**
+:   Code that does the same task for each value in a vector, for example
+    `for (day in days)`.
+    See [Functions and Repeated
+    Work](https://sufyansuleman.github.io/R_analysis/sessions/functions-loops.html).
+
+**Manhattan plot**
+:   A plot of all SNPs in a GWAS along the genome. High towers are places that matter.
+    See [Genetics](../case-studies/genetics.qmd).
+
+**Mixed model**
+:   A regression for data with several measurements of the same person, animal or place.
+    See [Neuroscience](../case-studies/neuroscience.qmd).
+
+**Object**
+:   A general term for anything stored in R's environment, such as a number,
+    a vector, a data frame, a function, and so on. Every object has a
+    name (its *variable*) and a value.
+
+**Odds ratio**
+:   A measure of how strongly something is associated with a yes or no
+    result. A value of 1 means no association.
+    See [Regression](https://sufyansuleman.github.io/R_analysis/sessions/regression.html).
+
+**P-value**
+:   How often you would see a difference at least this large by chance
+    if there was no real difference.
+    See [Statistics 1, Design and
+    Estimates](https://sufyansuleman.github.io/R_analysis/sessions/stats-design.html).
+
+**Package**
+:   A bundle of functions, data, and documentation that extends R's
+    capabilities, e.g. `ggplot2` or `readr`. Install once with
+    `install.packages()`, then load each session with `library()`. See
+    [Packages and Getting
+    Help](https://sufyansuleman.github.io/R_basic/sessions/packages-libraries.html).
+
+**Paired data**
+:   Two measurements that belong together, such as the same patient
+    before and after a treatment.
+    See [Statistics 2, Choosing and Running
+    Tests](https://sufyansuleman.github.io/R_analysis/sessions/stats-tests.html).
+
+**PCA**
+:   Principal component analysis. It puts samples that are alike close to each other in a plot.
+    See [Gene Expression](../case-studies/gene-expression.qmd).
+
+**Pipe**
+:   The operator `%>%`. It takes the result on its left and gives it to the
+    function on its right. See [Data Wrangling with
+    dplyr](https://sufyansuleman.github.io/R_basic/sessions/data-wrangling.html).
+
+**Project**
+:   A folder that RStudio knows about, with an `.Rproj` file inside. R
+    starts in this folder when you open the project. See [Projects and
+    Quarto](https://sufyansuleman.github.io/R_basic/sessions/projects-quarto.html).
+
+**Pseudoreplication**
+:   Counting repeated measurements of the same sample as if they were
+    separate samples.
+    See [Statistics 1, Design and
+    Estimates](https://sufyansuleman.github.io/R_analysis/sessions/stats-design.html).
+
+**Quarto document**
+:   A file (`.qmd`) that holds text, code and results together. Render it
+    to make a web page, PDF or Word file. See [Projects and
+    Quarto](https://sufyansuleman.github.io/R_basic/sessions/projects-quarto.html).
+
+**Regression**
+:   A model that describes how a result changes with one or more other
+    variables.
+    See [Regression](https://sufyansuleman.github.io/R_analysis/sessions/regression.html).
+
+**Repository**
+:   A project folder that Git follows.
+    See [Reproducible Research](https://sufyansuleman.github.io/R_analysis/sessions/reproducible.html).
+
+**Residual**
+:   The distance from a value to the value the model expects, such as
+    the mean of its group.
+    See [Statistics 2, Choosing and Running
+    Tests](https://sufyansuleman.github.io/R_analysis/sessions/stats-tests.html).
+
+**Script**
+:   A plain-text file (`.R`) containing only R code, with no narrative
+    text. Compare with *Quarto document*. See [Projects and
+    Quarto](https://sufyansuleman.github.io/R_basic/sessions/projects-quarto.html).
+
+**SNP**
+:   A place in the DNA where people differ by one letter.
+    See [Genetics](../case-studies/genetics.qmd).
+
+**Standard curve**
+:   A curve through samples with a known concentration. You use it to find the concentration of your own samples.
+    See [Laboratory](../case-studies/laboratory.qmd).
+
+**Survey weights**
+:   Numbers that say how many people in the population each person in a survey stands for.
+    See [Epidemiology](../case-studies/epidemiology.qmd).
+
+**Technical replicate**
+:   The same sample measured more than once. It doesn't give you a larger n.
+    See [Laboratory](../case-studies/laboratory.qmd).
+
+**Variable**
+:   The name you give to an object so you can refer to it later, e.g.
+    `my_number` in `my_number <- 10`. Created with the assignment
+    operator `<-`. See [Basic R Syntax and
+    Operations](https://sufyansuleman.github.io/R_basic/sessions/basic-syntax.html).
+
+**Vector**
+:   An ordered collection of values that are all the same type (e.g.
+    all numeric, or all character), created with `c()`. The most basic
+    data structure in R. See [Vectors and
+    Factors](https://sufyansuleman.github.io/R_basic/sessions/vectors.html).
+
+**Volcano plot**
+:   A plot of all genes with the change on one axis and the evidence on the other.
+    See [Gene Expression](../case-studies/gene-expression.qmd).
+
+**Working directory**
+:   The folder on your computer that R treats as its "home base" for
+    the current session. Relative file paths (like `"data/file.csv"`)
+    are interpreted relative to this folder. Check it with `getwd()`. In an
+    RStudio *project* it is the project folder. See [Projects and
+    Quarto](https://sufyansuleman.github.io/R_basic/sessions/projects-quarto.html).

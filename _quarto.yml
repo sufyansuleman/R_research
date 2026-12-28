@@ -1,0 +1,87 @@
+project:
+  type: book
+  resources:
+    - data/nhanes/*.csv
+    - data/airway/*.csv
+    - data/gwas/*.csv
+
+book:
+  title: "Research with R"
+  subtitle: "Case studies with real data from biology and health"
+  site-url: "https://sufyansuleman.github.io/R_research/"
+  navbar:
+    title: false
+    left:
+      - text: "1. Getting Started with R"
+        href: https://sufyansuleman.github.io/R_basic/
+      - text: "2. Data Analysis with R"
+        href: https://sufyansuleman.github.io/R_analysis/
+      - text: "3. Research with R"
+        href: https://sufyansuleman.github.io/R_research/
+  author:
+    - name: "Sufyan Suleman"
+      affiliation: "Novo Nordisk Foundation Center for Basic Metabolic Research, University of Copenhagen Denmark"
+    - name: "Asmat Ullah"
+      affiliation: "Department of Biomedicine, Faculty of Health, Aarhus University Denmark"
+  chapters:
+  - index.qmd
+  - part: "Start Here"
+    chapters:
+    - programme/before-you-start.qmd
+  - part: "Health and Medicine"
+    chapters:
+    - case-studies/clinical-trial.qmd
+    - case-studies/global-health.qmd
+    - case-studies/tuberculosis.qmd
+    - case-studies/cancer-survival.qmd
+    - case-studies/epidemiology.qmd
+  - part: "Environment and Plants"
+    chapters:
+    - case-studies/environment.qmd
+    - case-studies/plant-science.qmd
+    - case-studies/ecology.qmd
+  - part: "Laboratory, Brain and Genes"
+    chapters:
+    - case-studies/neuroscience.qmd
+    - case-studies/laboratory.qmd
+    - case-studies/genetics.qmd
+    - case-studies/gene-expression.qmd
+  - part: "Your Own Project"
+    chapters:
+    - programme/plan-your-project.qmd
+    - programme/own-case-study.qmd
+
+  appendices:
+    - appendix/license.qmd
+    - appendix/glossary.qmd
+    - appendix/troubleshooting.qmd
+    - appendix/references.qmd
+    - appendix/acknowledgements.qmd
+  page-footer:
+    center:
+      - text: "License: CC BY 4.0"
+        href: appendix/license.html
+    right: '<span id="visitor-count"></span>'
+
+bibliography:
+  - includes/references.bib
+csl: includes/vancouver.csl
+
+editor:
+  markdown:
+    wrap: 72
+    canonical: true
+
+format:
+  html:
+    css: "includes/webex.css"
+    include-after-body:
+      - "includes/site-counter.html"
+      - "includes/webex.js"
+    theme: "cosmo"
+    mermaid:
+      theme: neutral
+
+
+execute:
+  freeze: auto
