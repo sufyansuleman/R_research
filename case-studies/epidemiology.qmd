@@ -433,9 +433,8 @@ Say this openly in the discussion. Reviewers will ask.
 2.  Is the association different in men and women? Add an interaction to the adjusted model from step 9.
 3.  Use the waist, `BMXWAIST`, in place of BMI. What is the odds ratio for a waist that is 10 cm larger?
 
-::: {.callout-tip collapse="true" title="Click to see solution"}
+::: {.callout-tip collapse="true" title="Task 1, click to see solution"}
 ```{r}
-# 1
 analysis <- analysis %>%
   mutate(ethnicity = relevel(factor(RIDRETH3), ref = "3"))
 
@@ -448,9 +447,10 @@ glm(diabetes ~ bmi_group + age + sex + education + smoking + ethnicity,
 
 The odds ratio goes up from 3.8 to 4.5. In this data diabetes is more common in several of the other groups. One of them, non-Hispanic Asian, also has a low
 BMI on average, and this hid a part of the association.
+:::
 
+::: {.callout-tip collapse="true" title="Task 2, click to see solution"}
 ```{r}
-# 2
 glm(diabetes ~ bmi_group * sex + age + education + smoking,
     data = analysis, family = binomial) %>%
   tidy(exponentiate = TRUE, conf.int = TRUE) %>%
@@ -459,9 +459,10 @@ glm(diabetes ~ bmi_group * sex + age + education + smoking,
 ```
 
 Both intervals contain 1, so we found no clear evidence that the association is different in men and women.
+:::
 
+::: {.callout-tip collapse="true" title="Task 3, click to see solution"}
 ```{r}
-# 3
 analysis %>%
   mutate(waist_10cm = BMXWAIST / 10) %>%
   glm(diabetes ~ waist_10cm + age + sex + education + smoking,

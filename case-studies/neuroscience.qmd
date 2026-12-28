@@ -126,9 +126,8 @@ Without a control group we can't separate the two reasons.
     `summarise()`.
 2.  Which person was affected the least?
 
-::: {.callout-tip collapse="true" title="Click to see solution"}
+::: {.callout-tip collapse="true" title="Task 1, click to see solution"}
 ```{r}
-# 1
 slopes <- sleep_data %>%
   group_by(person) %>%
   summarise(slope = coef(lm(reaction ~ nights))[2])
@@ -137,9 +136,12 @@ t.test(slopes$slope)
 ```
 
 The reaction time gets 11.4 ms longer for each night (95% CI 7.5 to 15.3).
+:::
+
+::: {.callout-tip collapse="true" title="Task 2, click to see solution"}
+This uses `slopes` from task 1, so run that code first.
 
 ```{r}
-# 2
 slopes %>%
   arrange(slope) %>%
   head(3)

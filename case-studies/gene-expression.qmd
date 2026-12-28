@@ -222,9 +222,8 @@ The cells also came from only four people. A list of genes is a start, and the m
 1.  Make a table of the 10 genes that **decreased** the most, with `padj` below 0.05.
 2.  Plot the counts of *KLF15* in treated and untreated cells. Use `counts_long`, and connect the two samples from the same person with a line.
 
-::: {.callout-tip collapse="true" title="Click to see solution"}
+::: {.callout-tip collapse="true" title="Task 1, click to see solution"}
 ```{r}
-# 1
 results_table %>%
   filter(padj < 0.05) %>%
   arrange(log2FoldChange) %>%
@@ -232,11 +231,14 @@ results_table %>%
   head(10)
 ```
 
+*MCHR1* decreased the most. But it has very low counts, so the number is uncertain. Look also at `padj` and the counts before you choose a gene to study.
+:::
+
+::: {.callout-tip collapse="true" title="Task 2, click to see solution"}
 ```{r}
 #| fig-width: 4.5
 #| fig-height: 3.4
 #| fig-alt: "Counts of the gene KLF15 in untreated and treated cells from four people. The count is much higher in treated cells from every person"
-# 2
 counts_long %>%
   filter(gene == "KLF15") %>%
   mutate(treatment = factor(treatment, levels = c("Untreated", "Treated"))) %>%

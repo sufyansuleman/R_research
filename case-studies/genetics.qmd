@@ -220,19 +220,22 @@ the results may be different in other populations.
 1.  How many hits are there on each chromosome? Which chromosome has the most?
 2.  Make a plot of only chromosome 1, from position 54 000 000 to 56 000 000. Which gene is the tower?
 
-::: {.callout-tip collapse="true" title="Click to see solution"}
+::: {.callout-tip collapse="true" title="Task 1, click to see solution"}
 ```{r}
-# 1
 hits %>%
   count(chr, sort = TRUE) %>%
   head(5)
 ```
 
+Chromosome 6 has the most, 169. Most of them are in a region called HLA, with many genes for the immune system. SNPs there are inherited together over long
+distances, so many hits don't mean many different genes.
+:::
+
+::: {.callout-tip collapse="true" title="Task 2, click to see solution"}
 ```{r}
 #| fig-width: 5.5
 #| fig-height: 3.4
 #| fig-alt: "The SNPs on chromosome 1 between position 54 and 56 million. There is one high tower at 55 million, which is the gene PCSK9"
-# 2
 gwas %>%
   filter(chr == 1, pos > 54000000, pos < 56000000) %>%
   ggplot(aes(x = pos / 1e6, y = log_p)) +

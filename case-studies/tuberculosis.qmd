@@ -188,12 +188,11 @@ more easily. But you need another study to show that this is the reason.
 1.  Plot the rate for your own country and two of its neighbours.
 2.  Calculate the rate for each `region` in 2000 and 2024, in the same way as for the world. In which region did it fall the most in percent?
 
-::: {.callout-tip collapse="true" title="Click to see solution"}
+::: {.callout-tip collapse="true" title="Task 1, click to see solution"}
 ```{r}
 #| fig-width: 6
 #| fig-height: 3.6
 #| fig-alt: "New cases of tuberculosis per 100 000 people in Denmark, Germany and Sweden from 2000 to 2024. All the rates are low"
-# 1
 tb %>%
   filter(country %in% c("Denmark", "Germany", "Sweden")) %>%
   ggplot(aes(x = year, y = rate, color = country)) +
@@ -202,9 +201,10 @@ tb %>%
   labs(x = "Year", y = "New cases per 100 000 people", color = "Country") +
   theme_classic()
 ```
+:::
 
+::: {.callout-tip collapse="true" title="Task 2, click to see solution"}
 ```{r}
-# 2
 tb %>%
   filter(year %in% c(2000, 2024)) %>%
   group_by(region, year) %>%

@@ -2,7 +2,7 @@
 
 A quick reference for terms used throughout this course, in alphabetical
 order. If you come across a word you don't recognise while working
-through a session, check here first.
+through a case study, check here first.
 
 **Allele**
 :   One of the versions of a SNP or a gene.

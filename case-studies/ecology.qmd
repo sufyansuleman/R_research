@@ -152,22 +152,24 @@ species also doesn't tell you **which** species they are. A field with few but r
 1.  `moisture` goes from 1 (dry) to 5 (wet). How many sites of each use are there at each level?
 2.  How many of the 30 species were found only at one site?
 
-::: {.callout-tip collapse="true" title="Click to see solution"}
+::: {.callout-tip collapse="true" title="Task 1, click to see solution"}
 ```{r}
-# 1
 sites %>%
   count(use, moisture) %>%
   pivot_wider(names_from = moisture, values_from = n, values_fill = 0)
 ```
 
 Most of the conservation sites are at level 5, the wettest. So we can't separate the effect of the use from the effect of the water. This is **confounding**.
+:::
 
+::: {.callout-tip collapse="true" title="Task 2, click to see solution"}
 ```{r}
-# 2
 plants %>%
   count(species) %>%
   filter(n == 1)
 ```
+
+Three species were found at only one site.
 :::
 
 ## Use It for Your Own Study

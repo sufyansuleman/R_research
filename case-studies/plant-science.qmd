@@ -129,9 +129,8 @@ several years.
 1.  Fit the model **without** `block`. What happens to the confidence interval for nitrogen?
 2.  Which block had the highest mean yield?
 
-::: {.callout-tip collapse="true" title="Click to see solution"}
+::: {.callout-tip collapse="true" title="Task 1, click to see solution"}
 ```{r}
-# 1
 lm(yield_kg ~ nitrogen + phosphate + potassium, data = peas) %>%
   tidy(conf.int = TRUE) %>%
   filter(term == "nitrogenYes") %>%
@@ -139,14 +138,17 @@ lm(yield_kg ~ nitrogen + phosphate + potassium, data = peas) %>%
 ```
 
 The estimate is the same, but the interval is wider. The blocks take away the differences between the parts of the field, so you see the effect more clearly.
+:::
 
+::: {.callout-tip collapse="true" title="Task 2, click to see solution"}
 ```{r}
-# 2
 peas %>%
   group_by(block) %>%
   summarise(mean_yield = mean(yield_kg)) %>%
   arrange(desc(mean_yield))
 ```
+
+Block 3 had the highest mean yield, 27.6 kg per plot.
 :::
 
 ## Use It for Your Own Study

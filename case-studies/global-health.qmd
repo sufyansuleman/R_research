@@ -132,9 +132,8 @@ called the **ecological fallacy**. Richer countries also have better schools, cl
 1.  Add `continent` to the model. What happens to the slope?
 2.  In which countries did life expectancy fall from 1952 to 2007? Use `pivot_wider()`.
 
-::: {.callout-tip collapse="true" title="Click to see solution"}
+::: {.callout-tip collapse="true" title="Task 1, click to see solution"}
 ```{r}
-# 1
 lm(life ~ log2(income) + continent, data = latest) %>%
   tidy(conf.int = TRUE) %>%
   filter(term == "log2(income)") %>%
@@ -142,9 +141,10 @@ lm(life ~ log2(income) + continent, data = latest) %>%
 ```
 
 Inside the same continent, the difference is 3.2 years for each doubling. A part of the first slope was a difference between continents.
+:::
 
+::: {.callout-tip collapse="true" title="Task 2, click to see solution"}
 ```{r}
-# 2
 countries %>%
   filter(year %in% c(1952, 2007)) %>%
   select(country, year, life) %>%

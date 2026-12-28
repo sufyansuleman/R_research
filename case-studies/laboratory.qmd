@@ -181,9 +181,8 @@ Samples A and B are fine. Sample C is above the highest standard, so its number 
 1.  Use run 2 in place of run 1. Is `top` about the same?
 2.  Sample D has an OD of 0.60 and was diluted 5 times. What is the concentration in the original sample, with the curve from run 1?
 
-::: {.callout-tip collapse="true" title="Click to see solution"}
+::: {.callout-tip collapse="true" title="Task 1, click to see solution"}
 ```{r}
-# 1
 run_2 <- DNase %>%
   as_tibble() %>%
   filter(Run == 2)
@@ -193,13 +192,16 @@ nls(density ~ SSlogis(log(conc), top, middle, width), data = run_2) %>%
   select(term, estimate)
 ```
 
-The curve is a little different in each run. This is why you need standards on **every** plate.
+`top` is 2.60 in run 2 and 2.35 in run 1. The curve is a little different in each run. This is why you need standards on **every** plate.
+:::
 
+::: {.callout-tip collapse="true" title="Task 2, click to see solution"}
 ```{r}
-# 2
 tibble(sample = "D", od = 0.60, dilution = 5) %>%
   mutate(measured = od_to_conc(od), original = measured * dilution)
 ```
+
+The diluted sample is 1.45, which is inside the range of the assay. The original sample is 7.25, in the same unit as the standards.
 :::
 
 ## Use It for Your Own Study

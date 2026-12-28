@@ -1,107 +1,106 @@
 # Troubleshooting & FAQ {#sec-troubleshooting}
 
-Errors are a normal part of writing R code. Even experienced
-programmers see them every day. This page collects the errors and
-issues that beginners run into most often, with tips for fixing them
-yourself.
+Everyone gets errors in R, also after many years. Here are the ones you are most likely to meet in the case studies.
 
-::: {.callout-tip title="General advice"}
-Read error messages from the top down, and look for the **last** line first. It usually summarises the problem. Then check whether you can
-find the line of code mentioned in the error. If you're stuck, search
-for the exact error message online (e.g. on Stack Overflow), or check
-the [Glossary](glossary.qmd) for unfamiliar terms.
+::: {.callout-tip title="Try this first"}
+1.  Read the **last** lines of the error. They usually say what is wrong.
+2.  Choose **Session**, **Restart R** and run the page from the top. This helps very often, because many errors come from a step you skipped.
+3.  Compare your code with the page. Look for a missing comma, bracket or `%>%`.
 :::
-
-## `could not find function "..."`
-
-**What it means.** R doesn't recognise the function name you typed.
-
-**Common causes**
-
--   **Typo in the function name.** R is case-sensitive, so `Read_csv()`
-    is not the same as `read_csv()`.
--   **The package isn't loaded yet.** Functions like `read_csv()` (from
-    `readr`) or `ggplot()` (from `ggplot2`) only become available after
-    you run `library(readr)` or `library(ggplot2)`. See [Packages and Getting
-    Help](https://sufyansuleman.github.io/R_basic/sessions/packages-libraries.html).
--   **The package isn't installed.** If `library(packageName)` itself
-    gives an error like `there is no package called 'packageName'`, you
-    need to run `install.packages("packageName")` first.
 
 ## `object '...' not found`
 
-**What it means.** R doesn't recognise the variable (object) name you
-used.
+R doesn't know the name you used.
 
-**Common causes**
+-   **You skipped a step.** Each step uses what the step before made. Run all the code from the top of the page.
+-   **You wrote the name in another way.** `Patients` and `patients` are two different names in R.
+-   **The column has another name.** If you see "In argument", R is looking for a column. Use `glimpse()` to see the names.
 
--   **Typo or different capitalisation.** `my_data` and `My_Data` are
-    different objects in R. See the "Common Mistakes" box in [Basic R
-    Syntax and Operations](https://sufyansuleman.github.io/R_basic/sessions/basic-syntax.html).
--   **The object hasn't been created yet (or the chunk wasn't run).** In
-    Quarto documents, code chunks must be run in order. If you skipped an earlier chunk, objects it created won't exist yet.
--   **The object was removed.** If you ran `rm(my_data)` or
-    `my_data <- NULL`, the object (or its contents) is gone and needs to
-    be recreated.
+## `could not find function "..."`
 
-## Mismatched quotes, parentheses, or brackets
+-   **The package isn't loaded.** Run the `library()` lines at the top of the case study. You must do it again each time you start R.
+-   **The name is wrong.** `Read_csv()` is not the same as `read_csv()`.
 
-**What it means.** R is still waiting for you to "close" something you opened. This is often shown as a `+` prompt in the console instead of the
-usual `>`, or an error like `unexpected end of input` or `unexpected ')'`.
+## `there is no package called '...'`
 
-**Common causes and fixes**
+The package isn't installed on your computer. Install it once, and then `library()` works. See [Packages and Getting
+Help](https://sufyansuleman.github.io/R_basic/sessions/packages-libraries.html).
 
--   **Count your brackets.** Every `(`, `[`, and `{` needs a matching
-    `)`, `]`, or `}`. RStudio highlights matching brackets when your
-    cursor is next to one. Use this to spot the mismatch.
--   **Check your quotes.** A string must start and end with the same
-    type of quote (`"..."` or `'...'`). A stray `"` partway through your
-    code will make R think the string continues onto the next line.
--   **Stuck at a `+` prompt?** Press `Esc` in the console to cancel the
-    incomplete command, then fix and re-run it.
+```r
+install.packages("medicaldata")
+```
 
-## `package not found` before `library()`
+DESeq2 is different, because it is not on CRAN.
 
-**What it means.** You tried to `library(packageName)` a package that
-hasn't been installed on this computer yet.
+```r
+install.packages("BiocManager")
+BiocManager::install("DESeq2")
+```
 
-**Fix.** Run `install.packages("packageName")` once (it needs an
-internet connection), then `library(packageName)` will work for the
-rest of this session and every future session. See [Packages and Getting
-    Help](https://sufyansuleman.github.io/R_basic/sessions/packages-libraries.html).
+## A Function I Know Suddenly Gives a Strange Error
 
-## Working directory and file path issues
+Two packages can have a function with the same name, and R uses the package you loaded **last**. These errors are typical.
 
-**What it means.** `read_csv()` (or another import function) gives an
-error like `cannot open file` or `No such file or directory`.
+-   `unused argument` when you use `select()`, after you loaded the package `MASS`
+-   `Argument 'x' is not a vector: list` when you use `count()`, after you loaded DESeq2
 
-**Common causes and fixes**
+Restart R and load `tidyverse` last. You can also say which package you mean, for example `dplyr::select()` or `dplyr::count()`.
 
--   **Open your project first.** Double-click the `.Rproj` file, so R
-    starts in the right folder. See [Projects and
+## `We detected a named input`
+
+You wrote one `=` inside `filter()`. Use two.
+
+```r
+patients %>%
+  filter(sex == "Female")
+```
+
+## `cannot open the connection`
+
+R can't read the file from the website.
+
+-   Check that you are online.
+-   Copy the address from the page again. One wrong letter is enough to give this error.
+-   Some hospitals and companies block downloads in R. Open the address in your browser, save the file in your `data` folder and read it from there.
+
+```r
+tb_raw <- read_csv("data/tb_estimates.csv")
+```
+
+## `does not exist in current working directory`
+
+R looks for your file in another folder.
+
+-   **Open your project first.** Double-click the `.Rproj` file, so R starts in the right folder. See [Projects and
     Quarto](https://sufyansuleman.github.io/R_basic/sessions/projects-quarto.html).
--   **Check your working directory** with `getwd()`. Relative paths
-    (like `"data/cells.csv"`) are interpreted relative to this
-    folder.
--   **Check the path is relative to the right place.** If your file is
-    in `data/` but your script is in `sessions/`, you may need
-    `"../data/cells.csv"` (the `../` means "go up one folder
-    first"). See [Basic Data
+-   **Look at the folder in the message.** Is your file there? `getwd()` shows the same folder.
+-   **Check the name.** Windows can hide the end of a file name, so `data.csv` may be `data.csv.txt`. See [Basic Data
     Import](https://sufyansuleman.github.io/R_basic/sessions/basic-import.html#tell-r-where-the-file-is).
--   **Check the file extension and spelling.** Windows sometimes hides
-    file extensions, so a file you think is named `data.csv` might
-    actually be `data.csv.txt`.
--   **Avoid OneDrive/cloud-synced folders if possible.** These can
-    occasionally cause file-locking issues that produce confusing
-    errors.
 
-## Still stuck?
+## My Mean Is `NA`
 
--   Use `?functionName` or `help(functionName)` to check a function's
-    arguments. See [Packages and Getting
-    Help](https://sufyansuleman.github.io/R_basic/sessions/packages-libraries.html#read-a-help-page).
--   Search for the exact error message on [Stack
-    Overflow](https://stackoverflow.com/questions/tagged/r) or the
-    [Posit Community](https://forum.posit.co/).
--   Take a break! A surprising number of bugs become obvious after
-    stepping away for a few minutes.
+At least one value is missing. Count the missing values first, and then leave them out.
+
+```r
+airquality %>%
+  summarise(missing = sum(is.na(Ozone)), mean_ozone = mean(Ozone, na.rm = TRUE))
+```
+
+## The Console Shows `+` and Nothing Happens
+
+R is waiting for more code, because a bracket or a quote is not closed. Press **Esc**, find the missing `)` or `"`, and run the code again.
+
+## My Numbers Are Not the Same as on the Page
+
+-   Small differences in the last digit can come from another version of R or a package.
+-   Large differences usually come from a step you skipped or ran twice. Restart R and run the page from the top.
+-   If you read the newest file from the WHO in the [tuberculosis](../case-studies/tuberculosis.qmd) case study, the numbers change every year.
+
+## Still Stuck?
+
+-   Open the help page of a function with a question mark, for example `?left_join`. See [Read a Help
+    Page](https://sufyansuleman.github.io/R_basic/sessions/packages-libraries.html#read-a-help-page).
+-   Search for the error message on [Stack Overflow](https://stackoverflow.com/questions/tagged/r) or in the [Posit
+    Community](https://forum.posit.co/). Leave out your own file names, and never post data about people.
+-   Look up new words in the [Glossary](glossary.qmd).
+-   Take a break. Many errors are easy to see ten minutes later.

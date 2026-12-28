@@ -172,9 +172,8 @@ tuberculosis is now treated with several medicines at the same time.
 1.  How many patients died in each group? Test the difference.
 2.  Keep only the patients in fair condition. What percentage improved in each group?
 
-::: {.callout-tip collapse="true" title="Click to see solution"}
+::: {.callout-tip collapse="true" title="Task 1, click to see solution"}
 ```{r}
-# 1
 trial %>%
   count(treatment, died)
 
@@ -183,14 +182,17 @@ prop.test(x = c(14, 4), n = c(52, 55))
 
 In the control group 14 of 52 (27%) died, and with streptomycin 4 of 55 (7%). The difference is 20 percentage points (95%
 CI 4 to 35).
+:::
 
+::: {.callout-tip collapse="true" title="Task 2, click to see solution"}
 ```{r}
-# 2
 trial %>%
   filter(condition == "Fair") %>%
   group_by(treatment) %>%
   summarise(patients = n(), percent = 100 * mean(improved == "Yes"))
 ```
+
+With streptomycin 82% improved (14 of 17), and in the control group 45% (9 of 20).
 :::
 
 ## Use It for Your Own Study

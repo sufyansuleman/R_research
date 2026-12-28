@@ -144,9 +144,8 @@ tidy(model, conf.int = TRUE) %>%
 1.  Hot days are often sunny with little wind. Add `wind` and `sun` to the model. Is there still an association with temperature?
 2.  The US limit for ozone is now 70 ppb over 8 hours. In which months are the most days above 70 in our data?
 
-::: {.callout-tip collapse="true" title="Click to see solution"}
+::: {.callout-tip collapse="true" title="Task 1, click to see solution"}
 ```{r}
-# 1
 adjusted <- lm(log2(ozone) ~ temp + wind + sun, data = air_ozone)
 
 tidy(adjusted, conf.int = TRUE) %>%
@@ -162,15 +161,16 @@ nobs(adjusted)
 ```
 
 Yes. On days with the same wind and sunlight, ozone is about 9% higher for each degree. The model uses 111 days, because sunlight is missing for five of them.
+:::
 
+::: {.callout-tip collapse="true" title="Task 2, click to see solution"}
 ```{r}
-# 2
 air_ozone %>%
   group_by(month) %>%
   summarise(days = n(), above_70 = sum(ozone > 70))
 ```
 
-Our data has another type of mean than the limit, so you can compare the months but not say that the limit was broken.
+August has the most, 10 days, and July has 9. Our data has another type of mean than the limit, so you can compare the months but not say that the limit was broken.
 :::
 
 ## Use It for Your Own Study

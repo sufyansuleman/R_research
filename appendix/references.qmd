@@ -1,46 +1,55 @@
 # References
 
-1.  **R Core Team**. (2023). *R: A language and environment for
-    statistical computing*. R Foundation for Statistical Computing.
+## Data in the Case Studies
+
+-   **Clinical Trial.** Medical Research Council (1948). *Streptomycin treatment of pulmonary tuberculosis*. BMJ, 2(4582), 769-782.
+    <https://doi.org/10.1136/bmj.2.4582.769>. From the R package `medicaldata`.
+-   **Global Health.** Bryan, J. (2025). *gapminder: Data from Gapminder*. R package. <https://doi.org/10.5281/zenodo.594018>.
+-   **Infectious Disease.** World Health Organization. *Estimates of tuberculosis burden, 2000 to 2024*. Downloaded on 28 December 2026.
+    <https://extranet.who.int/tme/generateCSV.asp?ds=estimates>.
+-   **Cancer Research.** Moertel, C. G., Fleming, T. R., Macdonald, J. S., et al. (1990). *Levamisole and fluorouracil for adjuvant therapy of
+    resected colon carcinoma*. New England Journal of Medicine, 322(6), 352-358. <https://doi.org/10.1056/NEJM199002083220602>. From the R
+    package `survival`.
+-   **Epidemiology.** Centers for Disease Control and Prevention, National Center for Health Statistics. *National Health and Nutrition
+    Examination Survey 2017 to 2018*. <https://wwwn.cdc.gov/nchs/nhanes/>.
+-   **Environmental Health.** Chambers, J. M., Cleveland, W. S., Kleiner, B., & Tukey, P. A. (1983). *Graphical Methods for Data Analysis*.
+    Wadsworth. The data `airquality` comes with R.
+-   **Plant Science.** Venables, W. N., & Ripley, B. D. (2002). *Modern Applied Statistics with S*. 4th edition. Springer.
+    <https://doi.org/10.1007/978-0-387-21706-2>. The data `npk` comes with R.
+-   **Ecology.** Jongman, R. H. G., ter Braak, C. J. F., & van Tongeren, O. F. R. (1995). *Data Analysis in Community and Landscape Ecology*.
+    Cambridge University Press (first published in 1987). <https://doi.org/10.1017/CBO9780511525575>. From the R package `vegan`.
+-   **Neuroscience.** Belenky, G., Wesensten, N. J., Thorne, D. R., et al. (2003). *Patterns of performance degradation and restoration during
+    sleep restriction and subsequent recovery: a sleep dose-response study*. Journal of Sleep Research, 12(1), 1-12.
+    <https://doi.org/10.1046/j.1365-2869.2003.00337.x>. From the R package `lme4`.
+-   **Laboratory.** Davidian, M., & Giltinan, D. M. (1995). *Nonlinear Models for Repeated Measurement Data*. Chapman & Hall. The data `DNase`
+    comes with R.
+-   **Genetics.** Sakaue, S., Kanai, M., Tanigawa, Y., et al. (2021). *A cross-population atlas of genetic associations for 220 human
+    phenotypes*. Nature Genetics, 53(10), 1415-1424. <https://doi.org/10.1038/s41588-021-00931-x>.
+-   **Gene Expression.** Himes, B. E., Jiang, X., Wagner, P., et al. (2014). *RNA-Seq transcriptome profiling identifies CRISPLD2 as a
+    glucocorticoid responsive gene that modulates cytokine function in airway smooth muscle cells*. PLoS ONE, 9(6), e99625.
+    <https://doi.org/10.1371/journal.pone.0099625>. From the Bioconductor package `airway`.
+
+## R Packages
+
+Cite R and the most important packages in your paper. `citation("survival")` shows how to cite a package, and `citation()` shows how to cite R.
+
+-   **R.** R Core Team. *R: A language and environment for statistical computing*. R Foundation for Statistical Computing.
     <https://www.R-project.org/>.
+-   **tidyverse.** Wickham, H., Averick, M., Bryan, J., et al. (2019). *Welcome to the tidyverse*. Journal of Open Source Software, 4(43), 1686.
+    <https://doi.org/10.21105/joss.01686>.
+-   **survival.** Therneau, T. *A Package for Survival Analysis in R*. <https://CRAN.R-project.org/package=survival>.
+-   **survey.** Lumley, T. (2004). *Analysis of complex survey samples*. Journal of Statistical Software, 9(8).
+    <https://doi.org/10.18637/jss.v009.i08>.
+-   **gtsummary.** Sjoberg, D. D., Whiting, K., Curry, M., et al. (2021). *Reproducible summary tables with the gtsummary package*. The R
+    Journal, 13(1), 570. <https://doi.org/10.32614/RJ-2021-053>.
+-   **vegan.** Oksanen, J., Simpson, G., Blanchet, F., et al. *vegan: Community Ecology Package*. <https://vegandevs.github.io/vegan/>.
+-   **lme4.** Bates, D., Mächler, M., Bolker, B., & Walker, S. (2015). *Fitting linear mixed-effects models using lme4*. Journal of Statistical
+    Software, 67(1). <https://doi.org/10.18637/jss.v067.i01>.
+-   **DESeq2.** Love, M. I., Huber, W., & Anders, S. (2014). *Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2*.
+    Genome Biology, 15(12), 550. <https://doi.org/10.1186/s13059-014-0550-8>.
 
-2.  **Wickham, H., Çetinkaya-Rundel, M., & Grolemund, G.** (2023). *R for
-    Data Science*. 2nd edition. O'Reilly Media. <https://r4ds.hadley.nz>.
+## To Read More
 
-3.  **Chang, W.** (2018). *R Graphics Cookbook: Practical Recipes for
-    Visualizing Data*. O'Reilly Media. <https://r-graphics.org/>.
-
-4.  **RStudio Team**. (2023). *RStudio: Integrated Development
-    Environment for R*. RStudio, PBC. <http://www.rstudio.com/>.
-
-5.  **Wickham, H.** (2016). *ggplot2: Elegant Graphics for Data
-    Analysis*. Springer-Verlag New York. <https://ggplot2-book.org/>.
-
-6.  **Wickham, H.** (2017). *readr: Read Rectangular Text Data*. R
-    package version 1.3.1. <https://CRAN.R-project.org/package=readr>.
-
-7.  **Gorman, K. B., Williams, T. D., & Fraser, W. R.** (2014).
-    *Ecological sexual dimorphism and environmental variability within a
-    community of Antarctic penguins (genus Pygoscelis)*. PLoS ONE, 9(3),
-    e90081. (Source of the penguin data).
-
-8.  **Horst, A. M., Hill, A. P., & Gorman, K. B.** (2020).
-    *palmerpenguins: Palmer Archipelago (Antarctica) penguin data*. R
-    package. <https://doi.org/10.5281/zenodo.3960218>.
-
-9.  **Matloff, N.** (2011). *The Art of R Programming: A Tour of
-    Statistical Software Design*. No Starch Press.
-    <https://nostarch.com/artofr.htm>.
-
-10. **Teetor, P.** (2011). *R Cookbook: Proven Recipes for Data
-    Analysis, Statistics, and Graphics*. O'Reilly Media.
-
-11. **Stack Overflow - R Tag**. Community-based Q&A for R programming.
-    <https://stackoverflow.com/questions/tagged/r>.
-
-12. **CRAN (Comprehensive R Archive Network)**. Source for R packages
-    and documentation. <https://cran.r-project.org/>.
-
-13. **Broman, K. W., & Woo, K. H.** (2018). *Data Organization in
-    Spreadsheets*. The American Statistician, 72(1), 2-10.
-    <https://doi.org/10.1080/00031305.2017.1375989>.
+-   **Wickham, H., Çetinkaya-Rundel, M., & Grolemund, G.** (2023). *R for Data Science*. 2nd edition. O'Reilly Media. Free at
+    <https://r4ds.hadley.nz>.
+-   **Wickham, H.** (2016). *ggplot2: Elegant Graphics for Data Analysis*. Springer. Free at <https://ggplot2-book.org/>.
