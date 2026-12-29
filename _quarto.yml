@@ -5,11 +5,14 @@ project:
     - data/airway/*.csv
     - data/gwas/*.csv
     - data/tb/*.csv
+    - data/messy/*.xlsx
 
 book:
   title: "Research with R"
   subtitle: "Case studies with real data from biology and health"
   site-url: "https://sufyansuleman.github.io/R_research/"
+  repo-url: "https://github.com/sufyansuleman/R_research"
+  repo-actions: [issue]
   navbar:
     title: false
     left:
@@ -65,6 +68,8 @@ book:
       href: case-studies/gene-expression.qmd
   - part: "Your Own Project"
     chapters:
+    - text: "Clean a Messy File (Easy)"
+      href: programme/messy-data.qmd
     - programme/plan-your-project.qmd
     - programme/own-case-study.qmd
 
@@ -88,6 +93,9 @@ editor:
   markdown:
     wrap: 72
     canonical: true
+
+language:
+  repo-action-links-issue: "Report a problem"
 
 format:
   html:

@@ -190,6 +190,8 @@ sessionInfo()
 
 `embed-resources: true` puts the figures inside the HTML file, so you can send one file to your supervisor.
 
+Is your file messy? [Clean a Messy File](messy-data.qmd) has a list of what to look for in step 3.
+
 In step 6, also check that your test or model suits the data. Copy the check from the case study with the same method.
 
 | Method | See the check in |

@@ -111,4 +111,5 @@ R is waiting for more code, because a bracket or a quote is not closed. Press **
 -   Search for the error message on [Stack Overflow](https://stackoverflow.com/questions/tagged/r) or in the [Posit
     Community](https://forum.posit.co/). Leave out your own file names, and never post data about people.
 -   Look up new words in the [Glossary](glossary.qmd).
+-   Did you find a mistake in the course? Choose **Report a problem** on the page. You need a free GitHub account, and everybody can read what you write.
 -   Take a break. Many errors are easy to see ten minutes later.

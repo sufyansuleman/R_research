@@ -45,6 +45,8 @@ jobs:
             any::gapminder
             any::vegan
             any::lme4
+            any::readxl
+            any::janitor
 
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2

@@ -1,0 +1,385 @@
+# Clean a Messy File {.unnumbered #sec-messy-data}
+
+```{r setup}
+#| include: false
+#| eval: true
+source(here::here("R/functions.R"))
+source(here::here("R/load-packages.R"))
+knitr::opts_knit$set(root.dir = here::here())
+```
+
+::: {.callout-note appearance="default" icon="false"}
+## Overview
+
+**Estimated time.** About 45 minutes
+
+**Level.** Easy
+
+**The question.** Does the resting heart rate change when people join a walking group?
+
+**The data.** An Excel file with 64 people. **We made up the people and the numbers**, so don't use the result for anything else than practice
+
+**What you practise.** `read_excel()`, `count()`, `distinct()`, `case_when()`, `parse_number()`, dates from Excel and missing values
+
+**The method.** Learn more in [Clean the File with Code](https://sufyansuleman.github.io/R_analysis/sessions/research-data.html#clean-the-file-with-code) and [Dates, Text and Missing Values](https://sufyansuleman.github.io/R_analysis/sessions/dates-text-missing.html).
+:::
+
+The files in the case studies are quite tidy. Your own file is probably not. Here you clean a file with the mistakes that people really make in Excel.
+
+## 1. The Question
+
+In this made-up study, chance put 64 people in a **walking group** or a **control group**. Two people measured the resting heart rate before the study and after 12 weeks, and
+typed the numbers in Excel. We want to compare the change in the two groups.
+
+## 2. Get the Data
+
+Install one new package. `readxl` came with tidyverse, so you have it already.
+
+```{r}
+#| eval: false
+install.packages("janitor")
+```
+
+Download the file to your `data` folder. You need `mode = "wb"` for Excel files on Windows.
+
+```{r}
+#| eval: false
+download.file("https://sufyansuleman.github.io/R_research/data/messy/walking_study.xlsx",
+              "data/walking_study.xlsx", mode = "wb")
+```
+
+**Open it in Excel first** and look at it. Then close it, and don't change anything. All changes are made in R, so you can always see what you did.
+
+```{r}
+#| message: false
+#| warning: false
+library(tidyverse)
+library(readxl)
+library(janitor)
+```
+
+```{r}
+#| eval: false
+file <- "data/walking_study.xlsx"
+```
+
+```{r}
+#| include: false
+file <- "data/messy/walking_study.xlsx"
+```
+
+The first three lines are a title, a note and an empty line. Skip them, so the column names come first. Read everything as **text**, so R doesn't guess and no value is lost.
+
+```{r}
+raw <- read_excel(file, skip = 3, col_types = "text")
+
+glimpse(raw)
+```
+
+The birth dates look strange. We will fix them in a moment.
+
+## 3. Clean the Data
+
+Don't fix things one by one when you see them. Go through the same list every time.
+
+| Look for | How |
+|---|---|
+| Names that are hard to type | `clean_names()` |
+| Rows that are not people | `tail()` and `filter()` |
+| The same person twice | `distinct()` |
+| Different spellings | `count()` |
+| Text in a column of numbers | `filter()` with `str_detect()` |
+| Dates as text or numbers | `convert_to_date()` |
+| Values that are impossible | `summary()` |
+
+: {tbl-colwidths="[50,50]"}
+
+### The Names of the Columns
+
+`clean_names()` makes all names small letters with `_` between the words. Then give the long ones a shorter name.
+
+```{r}
+people <- raw %>%
+  clean_names() %>%
+  rename(before = heart_rate_before, after = heart_rate_after_12_weeks)
+
+names(people)
+```
+
+### Rows That Are Not People
+
+```{r}
+tail(people, 3)
+```
+
+Someone calculated the mean in the last row. It isn't a person, so it must go. There is also an empty row in the middle. Both have no group.
+
+```{r}
+people <- people %>%
+  filter(!is.na(group))
+
+nrow(people)
+```
+
+There should be 64 people, but there are 66 rows. Is anybody there twice?
+
+```{r}
+people %>%
+  count(person_id) %>%
+  filter(n > 1)
+```
+
+`distinct()` removes rows that are **exactly** the same.
+
+```{r}
+people <- people %>%
+  distinct()
+
+nrow(people)
+```
+
+Now there are 64. If the two rows were different, `distinct()` would keep both, and you would have to find out which one is right.
+
+### Different Spellings
+
+```{r}
+people %>%
+  count(group)
+```
+
+R sees `Control`, `control` and `Contol` as different groups. Make all letters small, and look at how the word begins.
+
+```{r}
+people <- people %>%
+  mutate(
+    group_typed = group,
+    group = case_when(
+      str_starts(str_to_lower(group), "walk") ~ "Walking",
+      str_starts(str_to_lower(group), "cont") ~ "Control"
+    )
+  )
+
+people %>%
+  count(group, group_typed)
+```
+
+Always compare the new and the old column like this. Every spelling is in the right group.
+
+### Text in a Column of Numbers
+
+Which heart rates are not just a number? `"^[0-9]+$"` means "only digits from the beginning to the end".
+
+```{r}
+people %>%
+  filter(!str_detect(before, "^[0-9]+$") | !str_detect(after, "^[0-9]+$")) %>%
+  select(person_id, before, after, comments)
+```
+
+The unit is easy. `parse_number()` takes the number out of `73 bpm`. The signs `?` and `-` mean that the value is missing.
+
+There is one more. Sort the numbers and look at the highest ones.
+
+```{r}
+people %>%
+  mutate(after_number = parse_number(after, na = c("", "NA", "?", "-"))) %>%
+  arrange(desc(after_number)) %>%
+  select(person_id, after, comments) %>%
+  head(4)
+```
+
+Nobody has a heart rate of 999. It is an old way to write "missing", and one of the comments says that the person was ill. Tell R about all three signs.
+
+```{r}
+missing_signs <- c("", "NA", "?", "-", "999")
+
+people <- people %>%
+  mutate(
+    before = parse_number(before, na = missing_signs),
+    after = parse_number(after, na = missing_signs)
+  )
+```
+
+### Dates
+
+Excel saves a date as the number of days since 1900. So `33176` is a date, but `02/09/1988` was typed as text. `convert_to_date()` from janitor can read both. `dmy` says that the text has the **d**ay first,
+then the **m**onth and the **y**ear.
+
+```{r}
+people <- people %>%
+  mutate(birth_date = convert_to_date(birth_date, character_fun = dmy))
+```
+
+Is `02/09/1988` in September or in February? The file can't tell you. Here, other dates such as `18/08/1979` can only have the day first. If you are not sure, ask the person who typed it.
+
+### Values That Are Impossible
+
+```{r}
+people %>%
+  select(birth_date, before, after) %>%
+  summary()
+```
+
+Two values can't be right. One person is born in 2062, and one has a heart rate of 560.
+
+```{r}
+people %>%
+  filter(birth_date > ymd("2026-01-01") | after > 200) %>%
+  select(person_id, birth_date, before, after)
+```
+
+It was probably 1962 and 56. But "probably" is a guess. Look at the paper form or ask. If you can't find out, make the value missing.
+
+```{r}
+people <- people %>%
+  mutate(
+    birth_date = if_else(birth_date > ymd("2026-01-01"), NA, birth_date),
+    after = if_else(after > 200, NA, after)
+  )
+```
+
+We remove the **value** and not the person. The other values of that person are fine.
+
+### Save the Clean Data
+
+Calculate the change and the age on the first day of the study, 2 March 2026.
+
+```{r}
+walking <- people %>%
+  mutate(
+    change = after - before,
+    age = as.numeric(ymd("2026-03-02") - birth_date) / 365.25
+  ) %>%
+  select(person_id, group, age, before, after, change)
+```
+
+```{r}
+#| eval: false
+write_csv(walking, "data/walking_clean.csv")
+```
+
+The Excel file is still as it was. If you find a new mistake, add a line of code and run it all again.
+
+## 4. Summarise
+
+How many people have both measurements?
+
+```{r}
+walking %>%
+  group_by(group) %>%
+  summarise(
+    people = n(),
+    with_change = sum(!is.na(change)),
+    mean_age = mean(age, na.rm = TRUE),
+    mean_before = mean(before, na.rm = TRUE),
+    mean_change = mean(change, na.rm = TRUE)
+  )
+```
+
+We can calculate the change for 57 of the 64 people. Five are missing in the walking group and two in the control group. The heart rate fell in the walking group and was almost the same in the control group.
+
+## 5. Plot
+
+```{r}
+#| label: plot-change
+#| fig-width: 5.5
+#| fig-height: 3.8
+#| fig-alt: "Change in resting heart rate for 57 people in two groups, with a line at each mean. The mean is close to 0 in the control group and about 5 beats lower in the walking group"
+walking %>%
+  filter(!is.na(change)) %>%
+  ggplot(aes(x = group, y = change)) +
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  geom_jitter(width = 0.1, height = 0, color = "#0072B2", alpha = 0.6) +
+  stat_summary(fun = mean, geom = "crossbar", width = 0.4) +
+  labs(x = "Group", y = "Change in heart rate (beats per minute)") +
+  theme_classic()
+```
+
+No point is far away from the others, so we have probably found the big mistakes.
+
+```{r}
+#| label: save-figure
+#| eval: false
+ggsave("results/walking.png", width = 5.5, height = 3.8, dpi = 300)
+```
+
+## 6. Test and Write
+
+We compare a number, the change, between two separate groups. This is a t-test, as in [Maternal Health](../case-studies/birth-weight.qmd).
+
+```{r}
+t.test(change ~ group, data = walking)
+```
+
+> The resting heart rate fell by 4.8 beats per minute in the walking group and rose by 0.8 in the control group (difference 5.6, 95% CI 2.6 to 8.6, p < 0.001, Welch's t-test, n = 27 and 30 people).
+
+A reader must also know what you did with the data. Write it in the methods.
+
+> Two people were typed twice, and we removed the copies. We set two impossible values to missing, one birth date and one heart rate. For seven of the 64 people we couldn't calculate the change, because
+> a measurement was missing or impossible, and we left them out of the test.
+
+**Be careful.** Five of the seven are from the walking group. If people stopped because walking was hard for them, the result looks better than it is. Always ask **why** a value is missing.
+
+We made this file with a computer, and we chose that walking lowers the heart rate by 5. So here we know that the cleaning gave a good answer. With real data you never know, so write down every step.
+
+## Check Your Understanding
+
+1. Why do we read all columns as text?
+`r mcq(c("It makes the file smaller", answer = "R doesn't guess, so we see every value as it was typed", "R can only calculate with text"))`
+
+2. A person has a heart rate of 560, and you can't ask anybody. What do you do?
+`r mcq(c("Change it to 56", "Remove the person from the file", answer = "Make the value missing, and write that you did it"))`
+
+3. True or false? It is best to correct the mistakes directly in the Excel file.
+`r torf(FALSE)`
+
+## Try It Yourself
+
+1.  What happens if you forget `999` and `560`? Calculate the mean of `after` in each group with these values in the data.
+2.  People with a high heart rate before the study often have a lower one the next time, also without walking. Use `lm()` to compare `after` between the groups and adjust for `before`.
+
+::: {.callout-tip collapse="true" title="Task 1, click to see solution"}
+```{r}
+raw %>%
+  clean_names() %>%
+  filter(!is.na(group)) %>%
+  distinct() %>%
+  mutate(
+    group = if_else(str_starts(str_to_lower(group), "walk"), "Walking", "Control"),
+    after = parse_number(heart_rate_after_12_weeks, na = c("", "NA", "?", "-"))
+  ) %>%
+  group_by(group) %>%
+  summarise(mean_after = mean(after, na.rm = TRUE))
+```
+
+Both means are now above 100, and the walking group looks **worse** than the control group. Three wrong numbers were enough to turn the answer around, and R gave no error.
+:::
+
+::: {.callout-tip collapse="true" title="Task 2, click to see solution"}
+```{r}
+#| message: false
+#| warning: false
+library(broom)
+
+lm(after ~ group + before, data = walking) %>%
+  tidy(conf.int = TRUE) %>%
+  filter(term == "groupWalking") %>%
+  select(term, estimate, conf.low, conf.high)
+```
+
+The heart rate is 5.9 beats lower in the walking group for people who had the same heart rate before (95% CI 2.9 to 8.9). The answer is almost the same as before. Many researchers prefer this model for trials with a measurement before and after.
+:::
+
+## Use It for Your Own Study
+
+Copy the code to a new document, and go through the table in step 3 with your own file. These things are common too.
+
+-   **Colors.** R can't see that a cell is yellow. Make a new column in a copy of the file and write what the color means.
+-   **Several sheets.** `excel_sheets(file)` shows their names. Use `sheet =` in `read_excel()`.
+-   **A comma in numbers**, such as `7,5`. Use `parse_number(x, locale = locale(decimal_mark = ","))`.
+-   **Names or ID numbers of real people.** Remove them before you share the file with anybody.
+
+Are you still collecting data? Then read the [Ten Rules for a Good Spreadsheet](https://sufyansuleman.github.io/R_analysis/sessions/research-data.html#ten-rules-for-a-good-spreadsheet), and you will have much less to clean.
+
+**Data source.** Made up for this course. The code that makes the file is in [R/make-walking-data.R](https://github.com/sufyansuleman/R_research/blob/main/R/make-walking-data.R).
+
+**What's next.** Go to [Plan Your Project](plan-your-project.qmd).

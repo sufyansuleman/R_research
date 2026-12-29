@@ -21,6 +21,7 @@ This course doesn't teach R from the beginning. If you haven't taken the first t
 | I'm not sure if I know enough | [Before You Start](programme/before-you-start.qmd), with a short self-test |
 | I have taken both courses | Choose a case study below |
 | I have my own data and a question | [Plan Your Project](programme/plan-your-project.qmd) |
+| My own Excel file is a mess | [Clean a Messy File](programme/messy-data.qmd) |
 | I want to know how many people or samples I need | [How Many Do You Need?](programme/plan-your-project.qmd#how-many-do-you-need) |
 
 ## Choose a Case Study {.unnumbered}
@@ -88,6 +89,7 @@ Follow this order. You don't need to do them all. The menu also shows the level 
 | Study the time until something happens | [Cancer research](case-studies/cancer-survival.qmd) |
 | Calculate concentrations from a standard curve | [Laboratory](case-studies/laboratory.qmd) |
 | Find genes that change in RNA sequencing | [Gene expression](case-studies/gene-expression.qmd) |
+| Clean an Excel file with mistakes | [Clean a Messy File](programme/messy-data.qmd) |
 | Look at results from a GWAS | [Genetics](case-studies/genetics.qmd) |
 
 ## Four Courses {.unnumbered}
@@ -120,6 +122,7 @@ New words are in the [Glossary](appendix/glossary.qmd). If you get an error, loo
 
 When you have done two or three case studies, it is your turn.
 
+-   [Clean a Messy File](programme/messy-data.qmd) shows you how to find and fix the mistakes in an Excel file. The data is made up, so you can practise safely.
 -   [Plan Your Project](programme/plan-your-project.qmd) helps you to write a plan, and gives you folders and a document to start from.
 -   [Your Own Case Study](programme/own-case-study.qmd) takes you through the steps, with a list to check your work. If you don't have data yet, it shows you where to find some.
 

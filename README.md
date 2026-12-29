@@ -34,8 +34,8 @@ real data and simple tidyverse code, from the question to the sentence in the pa
 - [Genetics, Genes for Cholesterol](case-studies/genetics.qmd)
 - [Gene Expression, Cells Treated with a Steroid](case-studies/gene-expression.qmd)
 
-Two more pages, [Plan Your Project](programme/plan-your-project.qmd) and
-[Your Own Case Study](programme/own-case-study.qmd), help learners do the same with their own data.
+Three more pages help learners do the same with their own data. [Clean a Messy File](programme/messy-data.qmd) is practice with a made-up
+Excel file, and then come [Plan Your Project](programme/plan-your-project.qmd) and [Your Own Case Study](programme/own-case-study.qmd).
 
 ## Running the Book Locally
 
@@ -47,6 +47,7 @@ Two more pages, [Plan Your Project](programme/plan-your-project.qmd) and
      "here", "tidyverse", "usethis", "webexercises", "knitr",
      "rmarkdown", "broom", "haven", "gtsummary", "survey",
      "survival", "medicaldata", "gapminder", "vegan", "lme4",
+     "readxl", "janitor",
      "BiocManager"
    ))
    BiocManager::install("DESeq2")
@@ -78,6 +79,7 @@ The license below covers the text and the code of the course. The data has its o
 | `data/airway/` | Himes and others (2014), from the Bioconductor package `airway` | LGPL |
 | `data/gwas/` | Sakaue and others (2021), [GWAS Catalog GCST90018961](https://www.ebi.ac.uk/gwas/studies/GCST90018961) | CC0 |
 | `data/tb/` | [WHO tuberculosis burden estimates](https://extranet.who.int/tme/generateCSV.asp?ds=estimates), downloaded 28 December 2026, not changed | [WHO terms](https://www.who.int/about/policies/publishing/data-policy/terms-and-conditions), credit WHO and the reporting countries |
+| `data/messy/` | Made up for this course by `R/make-walking-data.R` | Same as the course |
 
 ## License
 
