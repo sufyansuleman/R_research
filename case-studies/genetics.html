@@ -201,6 +201,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../case-studies/birth-weight.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Maternal Health (Easy)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../case-studies/global-health.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Global Health (Easy)</span></a>
   </div>
@@ -357,6 +363,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#find-the-important-snps" id="toc-find-the-important-snps" class="nav-link" data-scroll-target="#find-the-important-snps">4. Find the Important SNPs</a></li>
   <li><a href="#make-a-manhattan-plot" id="toc-make-a-manhattan-plot" class="nav-link" data-scroll-target="#make-a-manhattan-plot">5. Make a Manhattan Plot</a></li>
   <li><a href="#understand-and-write" id="toc-understand-and-write" class="nav-link" data-scroll-target="#understand-and-write">6. Understand and Write</a></li>
+  <li><a href="#check-your-understanding" id="toc-check-your-understanding" class="nav-link" data-scroll-target="#check-your-understanding">Check Your Understanding</a></li>
   <li><a href="#try-it-yourself" id="toc-try-it-yourself" class="nav-link" data-scroll-target="#try-it-yourself">Try It Yourself</a></li>
   <li><a href="#use-it-for-your-own-study" id="toc-use-it-for-your-own-study" class="nav-link" data-scroll-target="#use-it-for-your-own-study">Use It for Your Own Study</a></li>
   </ul>
@@ -648,6 +655,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Each copy of the T allele of rs11591147 in <em>PCSK9</em> was associated with 0.35 standard deviations lower LDL cholesterol (95% CI 0.33 to 0.37, n = 416 487 people).</p>
 </blockquote>
 <p><strong>Be careful.</strong> The gene closest to a SNP is not always the gene that matters. It must be tested in other ways. The people in this study were from the UK and Japan, and the results may be different in other populations.</p>
+</section>
+<section id="check-your-understanding" class="level2">
+<h2 class="anchored" data-anchor-id="check-your-understanding">Check Your Understanding</h2>
+<ol type="1">
+<li><p>Why is the limit 5 × 10⁻⁸ and not 0.05? <select class="webex-select"><option value="blank"></option><option value="answer">We test millions of SNPs</option><option value="">The study has few people</option><option value="">R can’t store smaller numbers</option></select></p></li>
+<li><p>Why do we sort by <code>log_p</code> and not by <code>p</code>? <select class="webex-select"><option value="blank"></option><option value="">log_p is easier to write</option><option value="">p has many missing values</option><option value="answer">The smallest p-values are too close to 0 for R</option></select></p></li>
+<li><p>True or false? The gene closest to the strongest SNP is always the gene that matters. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p></li>
+</ol>
 </section>
 <section id="try-it-yourself" class="level2">
 <h2 class="anchored" data-anchor-id="try-it-yourself">Try It Yourself</h2>

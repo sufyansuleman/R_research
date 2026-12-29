@@ -4,7 +4,7 @@
     "href": "index.html",
     "title": "Research with R",
     "section": "",
-    "text": "Course Overview\nHow do people in your field use R? Here are 12 small projects with real data. Each one goes from the question to the sentence you write in your paper. The code is short and simple, so you can copy it and use it for your own data.\nStart here Go to an easy case study",
+    "text": "Course Overview\nHow do people in your field use R? Here are 13 small projects with real data. Each one goes from the question to the sentence you write in your paper. The code is short and simple, so you can copy it and use it for your own data.\nStart here Go to an easy case study",
     "crumbs": [
       "Course Overview"
     ]
@@ -24,7 +24,7 @@
     "href": "index.html#choose-a-case-study",
     "title": "Research with R",
     "section": "Choose a Case Study",
-    "text": "Choose a Case Study\nYou can do them in any order. Choose one that is close to your field, or one with a method you need. If you are not sure, begin with an easy one, such as the clinical trial.\n\nNot Sure Where to Begin?\nFollow this order. You don’t need to do them all. The menu also shows the level of each case study.\n\n\n\n\n\n\n\n\nStep\nLevel\nCase studies\n\n\n\n\n1\nEasy. One table and one method\nClinical trial, infectious disease, global health, environmental health, plant science, neuroscience\n\n\n2\nMedium. More steps, or a method that may be new to you\nEcology, laboratory, cancer research, genetics\n\n\n3\nHard. Several files and many steps\nGene expression, epidemiology\n\n\n\n\n\nHealth and Medicine\n\n\n\n\n\n\n\n\n\n\nField\nQuestion\nWhat you practise\nLevel\nTime\n\n\n\n\nClinical trial\nDid streptomycin help patients with tuberculosis?\nCompare two groups with a yes or no result\nEasy\n30 min\n\n\nGlobal health\nDo people live longer in richer countries?\nLog scale, linear regression and confounding\nEasy\n30 min\n\n\nInfectious disease\nAre there fewer new cases of tuberculosis in the world?\nRates, countries and changes over time\nEasy\n30 min\n\n\nCancer research\nDo patients live longer with medicine after the operation?\nKaplan-Meier curves and Cox regression\nMedium\n45 min\n\n\nEpidemiology\nDo adults with obesity have diabetes more often?\nJoin files, make a Table 1, logistic regression, survey weights\nHard\n90 min\n\n\n\n\n\nEnvironment and Plants\n\n\n\n\n\n\n\n\n\n\nField\nQuestion\nWhat you practise\nLevel\nTime\n\n\n\n\nEnvironmental health\nIs there more ozone in the air on hot days?\nMissing values and adjustment\nEasy\n30 min\n\n\nPlant science\nWhich fertiliser gives a higher yield of peas?\nExperiments with blocks\nEasy\n30 min\n\n\nEcology\nDoes the use of a field change how many plant species grow there?\nSpecies counts and ANOVA\nMedium\n45 min\n\n\n\n\n\nLaboratory, Brain and Genes\n\n\n\n\n\n\n\n\n\n\nField\nQuestion\nWhat you practise\nLevel\nTime\n\n\n\n\nNeuroscience\nDo people react more slowly when they sleep too little?\nSeveral measurements of the same person\nEasy\n30 min\n\n\nLaboratory\nHow much protein is in my samples?\nFit a curve and check an assay\nMedium\n45 min\n\n\nGenetics\nWhere in the genome are the genes that affect cholesterol?\nResults from a GWAS and a Manhattan plot\nMedium\n45 min\n\n\nGene expression\nWhich genes change when lung cells are treated with a steroid?\nRNA sequencing with DESeq2, PCA and volcano plot\nHard\n45 min",
+    "text": "Choose a Case Study\nYou can do them in any order. Choose one that is close to your field, or one with a method you need. If you are not sure, begin with an easy one, such as the clinical trial.\n\nNot Sure Where to Begin?\nFollow this order. You don’t need to do them all. The menu also shows the level of each case study.\n\n\n\n\n\n\n\n\nStep\nLevel\nCase studies\n\n\n\n\n1\nEasy. One table and one method\nClinical trial, maternal health, infectious disease, global health, environmental health, plant science, neuroscience\n\n\n2\nMedium. More steps, or a method that may be new to you\nEcology, laboratory, cancer research, genetics\n\n\n3\nHard. Several files and many steps\nGene expression, epidemiology\n\n\n\n\n\nHealth and Medicine\n\n\n\n\n\n\n\n\n\n\nField\nQuestion\nWhat you practise\nLevel\nTime\n\n\n\n\nClinical trial\nDid streptomycin help patients with tuberculosis?\nCompare two groups with a yes or no result\nEasy\n30 min\n\n\nMaternal health\nDo babies weigh less when the mother smokes?\nCompare a number between two groups with a t-test\nEasy\n30 min\n\n\nGlobal health\nDo people live longer in richer countries?\nLog scale, linear regression and confounding\nEasy\n30 min\n\n\nInfectious disease\nAre there fewer new cases of tuberculosis in the world?\nRates, countries and changes over time\nEasy\n30 min\n\n\nCancer research\nDo patients live longer with medicine after the operation?\nKaplan-Meier curves and Cox regression\nMedium\n45 min\n\n\nEpidemiology\nDo adults with obesity have diabetes more often?\nJoin files, make a Table 1, logistic regression, survey weights\nHard\n90 min\n\n\n\n\n\nEnvironment and Plants\n\n\n\n\n\n\n\n\n\n\nField\nQuestion\nWhat you practise\nLevel\nTime\n\n\n\n\nEnvironmental health\nIs there more ozone in the air on hot days?\nMissing values and adjustment\nEasy\n30 min\n\n\nPlant science\nWhich fertiliser gives a higher yield of peas?\nExperiments with blocks\nEasy\n30 min\n\n\nEcology\nDoes the use of a field change how many plant species grow there?\nSpecies counts and ANOVA\nMedium\n45 min\n\n\n\n\n\nLaboratory, Brain and Genes\n\n\n\n\n\n\n\n\n\n\nField\nQuestion\nWhat you practise\nLevel\nTime\n\n\n\n\nNeuroscience\nDo people react more slowly when they sleep too little?\nSeveral measurements of the same person\nEasy\n30 min\n\n\nLaboratory\nHow much protein is in my samples?\nFit a curve and check an assay\nMedium\n45 min\n\n\nGenetics\nWhere in the genome are the genes that affect cholesterol?\nResults from a GWAS and a Manhattan plot\nMedium\n45 min\n\n\nGene expression\nWhich genes change when lung cells are treated with a steroid?\nRNA sequencing with DESeq2, PCA and volcano plot\nHard\n45 min",
     "crumbs": [
       "Course Overview"
     ]
@@ -34,7 +34,7 @@
     "href": "index.html#find-a-method",
     "title": "Research with R",
     "section": "Find a Method",
-    "text": "Find a Method\n\n\n\nI want to\nLook at\n\n\n\n\nCompare two groups with a yes or no result\nClinical trial\n\n\nCompare three or more groups\nEcology\n\n\nAnalyse an experiment with blocks or batches\nPlant science\n\n\nCompare the same people or animals over time\nNeuroscience\n\n\nStudy how a number changes with another number\nGlobal health and environmental health\n\n\nAdjust for age, sex or other variables\nEpidemiology\n\n\nStudy the time until something happens\nCancer research\n\n\nCalculate concentrations from a standard curve\nLaboratory\n\n\nFind genes that change in RNA sequencing\nGene expression\n\n\nLook at results from a GWAS\nGenetics",
+    "text": "Find a Method\n\n\n\nI want to\nLook at\n\n\n\n\nCompare two groups with a yes or no result\nClinical trial\n\n\nCompare a number between two groups\nMaternal health\n\n\nCompare three or more groups\nEcology\n\n\nAnalyse an experiment with blocks or batches\nPlant science\n\n\nCompare the same people or animals over time\nNeuroscience\n\n\nStudy how a number changes with another number\nGlobal health and environmental health\n\n\nAdjust for age, sex or other variables\nEpidemiology\n\n\nStudy the time until something happens\nCancer research\n\n\nCalculate concentrations from a standard curve\nLaboratory\n\n\nFind genes that change in RNA sequencing\nGene expression\n\n\nLook at results from a GWAS\nGenetics",
     "crumbs": [
       "Course Overview"
     ]
@@ -54,7 +54,7 @@
     "href": "index.html#what-a-case-study-looks-like",
     "title": "Research with R",
     "section": "What a Case Study Looks Like",
-    "text": "What a Case Study Looks Like\n\nThe question. What we want to know, and why.\nThe data. Where it comes from, and code to read it.\nThe analysis. Clean, summarise, plot and test.\nThe result. A sentence for a paper.\nBe careful. What the study can’t tell you.\nTry It Yourself. Small tasks with a solution that you can open.\nUse It for Your Own Study. What to change when you use your own data.\n\nNew words are in the Glossary. If you get an error, look in Troubleshooting & FAQ.",
+    "text": "What a Case Study Looks Like\n\nThe question. What we want to know, and why.\nThe data. Where it comes from, and code to read it.\nThe analysis. Clean, summarise, plot and test.\nThe result. A sentence for a paper.\nBe careful. What the study can’t tell you.\nCheck Your Understanding. Three questions that give you the answer at once.\nTry It Yourself. Small tasks with a solution that you can open.\nUse It for Your Own Study. What to change when you use your own data.\n\nNew words are in the Glossary. If you get an error, look in Troubleshooting & FAQ.",
     "crumbs": [
       "Course Overview"
     ]
@@ -201,6 +201,17 @@
     ]
   },
   {
+    "objectID": "case-studies/clinical-trial.html#check-your-understanding",
+    "href": "case-studies/clinical-trial.html#check-your-understanding",
+    "title": "Clinical Trial, Streptomycin for Tuberculosis",
+    "section": "Check Your Understanding",
+    "text": "Check Your Understanding\n\nWhy can we say that streptomycin caused the difference? The p-value was below 0.001Chance decided who got the treatmentThe two groups had almost the same size\nAmong which patients did we see a difference? Those in fair or poor condition at the startThose in good condition at the startAll the patients\nTrue or false? The 95% confidence interval for the difference in improvement contains 0. TRUEFALSE",
+    "crumbs": [
+      "Health and Medicine",
+      "Clinical Trial (Easy)"
+    ]
+  },
+  {
     "objectID": "case-studies/clinical-trial.html#try-it-yourself",
     "href": "case-studies/clinical-trial.html#try-it-yourself",
     "title": "Clinical Trial, Streptomycin for Tuberculosis",
@@ -220,6 +231,105 @@
     "crumbs": [
       "Health and Medicine",
       "Clinical Trial (Easy)"
+    ]
+  },
+  {
+    "objectID": "case-studies/birth-weight.html",
+    "href": "case-studies/birth-weight.html",
+    "title": "Maternal Health, Birth Weight and Smoking",
+    "section": "",
+    "text": "1. The Question\nSmall babies have a higher risk of health problems. We want to know if babies weigh less when the mother smokes during pregnancy.\nWe compare one number, the birth weight, between two separate groups of mothers. This is one of the most common questions in research.",
+    "crumbs": [
+      "Health and Medicine",
+      "Maternal Health (Easy)"
+    ]
+  },
+  {
+    "objectID": "case-studies/birth-weight.html#get-the-data",
+    "href": "case-studies/birth-weight.html#get-the-data",
+    "title": "Maternal Health, Birth Weight and Smoking",
+    "section": "2. Get the Data",
+    "text": "2. Get the Data\nbirthwt is in the package MASS, which comes with R.\n\nlibrary(tidyverse)\nlibrary(broom)\n\nbirths &lt;- MASS::birthwt\n\nglimpse(births)\n\nRows: 189\nColumns: 10\n$ low   &lt;int&gt; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0…\n$ age   &lt;int&gt; 19, 33, 20, 21, 18, 21, 22, 17, 29, 26, 19, 19, 22, 30, 18, 18, …\n$ lwt   &lt;int&gt; 182, 155, 105, 108, 107, 124, 118, 103, 123, 113, 95, 150, 95, 1…\n$ race  &lt;int&gt; 2, 3, 1, 1, 1, 3, 1, 3, 1, 1, 3, 3, 3, 3, 1, 1, 2, 1, 3, 1, 3, 1…\n$ smoke &lt;int&gt; 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 0, 1, 0, 0…\n$ ptl   &lt;int&gt; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0…\n$ ht    &lt;int&gt; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0…\n$ ui    &lt;int&gt; 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1…\n$ ftv   &lt;int&gt; 0, 3, 1, 2, 0, 0, 1, 1, 1, 0, 0, 1, 0, 2, 0, 0, 0, 3, 0, 1, 2, 3…\n$ bwt   &lt;int&gt; 2523, 2551, 2557, 2594, 2600, 2622, 2637, 2637, 2663, 2665, 2722…\n\n\nMASS::birthwt takes the data without loading the package. MASS also has a function called select(), and it would hide the one from tidyverse.\nEach row is one birth. We need these columns.\n\n\n\nColumn\nMeaning\n\n\n\n\nbwt\nBirth weight, in grams\n\n\nsmoke\n1 if the mother smoked during pregnancy, 0 if not\n\n\nrace\n1 white, 2 black, 3 other, as written in the study",
+    "crumbs": [
+      "Health and Medicine",
+      "Maternal Health (Easy)"
+    ]
+  },
+  {
+    "objectID": "case-studies/birth-weight.html#clean-the-data",
+    "href": "case-studies/birth-weight.html#clean-the-data",
+    "title": "Maternal Health, Birth Weight and Smoking",
+    "section": "3. Clean the Data",
+    "text": "3. Clean the Data\nChange the numbers to clear words and keep the columns we need.\n\nbabies &lt;- births %&gt;%\n  mutate(\n    smoking = if_else(smoke == 1, \"Smoker\", \"Non-smoker\"),\n    race = case_when(\n      race == 1 ~ \"White\",\n      race == 2 ~ \"Black\",\n      race == 3 ~ \"Other\"\n    )\n  ) %&gt;%\n  select(smoking, race, weight = bwt)\n\nhead(babies)\n\n      smoking  race weight\n85 Non-smoker Black   2523\n86 Non-smoker Other   2551\n87     Smoker White   2557\n88     Smoker White   2594\n89     Smoker White   2600\n91 Non-smoker Other   2622\n\n\nCheck for missing values, and look at the lowest and the highest weight.\n\nbabies %&gt;%\n  summarise(\n    missing = sum(is.na(weight)),\n    lowest = min(weight),\n    highest = max(weight)\n  )\n\n  missing lowest highest\n1       0    709    4990\n\n\nNothing is missing, and a weight from 709 to 4990 g is possible for a baby.",
+    "crumbs": [
+      "Health and Medicine",
+      "Maternal Health (Easy)"
+    ]
+  },
+  {
+    "objectID": "case-studies/birth-weight.html#summarise",
+    "href": "case-studies/birth-weight.html#summarise",
+    "title": "Maternal Health, Birth Weight and Smoking",
+    "section": "4. Summarise",
+    "text": "4. Summarise\n\nbabies %&gt;%\n  group_by(smoking) %&gt;%\n  summarise(babies = n(), mean_weight = mean(weight), sd = sd(weight))\n\n# A tibble: 2 × 4\n  smoking    babies mean_weight    sd\n  &lt;chr&gt;       &lt;int&gt;       &lt;dbl&gt; &lt;dbl&gt;\n1 Non-smoker    115       3056.  753.\n2 Smoker         74       2772.  660.\n\n\nThe mean is 3056 g for non-smokers and 2772 g for smokers. The groups don’t have the same size, and that is fine.",
+    "crumbs": [
+      "Health and Medicine",
+      "Maternal Health (Easy)"
+    ]
+  },
+  {
+    "objectID": "case-studies/birth-weight.html#plot",
+    "href": "case-studies/birth-weight.html#plot",
+    "title": "Maternal Health, Birth Weight and Smoking",
+    "section": "5. Plot",
+    "text": "5. Plot\n\nggplot(babies, aes(x = smoking, y = weight)) +\n  geom_jitter(width = 0.1, height = 0, color = \"#0072B2\", alpha = 0.6) +\n  stat_summary(fun = mean, geom = \"crossbar\", width = 0.4) +\n  labs(x = \"Mother\", y = \"Birth weight (g)\") +\n  theme_classic()\n\n\n\n\n\n\n\n\nThe mean is lower for smokers, but the groups overlap a lot. Some smokers have large babies, and some non-smokers have small ones. So the result is about the mean and not about each baby.\nSave the figure in your results folder. ggsave() takes the last plot you made.\n\nggsave(\"results/birth_weight.png\", width = 5.5, height = 3.8, dpi = 300)",
+    "crumbs": [
+      "Health and Medicine",
+      "Maternal Health (Easy)"
+    ]
+  },
+  {
+    "objectID": "case-studies/birth-weight.html#test-and-write",
+    "href": "case-studies/birth-weight.html#test-and-write",
+    "title": "Maternal Health, Birth Weight and Smoking",
+    "section": "6. Test and Write",
+    "text": "6. Test and Write\nWe compare the means of two separate groups, so we use a t-test. Write the number first, then ~ and the group.\n\nt.test(weight ~ smoking, data = babies)\n\n\n    Welch Two Sample t-test\n\ndata:  weight by smoking\nt = 2.7299, df = 170.1, p-value = 0.007003\nalternative hypothesis: true difference in means between group Non-smoker and group Smoker is not equal to 0\n95 percent confidence interval:\n  78.57486 488.97860\nsample estimates:\nmean in group Non-smoker     mean in group Smoker \n                3055.696                 2771.919 \n\n\nR uses Welch’s t-test, which also works when the groups have different sizes or a different spread. Look at three things.\n\nThe means are in the last line. The difference is 3056 - 2772 = 284 g.\nThe confidence interval goes from 79 to 489 g. It doesn’t contain 0.\nThe p-value is 0.007.\n\nR takes the first group minus the second, in alphabetical order. The interval is above 0, so the non-smokers have the heavier babies.\n\nBabies of mothers who smoked weighed 284 g less than babies of mothers who didn’t smoke (mean 2772 g and 3056 g, 95% CI of the difference 79 to 489 g, p = 0.007, Welch’s t-test, n = 74 and 115 babies).\n\nBe careful. Chance didn’t decide who smoked, so the two groups can be different in other ways too. This study alone can’t show that smoking is the cause. We believe it is, because many larger studies have found the same. Also, 31% of these babies weighed less than 2500 g. In the whole country it was about 7%. So these babies are not typical, and you can’t use the means for all births.",
+    "crumbs": [
+      "Health and Medicine",
+      "Maternal Health (Easy)"
+    ]
+  },
+  {
+    "objectID": "case-studies/birth-weight.html#check-your-understanding",
+    "href": "case-studies/birth-weight.html#check-your-understanding",
+    "title": "Maternal Health, Birth Weight and Smoking",
+    "section": "Check Your Understanding",
+    "text": "Check Your Understanding\n\nWhy don’t we use a paired t-test here? The groups are too largeEach baby is in only one of the groupsBirth weight is not a number\nThe 95% confidence interval is 79 to 489 g. What does it tell you? The true difference may be small or large, but probably not 095% of the babies weigh from 79 to 489 gThe difference is certainly 284 g\nTrue or false? Every baby of a smoker weighs less than every baby of a non-smoker. TRUEFALSE",
+    "crumbs": [
+      "Health and Medicine",
+      "Maternal Health (Easy)"
+    ]
+  },
+  {
+    "objectID": "case-studies/birth-weight.html#try-it-yourself",
+    "href": "case-studies/birth-weight.html#try-it-yourself",
+    "title": "Maternal Health, Birth Weight and Smoking",
+    "section": "Try It Yourself",
+    "text": "Try It Yourself\n\nA birth weight below 2500 g is called low birth weight. What percentage of the babies has it in each group? Test the difference, as in the clinical trial.\nUse lm() to adjust for race. What happens to the difference between smokers and non-smokers?\n\n\n\n\n\n\n\nTipTask 1, click to see solution\n\n\n\n\n\n\nbabies %&gt;%\n  group_by(smoking) %&gt;%\n  summarise(babies = n(), low = sum(weight &lt; 2500), percent = 100 * mean(weight &lt; 2500))\n\n# A tibble: 2 × 4\n  smoking    babies   low percent\n  &lt;chr&gt;       &lt;int&gt; &lt;int&gt;   &lt;dbl&gt;\n1 Non-smoker    115    29    25.2\n2 Smoker         74    30    40.5\n\nprop.test(x = c(30, 29), n = c(74, 115))\n\n\n    2-sample test for equality of proportions with continuity correction\n\ndata:  c(30, 29) out of c(74, 115)\nX-squared = 4.2359, df = 1, p-value = 0.03958\nalternative hypothesis: two.sided\n95 percent confidence interval:\n 0.004967192 0.301495793\nsample estimates:\n   prop 1    prop 2 \n0.4054054 0.2521739 \n\n\nOf the babies of smokers 41% had a low birth weight, and of the others 25%. The difference is 15 percentage points (95% CI 0.5 to 30).\n\n\n\n\n\n\n\n\n\nTipTask 2, click to see solution\n\n\n\n\n\n\nlm(weight ~ smoking + race, data = babies) %&gt;%\n  tidy(conf.int = TRUE) %&gt;%\n  filter(term == \"smokingSmoker\") %&gt;%\n  select(term, estimate, conf.low, conf.high)\n\n# A tibble: 1 × 4\n  term          estimate conf.low conf.high\n  &lt;chr&gt;            &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;\n1 smokingSmoker    -429.    -644.     -214.\n\nbabies %&gt;%\n  group_by(race) %&gt;%\n  summarise(mothers = n(), smokers_percent = 100 * mean(smoking == \"Smoker\"), mean_weight = mean(weight))\n\n# A tibble: 3 × 4\n  race  mothers smokers_percent mean_weight\n  &lt;chr&gt;   &lt;int&gt;           &lt;dbl&gt;       &lt;dbl&gt;\n1 Black      26            38.5       2720.\n2 Other      67            17.9       2805.\n3 White      96            54.2       3103.\n\n\nThe difference grows from 284 g to 429 g (95% CI 214 to 644). White mothers smoked most often, but they also had the heaviest babies on average. This hid a part of the difference. It is confounding. In a study like this, race often stands for differences in living conditions and health care.",
+    "crumbs": [
+      "Health and Medicine",
+      "Maternal Health (Easy)"
+    ]
+  },
+  {
+    "objectID": "case-studies/birth-weight.html#use-it-for-your-own-study",
+    "href": "case-studies/birth-weight.html#use-it-for-your-own-study",
+    "title": "Maternal Health, Birth Weight and Smoking",
+    "section": "Use It for Your Own Study",
+    "text": "Use It for Your Own Study\nUse the same code for any number in two separate groups, such as blood pressure in patients and controls, or the length of plants with and without a treatment. You need one row for each person, animal or plant.\n\nThe same people measured twice? Use a paired test, as in the neuroscience case study.\nThree or more groups? Look at ecology.\nA few very extreme values? See Tests Based on Ranks.\n\nData source. birthwt in the R package MASS, collected at Baystate Medical Center in Springfield, Massachusetts, in 1986. Published in Hosmer and Lemeshow (1989), Applied Logistic Regression.",
+    "crumbs": [
+      "Health and Medicine",
+      "Maternal Health (Easy)"
     ]
   },
   {
@@ -283,6 +393,17 @@
     "title": "Global Health, Income and Life Expectancy",
     "section": "6. Test and Write",
     "text": "6. Test and Write\nUse log2() in the model. Then the slope tells you what happens when the income is twice as high.\n\nmodel &lt;- lm(life ~ log2(income), data = latest)\n\ntidy(model, conf.int = TRUE) %&gt;%\n  select(term, estimate, conf.low, conf.high)\n\n# A tibble: 2 × 4\n  term         estimate conf.low conf.high\n  &lt;chr&gt;           &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;\n1 (Intercept)      4.95    -2.68     12.6 \n2 log2(income)     4.99     4.39      5.60\n\nglance(model)$r.squared\n\n[1] 0.654449\n\n\n\nIn 2007, life expectancy was 5.0 years higher for each doubling of the income per person (95% CI 4.4 to 5.6, linear regression, n = 142 countries). Income explained 65% of the variation between countries.\n\nBe careful. This is about countries, not about persons. We can’t say that a person who earns twice as much lives 5 years longer. This mistake is called the ecological fallacy. Richer countries also have better schools, clean water and more doctors, so income may not be the direct reason.",
+    "crumbs": [
+      "Health and Medicine",
+      "Global Health (Easy)"
+    ]
+  },
+  {
+    "objectID": "case-studies/global-health.html#check-your-understanding",
+    "href": "case-studies/global-health.html#check-your-understanding",
+    "title": "Global Health, Income and Life Expectancy",
+    "section": "Check Your Understanding",
+    "text": "Check Your Understanding\n\nThe slope for log2(income) is 5.0. What does it mean? Life expectancy is 5 years higher when the income is 5 dollars higherLife expectancy is 5% higher in rich countriesLife expectancy is 5 years higher when the income is twice as high\nWhy do we use a log scale for income? 1000 dollars more matters much more in a poor country than in a rich oneSome incomes are below 0It removes the missing values\nTrue or false? The result shows that a person who earns twice as much lives 5 years longer. TRUEFALSE",
     "crumbs": [
       "Health and Medicine",
       "Global Health (Easy)"
@@ -371,6 +492,17 @@
     "title": "Infectious Disease, Tuberculosis in the World",
     "section": "6. Compare and Write",
     "text": "6. Compare and Write\nHow much did the rate change from 2000 to 2024? Put the two years next to each other with pivot_wider().\n\nchange &lt;- four_countries %&gt;%\n  filter(year %in% c(2000, 2024)) %&gt;%\n  select(country, year, rate) %&gt;%\n  pivot_wider(names_from = year, values_from = rate, names_prefix = \"rate_\") %&gt;%\n  mutate(change_percent = 100 * (rate_2024 - rate_2000) / rate_2000)\n\nchange\n\n# A tibble: 4 × 4\n  country      rate_2000 rate_2024 change_percent\n  &lt;chr&gt;            &lt;dbl&gt;     &lt;dbl&gt;          &lt;dbl&gt;\n1 Ethiopia           489       141         -71.2 \n2 India              322       187         -41.9 \n3 Indonesia          370       382           3.24\n4 South Africa       762       389         -49.0 \n\n\nWhy is there no test here? We have all the countries and not a sample of them. The numbers are not exact, but the WHO has already calculated the uncertainty. So we give their interval and not a p-value.\n\nThe estimated rate of new tuberculosis cases in the world fell from 189 per 100 000 people in 2000 to 130 in 2024. North Korea is not included because it has no estimate. In South Africa the rate was 762 per 100 000 people in 2000 (95% interval 416 to 1210), 1230 in 2010 (622 to 2050) and 389 in 2024 (242 to 571).\n\nBe careful. This shows what happened and not why. Treatment of HIV became common in South Africa in the same years, and HIV makes people get tuberculosis more easily. But you need another study to show that this is the reason.",
+    "crumbs": [
+      "Health and Medicine",
+      "Infectious Disease (Easy)"
+    ]
+  },
+  {
+    "objectID": "case-studies/tuberculosis.html#check-your-understanding",
+    "href": "case-studies/tuberculosis.html#check-your-understanding",
+    "title": "Infectious Disease, Tuberculosis in the World",
+    "section": "Check Your Understanding",
+    "text": "Check Your Understanding\n\nWhy do we compare countries with rates and not with the number of cases? The number of cases is not knownThe countries have different numbers of peopleRates are always higher\nHow do you calculate the rate for the whole world? Take the mean of all the country ratesTake the rate of the largest countryAdd up the cases and the people, and then divide\nTrue or false? From 2000 to 2024 the number of cases fell as much in percent as the rate. TRUEFALSE",
     "crumbs": [
       "Health and Medicine",
       "Infectious Disease (Easy)"
@@ -470,6 +602,17 @@
     "title": "Cancer Research, Survival after Treatment",
     "section": "6. Test and Write",
     "text": "6. Test and Write\nCox regression compares the risk of dying between the groups. It gives a hazard ratio.\n\n\n\nHazard ratio\nMeaning\n\n\n\n\n1\nThe same risk at any time\n\n\nBelow 1\nLower risk than the reference group\n\n\nAbove 1\nHigher risk than the reference group\n\n\n\nThe first level of the factor is the reference, here “No medicine”.\n\nmodel &lt;- coxph(Surv(years, status) ~ treatment, data = patients)\n\ntidy(model, exponentiate = TRUE, conf.int = TRUE) %&gt;%\n  select(term, estimate, conf.low, conf.high, p.value)\n\n# A tibble: 2 × 5\n  term                       estimate conf.low conf.high p.value\n  &lt;chr&gt;                         &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;\n1 treatmentLevamisole           0.974    0.784     1.21  0.809  \n2 treatmentLevamisole + 5-FU    0.690    0.546     0.870 0.00175\n\n\nWith both medicines the hazard ratio is 0.69. At any time, the risk of dying was 31% lower than without medicine.\nThe model expects this ratio to be about the same during the whole study. Check it with cox.zph(). A small p-value is a warning.\n\ncox.zph(model)\n\n          chisq df    p\ntreatment  1.48  2 0.48\nGLOBAL     1.48  2 0.48\n\n\nThe p-value is 0.48, so there is no sign of a problem.\n\nPatients who got levamisole and 5-FU after the operation had a lower risk of dying than patients without medicine (hazard ratio 0.69, 95% CI 0.55 to 0.87, p = 0.002, n = 929 patients in three groups, 452 deaths). After 5 years 63% were alive with both medicines and 53% without. We found no clear effect of levamisole alone (hazard ratio 0.97, 95% CI 0.78 to 1.21).\n\nBe careful. Patients in a trial are often younger and healthier than other patients, so the effect may be different in a normal hospital. The trial is also old, and there are newer treatments now.",
+    "crumbs": [
+      "Health and Medicine",
+      "Cancer Research (Medium)"
+    ]
+  },
+  {
+    "objectID": "case-studies/cancer-survival.html#check-your-understanding",
+    "href": "case-studies/cancer-survival.html#check-your-understanding",
+    "title": "Cancer Research, Survival after Treatment",
+    "section": "Check Your Understanding",
+    "text": "Check Your Understanding\n\nA patient was still alive when the study ended. What do we know? The patient lived at least until thenThe patient was curedNothing, so we leave the patient out\nWhat does a hazard ratio of 0.69 mean here? 31% of the patients diedPatients lived 31% longerAt any time, the risk of dying was 31% lower\nTrue or false? In the colon data, each patient has only one row. TRUEFALSE",
     "crumbs": [
       "Health and Medicine",
       "Cancer Research (Medium)"
@@ -630,6 +773,17 @@
     ]
   },
   {
+    "objectID": "case-studies/epidemiology.html#check-your-understanding",
+    "href": "case-studies/epidemiology.html#check-your-understanding",
+    "title": "Epidemiology, Obesity and Diabetes",
+    "section": "Check Your Understanding",
+    "text": "Check Your Understanding\n\nWhy don’t we adjust for blood pressure? It has nothing to do with diabetesIt can be a result of obesityNHANES doesn’t measure it\nWhat does an odds ratio of 3.8 mean? The odds of diabetes are 3.8 times as high3.8 times as many people have diabetes3.8% more people have diabetes\nWhy do we use survey weights to describe adults in the USA? To make the confidence interval narrowerTo replace missing valuesSome groups were invited more often than others",
+    "crumbs": [
+      "Health and Medicine",
+      "Epidemiology (Hard)"
+    ]
+  },
+  {
     "objectID": "case-studies/epidemiology.html#try-it-yourself",
     "href": "case-studies/epidemiology.html#try-it-yourself",
     "title": "Epidemiology, Obesity and Diabetes",
@@ -718,6 +872,17 @@
     ]
   },
   {
+    "objectID": "case-studies/environment.html#check-your-understanding",
+    "href": "case-studies/environment.html#check-your-understanding",
+    "title": "Environmental Health, Ozone on Hot Days",
+    "section": "Check Your Understanding",
+    "text": "Check Your Understanding\n\nWhy do we know so little about June? Ozone is missing on 21 of the 30 daysThere was no ozone in JuneJune was too cold\nThe model uses log2(ozone). What does 2^estimate tell you? How many ppb higher the ozone is for each degreeHow many times higher the ozone is for each degreeThe temperature where the ozone is twice as high\nTrue or false? TRUE ~ at the end of case_when() means “all the others”. TRUEFALSE",
+    "crumbs": [
+      "Environment and Plants",
+      "Environmental Health (Easy)"
+    ]
+  },
+  {
     "objectID": "case-studies/environment.html#try-it-yourself",
     "href": "case-studies/environment.html#try-it-yourself",
     "title": "Environmental Health, Ozone on Hot Days",
@@ -800,6 +965,17 @@
     "title": "Plant Science, Fertiliser in a Field Trial",
     "section": "6. Test and Write",
     "text": "6. Test and Write\nPut all three in one model, together with the block.\n\nmodel &lt;- lm(yield_kg ~ nitrogen + phosphate + potassium + block, data = peas)\n\ntidy(model, conf.int = TRUE) %&gt;%\n  filter(!str_detect(term, \"block\"), term != \"(Intercept)\") %&gt;%\n  select(term, estimate, conf.low, conf.high, p.value)\n\n# A tibble: 3 × 5\n  term         estimate conf.low conf.high p.value\n  &lt;chr&gt;           &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;\n1 nitrogenYes     2.55     0.968     4.13  0.00366\n2 phosphateYes   -0.537   -2.12      1.04  0.480  \n3 potassiumYes   -1.81    -3.39     -0.227 0.0277 \n\n\n!str_detect(term, \"block\") removes the rows about the blocks. We need the blocks in the model, but we don’t study them.\n\nNitrogen increased the yield by 2.5 kg per plot (95% CI 1.0 to 4.1, p = 0.004, linear model with block, n = 24 plots). Potassium decreased it by 1.8 kg (95% CI 0.2 to 3.4, p = 0.03). We found no clear effect of phosphate (difference -0.5 kg, 95% CI -2.1 to 1.0).\n\nWe can write “increased”, because chance decided which plots got nitrogen.\nBe careful. This is one field in one year. The soil may already have had enough phosphate. In another place or with other weather, the answer may be different, so field trials are often repeated for several years.",
+    "crumbs": [
+      "Environment and Plants",
+      "Plant Science (Easy)"
+    ]
+  },
+  {
+    "objectID": "case-studies/plant-science.html#check-your-understanding",
+    "href": "case-studies/plant-science.html#check-your-understanding",
+    "title": "Plant Science, Fertiliser in a Field Trial",
+    "section": "Check Your Understanding",
+    "text": "Check Your Understanding\n\nWhy is block in the model? We want to know which block is bestThere are three types of fertiliserThe soil is not the same everywhere in the field\nThe confidence interval for phosphate goes from -2.1 to 1.0 kg. What can you say? Phosphate has no effect at allWe found no clear effect of phosphatePhosphate lowers the yield\nTrue or false? We can write that nitrogen “increased” the yield, because chance decided which plots got it. TRUEFALSE",
     "crumbs": [
       "Environment and Plants",
       "Plant Science (Easy)"
@@ -905,6 +1081,17 @@
     ]
   },
   {
+    "objectID": "case-studies/ecology.html#check-your-understanding",
+    "href": "case-studies/ecology.html#check-your-understanding",
+    "title": "Ecology, Plant Species in Dune Meadows",
+    "section": "Check Your Understanding",
+    "text": "Check Your Understanding\n\nWhat is n in the test? The 20 sitesThe 30 plant speciesAll the plants that were found\nANOVA gives a small p-value. Why do we also use Tukey’s test? To make the p-value smallerTo see which groups are different from each otherTo look for missing values\nTrue or false? The study shows that nature conservation lowers the number of species. TRUEFALSE",
+    "crumbs": [
+      "Environment and Plants",
+      "Ecology (Medium)"
+    ]
+  },
+  {
     "objectID": "case-studies/ecology.html#try-it-yourself",
     "href": "case-studies/ecology.html#try-it-yourself",
     "title": "Ecology, Plant Species in Dune Meadows",
@@ -987,6 +1174,17 @@
     "title": "Neuroscience, Reaction Time without Sleep",
     "section": "6. Test and Write",
     "text": "6. Test and Write\nWe have 144 measurements but only 18 people. The measurements from one person belong together, so n is 18.\nThe simplest way is to compare the first and the last day in the same person. Put them next to each other and use a paired t-test.\n\nfirst_last &lt;- sleep_data %&gt;%\n  filter(nights %in% c(0, 7)) %&gt;%\n  pivot_wider(names_from = nights, values_from = reaction, names_prefix = \"night_\") %&gt;%\n  mutate(change = night_7 - night_0)\n\nfirst_last %&gt;%\n  summarise(people = n(), mean_change = mean(change), slower = sum(change &gt; 0))\n\n# A tibble: 1 × 3\n  people mean_change slower\n   &lt;int&gt;       &lt;dbl&gt;  &lt;int&gt;\n1     18        85.5     16\n\nt.test(first_last$night_7, first_last$night_0, paired = TRUE)\n\n\n    Paired t-test\n\ndata:  first_last$night_7 and first_last$night_0\nt = 5.9752, df = 17, p-value = 1.506e-05\nalternative hypothesis: true mean difference is not equal to 0\n95 percent confidence interval:\n  55.30351 115.67514\nsample estimates:\nmean difference \n       85.48932 \n\n\n\nAfter 7 nights with 3 hours of sleep, the reaction time was 85 ms longer than before (95% CI 55 to 116, p &lt; 0.001, paired t-test, n = 18 people). It was longer in 16 of 18 people.\n\nBe careful. People may also get slower because they are bored with the test. The full study had other groups with more sleep, but they are not in this data. Without a control group we can’t separate the two reasons.",
+    "crumbs": [
+      "Laboratory, Brain and Genes",
+      "Neuroscience (Easy)"
+    ]
+  },
+  {
+    "objectID": "case-studies/neuroscience.html#check-your-understanding",
+    "href": "case-studies/neuroscience.html#check-your-understanding",
+    "title": "Neuroscience, Reaction Time without Sleep",
+    "section": "Check Your Understanding",
+    "text": "Check Your Understanding\n\nThere are 144 measurements. What is n in the paired t-test? 144818\nWhy is the test paired? The same people are measured on both daysThe two days have the same number of peopleThe reaction time is a number\nTrue or false? The study has no control group, so people may also get slower for another reason, such as being bored. TRUEFALSE",
     "crumbs": [
       "Laboratory, Brain and Genes",
       "Neuroscience (Easy)"
@@ -1081,6 +1279,17 @@
     ]
   },
   {
+    "objectID": "case-studies/laboratory.html#check-your-understanding",
+    "href": "case-studies/laboratory.html#check-your-understanding",
+    "title": "Laboratory, Protein from a Standard Curve",
+    "section": "Check Your Understanding",
+    "text": "Check Your Understanding\n\nA sample is above the highest standard. What do you do? Report the number that the curve givesDilute the sample more and measure it againLeave out the highest standard\nAt the lowest concentration, the result is only 55% of the true value. What does it mean? The sample was diluted too muchThe whole curve is wrongWe can’t trust results that are so low\nTrue or false? Two wells with the same sample give you n = 2. TRUEFALSE",
+    "crumbs": [
+      "Laboratory, Brain and Genes",
+      "Laboratory (Medium)"
+    ]
+  },
+  {
     "objectID": "case-studies/laboratory.html#try-it-yourself",
     "href": "case-studies/laboratory.html#try-it-yourself",
     "title": "Laboratory, Protein from a Standard Curve",
@@ -1163,6 +1372,17 @@
     "title": "Genetics, Genes for Cholesterol",
     "section": "6. Understand and Write",
     "text": "6. Understand and Write\nLook at two of the towers.\n\nHMGCR makes the protein that statins block. Statins are the most used medicine for high cholesterol.\nPCSK9 led to a newer group of medicines. People with the T allele of rs11591147 have lower LDL, so researchers made medicines that block the protein.\n\nSo a GWAS can show where to look for new medicines.\nCalculate a confidence interval for the SNPs you want to write about.\n\ngwas %&gt;%\n  filter(snp %in% c(\"rs7412\", \"rs11591147\")) %&gt;%\n  mutate(low = beta - 1.96 * se, high = beta + 1.96 * se) %&gt;%\n  select(snp, effect_allele, freq, beta, low, high)\n\n# A tibble: 2 × 6\n  snp        effect_allele  freq   beta    low   high\n  &lt;chr&gt;      &lt;chr&gt;         &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;\n1 rs11591147 T             0.018 -0.348 -0.366 -0.331\n2 rs7412     T             0.073 -0.477 -0.485 -0.469\n\n\n\nEach copy of the T allele of rs11591147 in PCSK9 was associated with 0.35 standard deviations lower LDL cholesterol (95% CI 0.33 to 0.37, n = 416 487 people).\n\nBe careful. The gene closest to a SNP is not always the gene that matters. It must be tested in other ways. The people in this study were from the UK and Japan, and the results may be different in other populations.",
+    "crumbs": [
+      "Laboratory, Brain and Genes",
+      "Genetics (Medium)"
+    ]
+  },
+  {
+    "objectID": "case-studies/genetics.html#check-your-understanding",
+    "href": "case-studies/genetics.html#check-your-understanding",
+    "title": "Genetics, Genes for Cholesterol",
+    "section": "Check Your Understanding",
+    "text": "Check Your Understanding\n\nWhy is the limit 5 × 10⁻⁸ and not 0.05? We test millions of SNPsThe study has few peopleR can’t store smaller numbers\nWhy do we sort by log_p and not by p? log_p is easier to writep has many missing valuesThe smallest p-values are too close to 0 for R\nTrue or false? The gene closest to the strongest SNP is always the gene that matters. TRUEFALSE",
     "crumbs": [
       "Laboratory, Brain and Genes",
       "Genetics (Medium)"
@@ -1257,6 +1477,17 @@
     ]
   },
   {
+    "objectID": "case-studies/gene-expression.html#check-your-understanding",
+    "href": "case-studies/gene-expression.html#check-your-understanding",
+    "title": "Gene Expression, Cells Treated with a Steroid",
+    "section": "Check Your Understanding",
+    "text": "Check Your Understanding\n\nA gene has a log2FoldChange of -1. What happened to it? It is 1% less activeIt is half as activeIt didn’t change\nWhich column do you use to decide if a gene changed? padj, because we test thousands of genespvalue, because it is smallerlog2FoldChange, because it shows the size\nWhy is cells in the design? To compare the four people with each otherTo correct for how much each sample was sequencedTreated and untreated cells come from the same person",
+    "crumbs": [
+      "Laboratory, Brain and Genes",
+      "Gene Expression (Hard)"
+    ]
+  },
+  {
     "objectID": "case-studies/gene-expression.html#try-it-yourself",
     "href": "case-studies/gene-expression.html#try-it-yourself",
     "title": "Gene Expression, Cells Treated with a Steroid",
@@ -1305,7 +1536,7 @@
     "href": "programme/plan-your-project.html#find-the-case-study-that-looks-like-yours",
     "title": "Plan Your Project",
     "section": "2. Find the Case Study That Looks Like Yours",
-    "text": "2. Find the Case Study That Looks Like Yours\nForget the topic for a moment and look at the shape of the data.\n\n\n\nYour data\nCase study to copy from\n\n\n\n\nTwo groups and a yes or no result\nClinical Trial\n\n\nTwo groups and a number\nPlant Science\n\n\nThree or more groups and a number\nEcology\n\n\nTwo numbers for each person or place\nGlobal Health\n\n\nThe same people, animals or plants many times\nNeuroscience\n\n\nNumbers for places and years\nInfectious Disease\n\n\nMeasurements every day\nEnvironmental Health\n\n\nTime until something happens\nCancer Research\n\n\nA cohort or survey with many variables\nEpidemiology\n\n\nSamples and standards on a plate\nLaboratory\n\n\nCounts for thousands of genes\nGene Expression\n\n\nResults from a GWAS\nGenetics\n\n\n\nA study of bees can look like the study of plants, and a study of machines can look like the study of cancer patients.",
+    "text": "2. Find the Case Study That Looks Like Yours\nForget the topic for a moment and look at the shape of the data.\n\n\n\nYour data\nCase study to copy from\n\n\n\n\nTwo groups and a yes or no result\nClinical Trial\n\n\nTwo groups and a number\nMaternal Health\n\n\nAn experiment with blocks or batches\nPlant Science\n\n\nThree or more groups and a number\nEcology\n\n\nTwo numbers for each person or place\nGlobal Health\n\n\nThe same people, animals or plants many times\nNeuroscience\n\n\nNumbers for places and years\nInfectious Disease\n\n\nMeasurements every day\nEnvironmental Health\n\n\nTime until something happens\nCancer Research\n\n\nA cohort or survey with many variables\nEpidemiology\n\n\nSamples and standards on a plate\nLaboratory\n\n\nCounts for thousands of genes\nGene Expression\n\n\nResults from a GWAS\nGenetics\n\n\n\nA study of bees can look like the study of plants, and a study of machines can look like the study of cancer patients.",
     "crumbs": [
       "Your Own Project",
       "Plan Your Project"
@@ -1437,7 +1668,7 @@
     "href": "appendix/glossary.html",
     "title": "Appendix B — Glossary",
     "section": "",
-    "text": "A quick reference for terms used throughout this course, in alphabetical order. If you come across a word you don’t recognise while working through a case study, check here first.\n\nAllele\n\nOne of the versions of a SNP or a gene. See Genetics.\n\nANOVA\n\nA test that compares the means of three or more groups at once. See Statistics 2, Choosing and Running Tests.\n\nArgument\n\nWhat you give to a function inside the parentheses, such as x in mean(x). A default value is used when you leave it out. See Functions and Repeated Work.\n\nBlock\n\nA group of plots, animals or samples that are alike, such as those from the same day or the same part of a field. You compare treatments inside each block. See Plant Science.\n\nCensored\n\nWe don’t know when the event happened, only that it had not happened when we last saw the person. See Cancer Research.\n\nCommit\n\nA saved version of your files in Git, with a short message about what you changed. See Reproducible Research.\n\nConfidence interval\n\nA range around an estimate that shows how uncertain it is. In the long run, 95 of 100 such 95% intervals contain the true value. See Statistics 1, Design and Estimates.\n\nConfounder\n\nA variable that affects both what you study and the result, such as age. It can hide an effect or create a false one. See Regression.\n\nConsole\n\nThe pane in RStudio where you type R code directly and see results immediately, without saving it to a file. Introduced in Overview of R and RStudio.\n\nCRAN (Comprehensive R Archive Network)\n\nThe main online repository of R packages. When you run install.packages(), R usually downloads the package from CRAN. See Packages and Getting Help.\n\nData dictionary\n\nA small table that explains every column in a dataset, with units and allowed values. See Organising Research Data.\n\nData frame\n\nA table-like data structure where each column is a variable (and can be a different type) and each row is an observation, similar to a spreadsheet. See Data Frames and Lists.\n\nEnvironment\n\nThe current collection of objects (variables, data frames, functions, etc.) that R has stored in memory for your session. Visible in RStudio’s Environment pane. See Overview of R and RStudio.\n\nExperimental unit\n\nThe thing that gets the treatment independently of the others, such as a mouse or a tank. The number of units is your n. See Statistics 1, Design and Estimates.\n\nExposure and outcome\n\nThe exposure is what you think may matter, such as smoking. The outcome is what it may lead to, such as a disease. See Epidemiology, Obesity and Diabetes.\n\nFactor\n\nA data structure used to represent categorical data. A factor stores its values as a fixed set of categories, called levels. See Vectors and Factors.\n\nFalse discovery rate (FDR)\n\nThe expected share of false results among the findings you call significant. It is used when you do many tests. See Statistics 2, Choosing and Running Tests.\n\nFold change\n\nHow many times higher or lower something is. On the log2 scale, 1 means two times higher and -1 means half. See Gene Expression.\n\nFunction\n\nA reusable piece of code that performs a specific task, e.g. c(), mean(), or read_csv(). Functions take arguments (inputs) inside parentheses and usually return a result.\n\nGit\n\nA program that keeps the history of your files. GitHub is a website where you can keep a copy. See Reproducible Research.\n\nGWAS\n\nGenome-wide association study. It tests millions of SNPs, one at a time, for a link to a disease or a trait. See Genetics.\n\nHazard ratio\n\nCompares how fast an event happens in two groups. Below 1 means slower. See Cancer Research.\n\nKaplan-Meier curve\n\nA plot of how many people have not had the event yet, over time. See Cancer Research.\n\nKey\n\nA column that connects two tables, such as a sample ID. See Reshaping and Joining Data.\n\nLevel\n\nOne of the distinct categories that a factor can take. For example, a factor for treatment might have the levels “Control”, “Low” and “High”. See Vectors and Factors.\n\nLibrary\n\nThe folder on your computer where installed R packages are stored. Load a package from your library into your session with library(). See Packages and Getting Help.\n\nList\n\nA flexible data structure that can hold elements of different types and lengths, including other lists (a nested list). Access elements with [[ ]] or $. See Data Frames and Lists.\n\nLong and wide data\n\nIn long data each measurement has its own row. In wide data several measurements are in the same row, for example one column for each week. See Reshaping and Joining Data.\n\nLoop\n\nCode that does the same task for each value in a vector, for example for (day in days). See Functions and Repeated Work.\n\nManhattan plot\n\nA plot of all SNPs in a GWAS along the genome. High towers are places that matter. See Genetics.\n\nMixed model\n\nA regression for data with several measurements of the same person, animal or place. See Neuroscience.\n\nObject\n\nA general term for anything stored in R’s environment, such as a number, a vector, a data frame, a function, and so on. Every object has a name (its variable) and a value.\n\nOdds ratio\n\nA measure of how strongly something is associated with a yes or no result. A value of 1 means no association. See Regression.\n\nP-value\n\nHow often you would see a difference at least this large by chance if there was no real difference. See Statistics 1, Design and Estimates.\n\nPackage\n\nA bundle of functions, data, and documentation that extends R’s capabilities, e.g. ggplot2 or readr. Install once with install.packages(), then load each session with library(). See Packages and Getting Help.\n\nPaired data\n\nTwo measurements that belong together, such as the same patient before and after a treatment. See Statistics 2, Choosing and Running Tests.\n\nPCA\n\nPrincipal component analysis. It puts samples that are alike close to each other in a plot. See Gene Expression.\n\nPipe\n\nThe operator %&gt;%. It takes the result on its left and gives it to the function on its right. See Data Wrangling with dplyr.\n\nProject\n\nA folder that RStudio knows about, with an .Rproj file inside. R starts in this folder when you open the project. See Projects and Quarto.\n\nPseudoreplication\n\nCounting repeated measurements of the same sample as if they were separate samples. See Statistics 1, Design and Estimates.\n\nQuarto document\n\nA file (.qmd) that holds text, code and results together. Render it to make a web page, PDF or Word file. See Projects and Quarto.\n\nRegression\n\nA model that describes how a result changes with one or more other variables. See Regression.\n\nRepository\n\nA project folder that Git follows. See Reproducible Research.\n\nResidual\n\nThe distance from a value to the value the model expects, such as the mean of its group. See Statistics 2, Choosing and Running Tests.\n\nScript\n\nA plain-text file (.R) containing only R code, with no narrative text. Compare with Quarto document. See Projects and Quarto.\n\nSNP\n\nA place in the DNA where people differ by one letter. See Genetics.\n\nStandard curve\n\nA curve through samples with a known concentration. You use it to find the concentration of your own samples. See Laboratory.\n\nSurvey weights\n\nNumbers that say how many people in the population each person in a survey stands for. See Epidemiology.\n\nTechnical replicate\n\nThe same sample measured more than once. It doesn’t give you a larger n. See Laboratory.\n\nVariable\n\nThe name you give to an object so you can refer to it later, e.g. my_number in my_number &lt;- 10. Created with the assignment operator &lt;-. See Basic R Syntax and Operations.\n\nVector\n\nAn ordered collection of values that are all the same type (e.g. all numeric, or all character), created with c(). The most basic data structure in R. See Vectors and Factors.\n\nVolcano plot\n\nA plot of all genes with the change on one axis and the evidence on the other. See Gene Expression.\n\nWorking directory\n\nThe folder on your computer that R treats as its “home base” for the current session. Relative file paths (like \"data/file.csv\") are interpreted relative to this folder. Check it with getwd(). In an RStudio project it is the project folder. See Projects and Quarto.",
+    "text": "A quick reference for terms used throughout this course, in alphabetical order. If you come across a word you don’t recognise while working through a case study, check here first.\n\nAllele\n\nOne of the versions of a SNP or a gene. See Genetics.\n\nANOVA\n\nA test that compares the means of three or more groups at once. See Statistics 2, Choosing and Running Tests.\n\nArgument\n\nWhat you give to a function inside the parentheses, such as x in mean(x). A default value is used when you leave it out. See Functions and Repeated Work.\n\nBlock\n\nA group of plots, animals or samples that are alike, such as those from the same day or the same part of a field. You compare treatments inside each block. See Plant Science.\n\nCensored\n\nWe don’t know when the event happened, only that it had not happened when we last saw the person. See Cancer Research.\n\nCommit\n\nA saved version of your files in Git, with a short message about what you changed. See Reproducible Research.\n\nConfidence interval\n\nA range around an estimate that shows how uncertain it is. In the long run, 95 of 100 such 95% intervals contain the true value. See Statistics 1, Design and Estimates.\n\nConfounder\n\nA variable that affects both what you study and the result, such as age. It can hide an effect or create a false one. See Regression.\n\nConsole\n\nThe pane in RStudio where you type R code directly and see results immediately, without saving it to a file. Introduced in Overview of R and RStudio.\n\nCRAN (Comprehensive R Archive Network)\n\nThe main online repository of R packages. When you run install.packages(), R usually downloads the package from CRAN. See Packages and Getting Help.\n\nData dictionary\n\nA small table that explains every column in a dataset, with units and allowed values. See Organising Research Data.\n\nData frame\n\nA table-like data structure where each column is a variable (and can be a different type) and each row is an observation, similar to a spreadsheet. See Data Frames and Lists.\n\nEnvironment\n\nThe current collection of objects (variables, data frames, functions, etc.) that R has stored in memory for your session. Visible in RStudio’s Environment pane. See Overview of R and RStudio.\n\nExperimental unit\n\nThe thing that gets the treatment independently of the others, such as a mouse or a tank. The number of units is your n. See Statistics 1, Design and Estimates.\n\nExposure and outcome\n\nThe exposure is what you think may matter, such as smoking. The outcome is what it may lead to, such as a disease. See Epidemiology, Obesity and Diabetes.\n\nFactor\n\nA data structure used to represent categorical data. A factor stores its values as a fixed set of categories, called levels. See Vectors and Factors.\n\nFalse discovery rate (FDR)\n\nThe expected share of false results among the findings you call significant. It is used when you do many tests. See Statistics 2, Choosing and Running Tests.\n\nFold change\n\nHow many times higher or lower something is. On the log2 scale, 1 means two times higher and -1 means half. See Gene Expression.\n\nFunction\n\nA reusable piece of code that performs a specific task, e.g. c(), mean(), or read_csv(). Functions take arguments (inputs) inside parentheses and usually return a result.\n\nGit\n\nA program that keeps the history of your files. GitHub is a website where you can keep a copy. See Reproducible Research.\n\nGWAS\n\nGenome-wide association study. It tests millions of SNPs, one at a time, for a link to a disease or a trait. See Genetics.\n\nHazard ratio\n\nCompares how fast an event happens in two groups. Below 1 means slower. See Cancer Research.\n\nKaplan-Meier curve\n\nA plot of how many people have not had the event yet, over time. See Cancer Research.\n\nKey\n\nA column that connects two tables, such as a sample ID. See Reshaping and Joining Data.\n\nLevel\n\nOne of the distinct categories that a factor can take. For example, a factor for treatment might have the levels “Control”, “Low” and “High”. See Vectors and Factors.\n\nLibrary\n\nThe folder on your computer where installed R packages are stored. Load a package from your library into your session with library(). See Packages and Getting Help.\n\nList\n\nA flexible data structure that can hold elements of different types and lengths, including other lists (a nested list). Access elements with [[ ]] or $. See Data Frames and Lists.\n\nLong and wide data\n\nIn long data each measurement has its own row. In wide data several measurements are in the same row, for example one column for each week. See Reshaping and Joining Data.\n\nLoop\n\nCode that does the same task for each value in a vector, for example for (day in days). See Functions and Repeated Work.\n\nManhattan plot\n\nA plot of all SNPs in a GWAS along the genome. High towers are places that matter. See Genetics.\n\nMixed model\n\nA regression for data with several measurements of the same person, animal or place. See Neuroscience.\n\nObject\n\nA general term for anything stored in R’s environment, such as a number, a vector, a data frame, a function, and so on. Every object has a name (its variable) and a value.\n\nOdds ratio\n\nA measure of how strongly something is associated with a yes or no result. A value of 1 means no association. See Regression.\n\nP-value\n\nHow often you would see a difference at least this large by chance if there was no real difference. See Statistics 1, Design and Estimates.\n\nPackage\n\nA bundle of functions, data, and documentation that extends R’s capabilities, e.g. ggplot2 or readr. Install once with install.packages(), then load each session with library(). See Packages and Getting Help.\n\nPaired data\n\nTwo measurements that belong together, such as the same patient before and after a treatment. See Statistics 2, Choosing and Running Tests.\n\nPCA\n\nPrincipal component analysis. It puts samples that are alike close to each other in a plot. See Gene Expression.\n\nPipe\n\nThe operator %&gt;%. It takes the result on its left and gives it to the function on its right. See Data Wrangling with dplyr.\n\nProject\n\nA folder that RStudio knows about, with an .Rproj file inside. R starts in this folder when you open the project. See Projects and Quarto.\n\nPseudoreplication\n\nCounting repeated measurements of the same sample as if they were separate samples. See Statistics 1, Design and Estimates.\n\nQuarto document\n\nA file (.qmd) that holds text, code and results together. Render it to make a web page, PDF or Word file. See Projects and Quarto.\n\nRegression\n\nA model that describes how a result changes with one or more other variables. See Regression.\n\nRepository\n\nA project folder that Git follows. See Reproducible Research.\n\nResidual\n\nThe distance from a value to the value the model expects, such as the mean of its group. See Statistics 2, Choosing and Running Tests.\n\nScript\n\nA plain-text file (.R) containing only R code, with no narrative text. Compare with Quarto document. See Projects and Quarto.\n\nSNP\n\nA place in the DNA where people differ by one letter. See Genetics.\n\nStandard curve\n\nA curve through samples with a known concentration. You use it to find the concentration of your own samples. See Laboratory.\n\nSurvey weights\n\nNumbers that say how many people in the population each person in a survey stands for. See Epidemiology.\n\nTechnical replicate\n\nThe same sample measured more than once. It doesn’t give you a larger n. See Laboratory.\n\nT-test\n\nA test that compares the means of two groups. Welch’s t-test is for two separate groups, and a paired t-test is for the same people measured twice. See Maternal Health.\n\nVariable\n\nThe name you give to an object so you can refer to it later, e.g. my_number in my_number &lt;- 10. Created with the assignment operator &lt;-. See Basic R Syntax and Operations.\n\nVector\n\nAn ordered collection of values that are all the same type (e.g. all numeric, or all character), created with c(). The most basic data structure in R. See Vectors and Factors.\n\nVolcano plot\n\nA plot of all genes with the change on one axis and the evidence on the other. See Gene Expression.\n\nWorking directory\n\nThe folder on your computer that R treats as its “home base” for the current session. Relative file paths (like \"data/file.csv\") are interpreted relative to this folder. Check it with getwd(). In an RStudio project it is the project folder. See Projects and Quarto.",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>B</span>  <span class='chapter-title'>Glossary</span>"
@@ -1602,7 +1833,7 @@
     "href": "appendix/references.html#data-in-the-case-studies",
     "title": "Appendix D — References",
     "section": "",
-    "text": "Clinical Trial. Medical Research Council (1948). Streptomycin treatment of pulmonary tuberculosis. BMJ, 2(4582), 769-782. https://doi.org/10.1136/bmj.2.4582.769. From the R package medicaldata.\nGlobal Health. Bryan, J. (2025). gapminder: Data from Gapminder. R package. https://doi.org/10.5281/zenodo.594018.\nInfectious Disease. World Health Organization. Estimates of tuberculosis burden, 2000 to 2024. Downloaded on 28 December 2026. https://extranet.who.int/tme/generateCSV.asp?ds=estimates.\nCancer Research. Moertel, C. G., Fleming, T. R., Macdonald, J. S., et al. (1990). Levamisole and fluorouracil for adjuvant therapy of resected colon carcinoma. New England Journal of Medicine, 322(6), 352-358. https://doi.org/10.1056/NEJM199002083220602. From the R package survival.\nEpidemiology. Centers for Disease Control and Prevention, National Center for Health Statistics. National Health and Nutrition Examination Survey 2017 to 2018. https://wwwn.cdc.gov/nchs/nhanes/.\nEnvironmental Health. Chambers, J. M., Cleveland, W. S., Kleiner, B., & Tukey, P. A. (1983). Graphical Methods for Data Analysis. Wadsworth. The data airquality comes with R.\nPlant Science. Venables, W. N., & Ripley, B. D. (2002). Modern Applied Statistics with S. 4th edition. Springer. https://doi.org/10.1007/978-0-387-21706-2. The data npk comes with R.\nEcology. Jongman, R. H. G., ter Braak, C. J. F., & van Tongeren, O. F. R. (1995). Data Analysis in Community and Landscape Ecology. Cambridge University Press (first published in 1987). https://doi.org/10.1017/CBO9780511525575. From the R package vegan.\nNeuroscience. Belenky, G., Wesensten, N. J., Thorne, D. R., et al. (2003). Patterns of performance degradation and restoration during sleep restriction and subsequent recovery: a sleep dose-response study. Journal of Sleep Research, 12(1), 1-12. https://doi.org/10.1046/j.1365-2869.2003.00337.x. From the R package lme4.\nLaboratory. Davidian, M., & Giltinan, D. M. (1995). Nonlinear Models for Repeated Measurement Data. Chapman & Hall. The data DNase comes with R.\nGenetics. Sakaue, S., Kanai, M., Tanigawa, Y., et al. (2021). A cross-population atlas of genetic associations for 220 human phenotypes. Nature Genetics, 53(10), 1415-1424. https://doi.org/10.1038/s41588-021-00931-x.\nGene Expression. Himes, B. E., Jiang, X., Wagner, P., et al. (2014). RNA-Seq transcriptome profiling identifies CRISPLD2 as a glucocorticoid responsive gene that modulates cytokine function in airway smooth muscle cells. PLoS ONE, 9(6), e99625. https://doi.org/10.1371/journal.pone.0099625. From the Bioconductor package airway.",
+    "text": "Clinical Trial. Medical Research Council (1948). Streptomycin treatment of pulmonary tuberculosis. BMJ, 2(4582), 769-782. https://doi.org/10.1136/bmj.2.4582.769. From the R package medicaldata.\nMaternal Health. Hosmer, D. W., & Lemeshow, S. (1989). Applied Logistic Regression. Wiley. The data birthwt is in the R package MASS, which comes with R.\nGlobal Health. Bryan, J. (2025). gapminder: Data from Gapminder. R package. https://doi.org/10.5281/zenodo.594018.\nInfectious Disease. World Health Organization. Estimates of tuberculosis burden, 2000 to 2024. Downloaded on 28 December 2026. https://extranet.who.int/tme/generateCSV.asp?ds=estimates.\nCancer Research. Moertel, C. G., Fleming, T. R., Macdonald, J. S., et al. (1990). Levamisole and fluorouracil for adjuvant therapy of resected colon carcinoma. New England Journal of Medicine, 322(6), 352-358. https://doi.org/10.1056/NEJM199002083220602. From the R package survival.\nEpidemiology. Centers for Disease Control and Prevention, National Center for Health Statistics. National Health and Nutrition Examination Survey 2017 to 2018. https://wwwn.cdc.gov/nchs/nhanes/.\nEnvironmental Health. Chambers, J. M., Cleveland, W. S., Kleiner, B., & Tukey, P. A. (1983). Graphical Methods for Data Analysis. Wadsworth. The data airquality comes with R.\nPlant Science. Venables, W. N., & Ripley, B. D. (2002). Modern Applied Statistics with S. 4th edition. Springer. https://doi.org/10.1007/978-0-387-21706-2. The data npk comes with R.\nEcology. Jongman, R. H. G., ter Braak, C. J. F., & van Tongeren, O. F. R. (1995). Data Analysis in Community and Landscape Ecology. Cambridge University Press (first published in 1987). https://doi.org/10.1017/CBO9780511525575. From the R package vegan.\nNeuroscience. Belenky, G., Wesensten, N. J., Thorne, D. R., et al. (2003). Patterns of performance degradation and restoration during sleep restriction and subsequent recovery: a sleep dose-response study. Journal of Sleep Research, 12(1), 1-12. https://doi.org/10.1046/j.1365-2869.2003.00337.x. From the R package lme4.\nLaboratory. Davidian, M., & Giltinan, D. M. (1995). Nonlinear Models for Repeated Measurement Data. Chapman & Hall. The data DNase comes with R.\nGenetics. Sakaue, S., Kanai, M., Tanigawa, Y., et al. (2021). A cross-population atlas of genetic associations for 220 human phenotypes. Nature Genetics, 53(10), 1415-1424. https://doi.org/10.1038/s41588-021-00931-x.\nGene Expression. Himes, B. E., Jiang, X., Wagner, P., et al. (2014). RNA-Seq transcriptome profiling identifies CRISPLD2 as a glucocorticoid responsive gene that modulates cytokine function in airway smooth muscle cells. PLoS ONE, 9(6), e99625. https://doi.org/10.1371/journal.pone.0099625. From the Bioconductor package airway.",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>D</span>  <span class='chapter-title'>References</span>"

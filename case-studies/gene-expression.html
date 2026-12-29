@@ -201,6 +201,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../case-studies/birth-weight.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Maternal Health (Easy)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../case-studies/global-health.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Global Health (Easy)</span></a>
   </div>
@@ -357,6 +363,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#run-deseq2" id="toc-run-deseq2" class="nav-link" data-scroll-target="#run-deseq2">4. Run DESeq2</a></li>
   <li><a href="#look-at-the-samples" id="toc-look-at-the-samples" class="nav-link" data-scroll-target="#look-at-the-samples">5. Look at the Samples</a></li>
   <li><a href="#find-the-genes" id="toc-find-the-genes" class="nav-link" data-scroll-target="#find-the-genes">6. Find the Genes</a></li>
+  <li><a href="#check-your-understanding" id="toc-check-your-understanding" class="nav-link" data-scroll-target="#check-your-understanding">Check Your Understanding</a></li>
   <li><a href="#try-it-yourself" id="toc-try-it-yourself" class="nav-link" data-scroll-target="#try-it-yourself">Try It Yourself</a></li>
   <li><a href="#use-it-for-your-own-study" id="toc-use-it-for-your-own-study" class="nav-link" data-scroll-target="#use-it-for-your-own-study">Use It for Your Own Study</a></li>
   </ul>
@@ -625,6 +632,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </blockquote>
 <p><strong>Be careful.</strong> The p-value tests if a gene changed <strong>at all</strong>, not if it changed two times. If you want to show that, add <code>lfcThreshold = 1</code> inside <code>results()</code>. Then only 149 genes are higher and 94 lower.</p>
 <p>The cells also came from only four people. A list of genes is a start, and the most important ones must be tested again in new samples.</p>
+</section>
+<section id="check-your-understanding" class="level2">
+<h2 class="anchored" data-anchor-id="check-your-understanding">Check Your Understanding</h2>
+<ol type="1">
+<li><p>A gene has a <code>log2FoldChange</code> of -1. What happened to it? <select class="webex-select"><option value="blank"></option><option value="">It is 1% less active</option><option value="answer">It is half as active</option><option value="">It didn’t change</option></select></p></li>
+<li><p>Which column do you use to decide if a gene changed? <select class="webex-select"><option value="blank"></option><option value="answer">padj, because we test thousands of genes</option><option value="">pvalue, because it is smaller</option><option value="">log2FoldChange, because it shows the size</option></select></p></li>
+<li><p>Why is <code>cells</code> in the design? <select class="webex-select"><option value="blank"></option><option value="">To compare the four people with each other</option><option value="">To correct for how much each sample was sequenced</option><option value="answer">Treated and untreated cells come from the same person</option></select></p></li>
+</ol>
 </section>
 <section id="try-it-yourself" class="level2">
 <h2 class="anchored" data-anchor-id="try-it-yourself">Try It Yourself</h2>
