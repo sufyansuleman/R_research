@@ -142,6 +142,44 @@ tidy(model, conf.int = TRUE) %>%
   select(term, percent, percent_low, percent_high)
 ```
 
+### Check the Model
+
+R always draws a line, also when a line is wrong for the data. So look at the **residuals**. A residual is the distance from a point to the line. `augment()` puts
+it in the column `.resid`, and the value the model expects in `.fitted`.
+
+```{r}
+#| label: check-model
+#| fig-width: 6
+#| fig-height: 3.4
+#| fig-alt: "Residuals against the expected values for 116 days. Most points lie in a cloud around 0, and one day lies far below the others"
+augment(model) %>%
+  ggplot(aes(x = .fitted, y = .resid)) +
+  geom_hline(yintercept = 0) +
+  geom_point(color = "#D55E00", alpha = 0.6) +
+  labs(x = "Expected value (log2 ozone)", y = "Residual") +
+  theme_classic()
+```
+
+| What you see | What it means |
+|---|---|
+| A cloud around 0 with no pattern | The line fits |
+| A clear curve | A straight line is wrong |
+| A funnel, narrow at one end and wide at the other | The spread grows with the value. Try a log scale |
+| One point far away | Look at that row |
+
+Our points are mostly a cloud, so the model is good enough. It isn't perfect, because the days on the right are closer to the line. One day is far below the others. Find it.
+
+```{r}
+air_ozone %>%
+  mutate(residual = residuals(model)) %>%
+  arrange(residual) %>%
+  head(1)
+```
+
+The ozone was only 1 ppb on that day. It may be a mistake, but we can't know, so we keep it. Without it, the result below is 12% and not 13%, so it doesn't change the answer.
+
+### Write the Result
+
 > Ozone was 13% higher for each degree the day was warmer (95% CI 11 to 15, linear regression on log ozone, n = 116 days).
 
 **Be careful.** Today's weather is like yesterday's, so the days are not completely independent, and the real interval is a little wider. For long series of days, search for
@@ -162,6 +200,7 @@ tidy(model, conf.int = TRUE) %>%
 
 1.  Hot days are often sunny with little wind. Add `wind` and `sun` to the model. Is there still an association with temperature?
 2.  The US limit for ozone is now 70 ppb over 8 hours. In which months are the most days above 70 in our data?
+3.  Fit the model with `ozone` and not `log2(ozone)`, and make the plot of the residuals again. What is wrong now?
 
 ::: {.callout-tip collapse="true" title="Task 1, click to see solution"}
 ```{r}
@@ -190,6 +229,25 @@ air_ozone %>%
 ```
 
 August has the most, 10 days, and July has 9. Our data has another type of mean than the limit, so you can compare the months but not say that the limit was broken.
+:::
+
+::: {.callout-tip collapse="true" title="Task 3, click to see solution"}
+```{r}
+#| label: check-without-log
+#| fig-width: 6
+#| fig-height: 3.4
+#| fig-alt: "Residuals of the model without a log scale. The points make a curve, the spread is larger on the right, and one day is more than 100 ppb above the line"
+no_log <- lm(ozone ~ temp, data = air_ozone)
+
+augment(no_log) %>%
+  ggplot(aes(x = .fitted, y = .resid)) +
+  geom_hline(yintercept = 0) +
+  geom_point(color = "#D55E00", alpha = 0.6) +
+  labs(x = "Expected ozone (ppb)", y = "Residual") +
+  theme_classic()
+```
+
+The points make a curve, and the spread is larger on the right. The model also expects less than 0 ppb on the coldest days, which is impossible. This is why we use the log.
 :::
 
 ## Use It for Your Own Study

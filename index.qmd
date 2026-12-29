@@ -21,6 +21,7 @@ This course doesn't teach R from the beginning. If you haven't taken the first t
 | I'm not sure if I know enough | [Before You Start](programme/before-you-start.qmd), with a short self-test |
 | I have taken both courses | Choose a case study below |
 | I have my own data and a question | [Plan Your Project](programme/plan-your-project.qmd) |
+| I want to know how many people or samples I need | [How Many Do You Need?](programme/plan-your-project.qmd#how-many-do-you-need) |
 
 ## Choose a Case Study {.unnumbered}
 

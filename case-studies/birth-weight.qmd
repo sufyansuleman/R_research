@@ -137,6 +137,29 @@ R uses **Welch's t-test**, which also works when the groups have different sizes
 
 R takes the first group minus the second, in alphabetical order. The interval is above 0, so the **non-smokers** have the heavier babies.
 
+### Check the Test
+
+A t-test compares means, and a few extreme values can pull a mean up or down. So look at the shape of each group.
+
+```{r}
+#| label: check-test
+#| fig-width: 6
+#| fig-height: 3
+#| fig-alt: "Two histograms of birth weight, one for non-smokers and one for smokers. Both have one hill in the middle and few babies at the ends"
+ggplot(babies, aes(x = weight)) +
+  geom_histogram(binwidth = 500, boundary = 0, fill = "#0072B2", color = "white") +
+  facet_wrap(~smoking) +
+  labs(x = "Birth weight (g)", y = "Number of babies") +
+  theme_classic()
+```
+
+Both groups have most babies in the middle and only a few at the ends. So the t-test is fine here. The shape doesn't have to be perfect,
+because the groups are large. In small groups, one extreme value matters much more.
+
+The plot can't show the most important thing, which is that each baby is counted only once.
+
+### Write the Result
+
 > Babies of mothers who smoked weighed 284 g less than babies of mothers who didn't smoke (mean 2772 g and 3056 g, 95% CI of the difference 79 to 489 g, p = 0.007, Welch's
 > t-test, n = 74 and 115 babies).
 

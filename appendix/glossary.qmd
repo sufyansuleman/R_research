@@ -198,6 +198,10 @@ through a case study, check here first.
     function on its right. See [Data Wrangling with
     dplyr](https://sufyansuleman.github.io/R_basic/sessions/data-wrangling.html).
 
+**Power**
+:   The chance that a study finds a difference if it is real. 80% or 90%
+    is common. See [Plan Your Project](../programme/plan-your-project.qmd).
+
 **Project**
 :   A folder that RStudio knows about, with an `.Rproj` file inside. R
     starts in this folder when you open the project. See [Projects and
@@ -226,8 +230,8 @@ through a case study, check here first.
 **Residual**
 :   The distance from a value to the value the model expects, such as
     the mean of its group.
-    See [Statistics 2, Choosing and Running
-    Tests](https://sufyansuleman.github.io/R_analysis/sessions/stats-tests.html).
+    See the check in [Environmental
+    Health](../case-studies/environment.qmd#check-the-model).
 
 **Script**
 :   A plain-text file (`.R`) containing only R code, with no narrative

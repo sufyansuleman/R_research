@@ -149,8 +149,42 @@ TukeyHSD(model) %>%
   select(contrast, estimate, conf.low, conf.high, adj.p.value)
 ```
 
+### Check the Model
+
+ANOVA and Tukey's test expect about the same spread in all groups. Look at the **residuals**, the distance from each site to the mean of its group.
+
+```{r}
+#| label: check-model
+#| fig-width: 6
+#| fig-height: 3.4
+#| fig-alt: "Residuals for 20 sites in four types of use. The points for standard farms are spread much more than the points for the other types"
+richness %>%
+  mutate(residual = residuals(model)) %>%
+  ggplot(aes(x = use, y = residual)) +
+  geom_hline(yintercept = 0) +
+  geom_jitter(width = 0.1, height = 0, color = "#009E73", size = 2) +
+  scale_x_discrete(labels = c("BF" = "Biological", "HF" = "Hobby",
+                              "NM" = "Conservation", "SF" = "Standard")) +
+  labs(x = "Use of the field", y = "Residual") +
+  theme_classic()
+```
+
+The standard farms vary much more than the others. **Welch's ANOVA** doesn't need the same spread, so run it too.
+
+```{r}
+oneway.test(species ~ use, data = richness)
+```
+
+The p-value is 0.002, so there is still a difference between the types of use.
+
+What about the pairs? The **Games-Howell test** is like Tukey's test, but for groups with different spread. It is `games_howell_test()` in the package `rstatix`. Hobby farms still have more
+species than conservation sites (95% CI 2.6 to 6.6). But for hobby and standard farms, the interval is now -0.5 to 7.4 and contains 0, so we are less certain about that difference.
+
+### Write the Result
+
 > The number of plant species differed between the four types of use (F(3, 16) = 6.8, p = 0.004, one-way ANOVA, n = 20 sites). Hobby farms had 4.6 more
-> species than nature conservation sites (95% CI 1.6 to 7.6) and 3.4 more than standard farms (95% CI 0.4 to 6.5, Tukey's test).
+> species than nature conservation sites (95% CI 1.6 to 7.6) and 3.4 more than standard farms (95% CI 0.4 to 6.5, Tukey's test). The second difference was less certain when we allowed for different spread
+> (95% CI -0.5 to 7.4, Games-Howell test).
 
 **Be careful.** Nobody chose the use of the fields by chance. The conservation sites may be wetter or have poorer soil, and this may be the real reason. The number of
 species also doesn't tell you **which** species they are. A field with few but rare species can be more valuable.

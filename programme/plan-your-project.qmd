@@ -49,6 +49,7 @@ Copy this table into your document and fill it in.
 | What I measure (outcome) | |
 | What I adjust for, and why | |
 | Test or model | |
+| How many I need, and how I found the number | |
 | What I do with missing values | |
 | What I do with extreme values | |
 | What size of effect would matter | |
@@ -57,7 +58,58 @@ Copy this table into your document and fill it in.
 
 Show the plan to your supervisor before you start. It is much easier to change a plan than a finished analysis. If you change something later, write what and why.
 
-## 4. Make the Folders
+## 4. How Many Do You Need?
+
+With too few people or samples, you will probably miss a difference that is real. So calculate the number **before** you collect data. You need four things.
+
+| What | Where it comes from |
+|---|---|
+| The smallest difference that matters | You and your supervisor decide |
+| The SD, how much the values vary | Earlier studies or a small pilot study |
+| The significance level | Usually 0.05 |
+| The power, the chance of finding the difference if it is real | Usually 80% or 90% |
+
+: {tbl-colwidths="[55,45]"}
+
+### A Number in Two Groups
+
+You plan a study like [Maternal Health](../case-studies/birth-weight.qmd). The SD of birth weight there is about 700 g, and you decide that a difference of 200 g matters.
+
+```{r}
+power.t.test(delta = 200, sd = 700, sig.level = 0.05, power = 0.8)
+```
+
+Read the line with `n`, and always round up. You need **194 babies in each group**, so 388 in total.
+
+Small differences need many more people. Try `delta = 100`. Half the difference needs about four times as many, 771 in each group.
+
+### A Yes or No Result in Two Groups
+
+Now you don't need an SD, only the two percentages. Suppose 25% get ill without the treatment, and it matters if the treatment lowers this to 15%.
+
+```{r}
+power.prop.test(p1 = 0.25, p2 = 0.15, sig.level = 0.05, power = 0.8)
+```
+
+You need **250 people in each group**.
+
+### Before You Use the Number
+
+-   **Some people will leave.** If you expect to lose 10%, divide by 0.9. For 194, this is 216 in each group.
+-   **Count the right thing.** `n` is people, animals, plants or fields. Ten measurements of one mouse are still one mouse.
+-   **The same people measured twice?** Add `type = "paired"`. Then `delta` is the mean change, and `sd` is the SD of the **changes**.
+-   **Is the data already collected?** Then you can't choose `n`, but you can ask what you are able to find. Leave out `delta` and write `n`. With 50 babies in each group, it is a difference of about 400 g.
+
+```{r}
+power.t.test(n = 50, sd = 700, sig.level = 0.05, power = 0.8)$delta
+```
+
+Do this before you look at the result. Don't put the difference you found into `power.t.test()` afterwards. It only repeats what the p-value says. Look at the confidence interval.
+
+These two functions are for two groups of the same size. For other designs, ask a statistician. Learn more in [How Many Samples Do You Need?](https://sufyansuleman.github.io/R_analysis/sessions/stats-design.html#how-many-samples-do-you-need) in the second course
+and in [Power and Sample Size](https://sufyansuleman.github.io/R_statistics/sessions/power-and-sample-size.html) in the fourth.
+
+## 5. Make the Folders
 
 Make a new project in RStudio. Then run this in the console.
 
@@ -68,7 +120,7 @@ dir.create("data")       # clean data made by your code
 dir.create("results")    # figures and tables
 ```
 
-## 5. Start from This Document
+## 6. Start from This Document
 
 Make a new Quarto document called `analysis.qmd` and paste this into it. It has the same steps as the case studies.
 
@@ -137,6 +189,15 @@ sessionInfo()
 ````
 
 `embed-resources: true` puts the figures inside the HTML file, so you can send one file to your supervisor.
+
+In step 6, also check that your test or model suits the data. Copy the check from the case study with the same method.
+
+| Method | See the check in |
+|---|---|
+| t-test | [Maternal Health](../case-studies/birth-weight.qmd#check-the-test) |
+| ANOVA | [Ecology](../case-studies/ecology.qmd#check-the-model) |
+| Linear regression | [Environmental Health](../case-studies/environment.qmd#check-the-model) |
+| Cox model | [Cancer Research](../case-studies/cancer-survival.qmd) |
 
 ## When Should You Ask for Help?
 
