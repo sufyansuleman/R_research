@@ -14,7 +14,7 @@
     "href": "index.html#where-should-you-start",
     "title": "Research with R",
     "section": "Where Should You Start?",
-    "text": "Where Should You Start?\nThis course doesn’t teach R from the beginning. If you haven’t taken the first two courses, look here first.\n\n\n\nIf this is you\nStart here\n\n\n\n\nI have never used R\nGetting Started with R, the first course\n\n\nI know R, but p-values and regression are new to me\nData Analysis with R, the second course\n\n\nI’m not sure if I know enough\nBefore You Start, with a short self-test\n\n\nI have taken both courses\nChoose a case study below\n\n\nI have my own data and a question\nPlan Your Project\n\n\nI want to know how many people or samples I need\nHow Many Do You Need?",
+    "text": "Where Should You Start?\nThis course doesn’t teach R from the beginning. If you haven’t taken the first two courses, look here first.\n\n\n\nIf this is you\nStart here\n\n\n\n\nI have never used R\nGetting Started with R, the first course\n\n\nI know R, but p-values and regression are new to me\nData Analysis with R, the second course\n\n\nI’m not sure if I know enough\nBefore You Start, with a short self-test\n\n\nI have taken both courses\nChoose a case study below\n\n\nI have my own data and a question\nPlan Your Project\n\n\nMy own Excel file is a mess\nClean a Messy File\n\n\nI want to know how many people or samples I need\nHow Many Do You Need?",
     "crumbs": [
       "Course Overview"
     ]
@@ -34,7 +34,7 @@
     "href": "index.html#find-a-method",
     "title": "Research with R",
     "section": "Find a Method",
-    "text": "Find a Method\n\n\n\nI want to\nLook at\n\n\n\n\nCompare two groups with a yes or no result\nClinical trial\n\n\nCompare a number between two groups\nMaternal health\n\n\nCompare three or more groups\nEcology\n\n\nAnalyse an experiment with blocks or batches\nPlant science\n\n\nCompare the same people or animals over time\nNeuroscience\n\n\nStudy how a number changes with another number\nGlobal health and environmental health\n\n\nAdjust for age, sex or other variables\nEpidemiology\n\n\nStudy the time until something happens\nCancer research\n\n\nCalculate concentrations from a standard curve\nLaboratory\n\n\nFind genes that change in RNA sequencing\nGene expression\n\n\nLook at results from a GWAS\nGenetics",
+    "text": "Find a Method\n\n\n\nI want to\nLook at\n\n\n\n\nCompare two groups with a yes or no result\nClinical trial\n\n\nCompare a number between two groups\nMaternal health\n\n\nCompare three or more groups\nEcology\n\n\nAnalyse an experiment with blocks or batches\nPlant science\n\n\nCompare the same people or animals over time\nNeuroscience\n\n\nStudy how a number changes with another number\nGlobal health and environmental health\n\n\nAdjust for age, sex or other variables\nEpidemiology\n\n\nStudy the time until something happens\nCancer research\n\n\nCalculate concentrations from a standard curve\nLaboratory\n\n\nFind genes that change in RNA sequencing\nGene expression\n\n\nClean an Excel file with mistakes\nClean a Messy File\n\n\nLook at results from a GWAS\nGenetics",
     "crumbs": [
       "Course Overview"
     ]
@@ -64,7 +64,7 @@
     "href": "index.html#then-do-it-with-your-own-data",
     "title": "Research with R",
     "section": "Then Do It with Your Own Data",
-    "text": "Then Do It with Your Own Data\nWhen you have done two or three case studies, it is your turn.\n\nPlan Your Project helps you to write a plan, and gives you folders and a document to start from.\nYour Own Case Study takes you through the steps, with a list to check your work. If you don’t have data yet, it shows you where to find some.",
+    "text": "Then Do It with Your Own Data\nWhen you have done two or three case studies, it is your turn.\n\nClean a Messy File shows you how to find and fix the mistakes in an Excel file. The data is made up, so you can practise safely.\nPlan Your Project helps you to write a plan, and gives you folders and a document to start from.\nYour Own Case Study takes you through the steps, with a list to check your work. If you don’t have data yet, it shows you where to find some.",
     "crumbs": [
       "Course Overview"
     ]
@@ -1510,6 +1510,105 @@
     ]
   },
   {
+    "objectID": "programme/messy-data.html",
+    "href": "programme/messy-data.html",
+    "title": "Clean a Messy File",
+    "section": "",
+    "text": "1. The Question\nThe files in the case studies are quite tidy. Your own file is probably not. Here you clean a file with the mistakes that people really make in Excel.\nIn this made-up study, chance put 64 people in a walking group or a control group. Two people measured the resting heart rate before the study and after 12 weeks, and typed the numbers in Excel. We want to compare the change in the two groups.",
+    "crumbs": [
+      "Your Own Project",
+      "Clean a Messy File (Easy)"
+    ]
+  },
+  {
+    "objectID": "programme/messy-data.html#get-the-data",
+    "href": "programme/messy-data.html#get-the-data",
+    "title": "Clean a Messy File",
+    "section": "2. Get the Data",
+    "text": "2. Get the Data\nInstall one new package. readxl came with tidyverse, so you have it already.\n\ninstall.packages(\"janitor\")\n\nDownload the file to your data folder. You need mode = \"wb\" for Excel files on Windows.\n\ndownload.file(\"https://sufyansuleman.github.io/R_research/data/messy/walking_study.xlsx\",\n              \"data/walking_study.xlsx\", mode = \"wb\")\n\nOpen it in Excel first and look at it. Then close it, and don’t change anything. All changes are made in R, so you can always see what you did.\n\nlibrary(tidyverse)\nlibrary(readxl)\nlibrary(janitor)\n\n\nfile &lt;- \"data/walking_study.xlsx\"\n\nThe first three lines are a title, a note and an empty line. Skip them, so the column names come first. Read everything as text, so R doesn’t guess and no value is lost.\n\nraw &lt;- read_excel(file, skip = 3, col_types = \"text\")\n\nglimpse(raw)\n\nRows: 68\nColumns: 6\n$ `Person ID`                 &lt;chr&gt; \"P01\", \"P02\", \"P03\", \"P04\", \"P05\", \"P06\", …\n$ Group                       &lt;chr&gt; \"Walking\", \"Control\", \"control\", \"Control\"…\n$ `Birth date`                &lt;chr&gt; \"33176\", \"26159\", \"29891\", \"31517\", \"02/09…\n$ `Heart rate BEFORE`         &lt;chr&gt; \"61\", \"61\", \"75\", \"79\", \"78\", \"59\", \"74\", …\n$ `Heart rate after 12 weeks` &lt;chr&gt; \"63\", \"54\", \"79\", \"80\", \"77\", \"55\", NA, \"7…\n$ Comments                    &lt;chr&gt; NA, NA, NA, NA, NA, NA, \"moved to another …\n\n\nThe birth dates look strange. We will fix them in a moment.",
+    "crumbs": [
+      "Your Own Project",
+      "Clean a Messy File (Easy)"
+    ]
+  },
+  {
+    "objectID": "programme/messy-data.html#clean-the-data",
+    "href": "programme/messy-data.html#clean-the-data",
+    "title": "Clean a Messy File",
+    "section": "3. Clean the Data",
+    "text": "3. Clean the Data\nDon’t fix things one by one when you see them. Go through the same list every time.\n\n\n\n\n\n\n\nLook for\nHow\n\n\n\n\nNames that are hard to type\nclean_names()\n\n\nRows that are not people\ntail() and filter()\n\n\nThe same person twice\ndistinct()\n\n\nDifferent spellings\ncount()\n\n\nText in a column of numbers\nfilter() with str_detect()\n\n\nDates as text or numbers\nconvert_to_date()\n\n\nValues that are impossible\nsummary()\n\n\n\n\nThe Names of the Columns\nclean_names() makes all names small letters with _ between the words. Then give the long ones a shorter name.\n\npeople &lt;- raw %&gt;%\n  clean_names() %&gt;%\n  rename(before = heart_rate_before, after = heart_rate_after_12_weeks)\n\nnames(people)\n\n[1] \"person_id\"  \"group\"      \"birth_date\" \"before\"     \"after\"     \n[6] \"comments\"  \n\n\n\n\nRows That Are Not People\n\ntail(people, 3)\n\n# A tibble: 3 × 6\n  person_id group   birth_date before after comments\n  &lt;chr&gt;     &lt;chr&gt;   &lt;chr&gt;      &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt;   \n1 P63       Walking 27296      68     64    &lt;NA&gt;    \n2 P64       Control 29487      76     70    &lt;NA&gt;    \n3 Mean      &lt;NA&gt;    &lt;NA&gt;       73.1   71    &lt;NA&gt;    \n\n\nSomeone calculated the mean in the last row. It isn’t a person, so it must go. There is also an empty row in the middle. Both have no group.\n\npeople &lt;- people %&gt;%\n  filter(!is.na(group))\n\nnrow(people)\n\n[1] 66\n\n\nThere should be 64 people, but there are 66 rows. Is anybody there twice?\n\npeople %&gt;%\n  count(person_id) %&gt;%\n  filter(n &gt; 1)\n\n# A tibble: 2 × 2\n  person_id     n\n  &lt;chr&gt;     &lt;int&gt;\n1 P20           2\n2 P55           2\n\n\ndistinct() removes rows that are exactly the same.\n\npeople &lt;- people %&gt;%\n  distinct()\n\nnrow(people)\n\n[1] 64\n\n\nNow there are 64. If the two rows were different, distinct() would keep both, and you would have to find out which one is right.\n\n\nDifferent Spellings\n\npeople %&gt;%\n  count(group)\n\n# A tibble: 8 × 2\n  group       n\n  &lt;chr&gt;   &lt;int&gt;\n1 CONTROL     2\n2 Contol      1\n3 Control    25\n4 WALKING     2\n5 Walk        2\n6 Walking    24\n7 control     4\n8 walking     4\n\n\nR sees Control, control and Contol as different groups. Make all letters small, and look at how the word begins.\n\npeople &lt;- people %&gt;%\n  mutate(\n    group_typed = group,\n    group = case_when(\n      str_starts(str_to_lower(group), \"walk\") ~ \"Walking\",\n      str_starts(str_to_lower(group), \"cont\") ~ \"Control\"\n    )\n  )\n\npeople %&gt;%\n  count(group, group_typed)\n\n# A tibble: 8 × 3\n  group   group_typed     n\n  &lt;chr&gt;   &lt;chr&gt;       &lt;int&gt;\n1 Control CONTROL         2\n2 Control Contol          1\n3 Control Control        25\n4 Control control         4\n5 Walking WALKING         2\n6 Walking Walk            2\n7 Walking Walking        24\n8 Walking walking         4\n\n\nAlways compare the new and the old column like this. Every spelling is in the right group.\n\n\nText in a Column of Numbers\nWhich heart rates are not just a number? \"^[0-9]+$\" means “only digits from the beginning to the end”.\n\npeople %&gt;%\n  filter(!str_detect(before, \"^[0-9]+$\") | !str_detect(after, \"^[0-9]+$\")) %&gt;%\n  select(person_id, before, after, comments)\n\n# A tibble: 5 × 4\n  person_id before after comments           \n  &lt;chr&gt;     &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt;              \n1 P10       73 bpm 75    &lt;NA&gt;               \n2 P18       77     80bpm &lt;NA&gt;               \n3 P33       62 bpm 61    &lt;NA&gt;               \n4 P52       ?      62    machine didn't work\n5 P61       79     -     &lt;NA&gt;               \n\n\nThe unit is easy. parse_number() takes the number out of 73 bpm. The signs ? and - mean that the value is missing.\nThere is one more. Sort the numbers and look at the highest ones.\n\npeople %&gt;%\n  mutate(after_number = parse_number(after, na = c(\"\", \"NA\", \"?\", \"-\"))) %&gt;%\n  arrange(desc(after_number)) %&gt;%\n  select(person_id, after, comments) %&gt;%\n  head(4)\n\n# A tibble: 4 × 3\n  person_id after comments      \n  &lt;chr&gt;     &lt;chr&gt; &lt;chr&gt;         \n1 P36       999   ill on the day\n2 P50       999   &lt;NA&gt;          \n3 P45       560   &lt;NA&gt;          \n4 P38       90    &lt;NA&gt;          \n\n\nNobody has a heart rate of 999. It is an old way to write “missing”, and one of the comments says that the person was ill. Tell R about all three signs.\n\nmissing_signs &lt;- c(\"\", \"NA\", \"?\", \"-\", \"999\")\n\npeople &lt;- people %&gt;%\n  mutate(\n    before = parse_number(before, na = missing_signs),\n    after = parse_number(after, na = missing_signs)\n  )\n\n\n\nDates\nExcel saves a date as the number of days since 1900. So 33176 is a date, but 02/09/1988 was typed as text. convert_to_date() from janitor can read both. dmy says that the text has the day first, then the month and the year.\n\npeople &lt;- people %&gt;%\n  mutate(birth_date = convert_to_date(birth_date, character_fun = dmy))\n\nIs 02/09/1988 in September or in February? The file can’t tell you. Here, other dates such as 18/08/1979 can only have the day first. If you are not sure, ask the person who typed it.\n\n\nValues That Are Impossible\n\npeople %&gt;%\n  select(birth_date, before, after) %&gt;%\n  summary()\n\n   birth_date             before          after       \n Min.   :1950-05-23   Min.   :59.00   Min.   : 54.00  \n 1st Qu.:1962-08-27   1st Qu.:67.00   1st Qu.: 64.50  \n Median :1972-04-11   Median :74.00   Median : 71.00  \n Mean   :1972-06-01   Mean   :73.11   Mean   : 79.42  \n 3rd Qu.:1980-04-30   3rd Qu.:78.00   3rd Qu.: 78.50  \n Max.   :2062-08-19   Max.   :89.00   Max.   :560.00  \n                      NA's   :1       NA's   :5       \n\n\nTwo values can’t be right. One person is born in 2062, and one has a heart rate of 560.\n\npeople %&gt;%\n  filter(birth_date &gt; ymd(\"2026-01-01\") | after &gt; 200) %&gt;%\n  select(person_id, birth_date, before, after)\n\n# A tibble: 2 × 4\n  person_id birth_date before after\n  &lt;chr&gt;     &lt;date&gt;      &lt;dbl&gt; &lt;dbl&gt;\n1 P41       2062-08-19     67    55\n2 P45       1978-11-03     62   560\n\n\nIt was probably 1962 and 56. But “probably” is a guess. Look at the paper form or ask. If you can’t find out, make the value missing.\n\npeople &lt;- people %&gt;%\n  mutate(\n    birth_date = if_else(birth_date &gt; ymd(\"2026-01-01\"), NA, birth_date),\n    after = if_else(after &gt; 200, NA, after)\n  )\n\nWe remove the value and not the person. The other values of that person are fine.\n\n\nSave the Clean Data\nCalculate the change and the age on the first day of the study, 2 March 2026.\n\nwalking &lt;- people %&gt;%\n  mutate(\n    change = after - before,\n    age = as.numeric(ymd(\"2026-03-02\") - birth_date) / 365.25\n  ) %&gt;%\n  select(person_id, group, age, before, after, change)\n\n\nwrite_csv(walking, \"data/walking_clean.csv\")\n\nThe Excel file is still as it was. If you find a new mistake, add a line of code and run it all again.",
+    "crumbs": [
+      "Your Own Project",
+      "Clean a Messy File (Easy)"
+    ]
+  },
+  {
+    "objectID": "programme/messy-data.html#summarise",
+    "href": "programme/messy-data.html#summarise",
+    "title": "Clean a Messy File",
+    "section": "4. Summarise",
+    "text": "4. Summarise\nHow many people have both measurements?\n\nwalking %&gt;%\n  group_by(group) %&gt;%\n  summarise(\n    people = n(),\n    with_change = sum(!is.na(change)),\n    mean_age = mean(age, na.rm = TRUE),\n    mean_before = mean(before, na.rm = TRUE),\n    mean_change = mean(change, na.rm = TRUE)\n  )\n\n# A tibble: 2 × 6\n  group   people with_change mean_age mean_before mean_change\n  &lt;chr&gt;    &lt;int&gt;       &lt;int&gt;    &lt;dbl&gt;       &lt;dbl&gt;       &lt;dbl&gt;\n1 Control     32          30     56.0        74.0       0.767\n2 Walking     32          27     54.3        72.2      -4.81 \n\n\nWe can calculate the change for 57 of the 64 people. Five are missing in the walking group and two in the control group. The heart rate fell in the walking group and was almost the same in the control group.",
+    "crumbs": [
+      "Your Own Project",
+      "Clean a Messy File (Easy)"
+    ]
+  },
+  {
+    "objectID": "programme/messy-data.html#plot",
+    "href": "programme/messy-data.html#plot",
+    "title": "Clean a Messy File",
+    "section": "5. Plot",
+    "text": "5. Plot\n\nwalking %&gt;%\n  filter(!is.na(change)) %&gt;%\n  ggplot(aes(x = group, y = change)) +\n  geom_hline(yintercept = 0, linetype = \"dashed\") +\n  geom_jitter(width = 0.1, height = 0, color = \"#0072B2\", alpha = 0.6) +\n  stat_summary(fun = mean, geom = \"crossbar\", width = 0.4) +\n  labs(x = \"Group\", y = \"Change in heart rate (beats per minute)\") +\n  theme_classic()\n\n\n\n\n\n\n\n\nNo point is far away from the others, so we have probably found the big mistakes.\n\nggsave(\"results/walking.png\", width = 5.5, height = 3.8, dpi = 300)",
+    "crumbs": [
+      "Your Own Project",
+      "Clean a Messy File (Easy)"
+    ]
+  },
+  {
+    "objectID": "programme/messy-data.html#test-and-write",
+    "href": "programme/messy-data.html#test-and-write",
+    "title": "Clean a Messy File",
+    "section": "6. Test and Write",
+    "text": "6. Test and Write\nWe compare a number, the change, between two separate groups. This is a t-test, as in Maternal Health.\n\nt.test(change ~ group, data = walking)\n\n\n    Welch Two Sample t-test\n\ndata:  change by group\nt = 3.7155, df = 53.705, p-value = 0.0004845\nalternative hypothesis: true difference in means between group Control and group Walking is not equal to 0\n95 percent confidence interval:\n 2.569355 8.593608\nsample estimates:\nmean in group Control mean in group Walking \n            0.7666667            -4.8148148 \n\n\n\nThe resting heart rate fell by 4.8 beats per minute in the walking group and rose by 0.8 in the control group (difference 5.6, 95% CI 2.6 to 8.6, p &lt; 0.001, Welch’s t-test, n = 27 and 30 people).\n\nA reader must also know what you did with the data. Write it in the methods.\n\nTwo people were typed twice, and we removed the copies. We set two impossible values to missing, one birth date and one heart rate. For seven of the 64 people we couldn’t calculate the change, because a measurement was missing or impossible, and we left them out of the test.\n\nBe careful. Five of the seven are from the walking group. If people stopped because walking was hard for them, the result looks better than it is. Always ask why a value is missing.\nWe made this file with a computer, and we chose that walking lowers the heart rate by 5. So here we know that the cleaning gave a good answer. With real data you never know, so write down every step.",
+    "crumbs": [
+      "Your Own Project",
+      "Clean a Messy File (Easy)"
+    ]
+  },
+  {
+    "objectID": "programme/messy-data.html#check-your-understanding",
+    "href": "programme/messy-data.html#check-your-understanding",
+    "title": "Clean a Messy File",
+    "section": "Check Your Understanding",
+    "text": "Check Your Understanding\n\nWhy do we read all columns as text? It makes the file smallerR doesn’t guess, so we see every value as it was typedR can only calculate with text\nA person has a heart rate of 560, and you can’t ask anybody. What do you do? Change it to 56Remove the person from the fileMake the value missing, and write that you did it\nTrue or false? It is best to correct the mistakes directly in the Excel file. TRUEFALSE",
+    "crumbs": [
+      "Your Own Project",
+      "Clean a Messy File (Easy)"
+    ]
+  },
+  {
+    "objectID": "programme/messy-data.html#try-it-yourself",
+    "href": "programme/messy-data.html#try-it-yourself",
+    "title": "Clean a Messy File",
+    "section": "Try It Yourself",
+    "text": "Try It Yourself\n\nWhat happens if you forget 999 and 560? Calculate the mean of after in each group with these values in the data.\nPeople with a high heart rate before the study often have a lower one the next time, also without walking. Use lm() to compare after between the groups and adjust for before.\n\n\n\n\n\n\n\nTipTask 1, click to see solution\n\n\n\n\n\n\nraw %&gt;%\n  clean_names() %&gt;%\n  filter(!is.na(group)) %&gt;%\n  distinct() %&gt;%\n  mutate(\n    group = if_else(str_starts(str_to_lower(group), \"walk\"), \"Walking\", \"Control\"),\n    after = parse_number(heart_rate_after_12_weeks, na = c(\"\", \"NA\", \"?\", \"-\"))\n  ) %&gt;%\n  group_by(group) %&gt;%\n  summarise(mean_after = mean(after, na.rm = TRUE))\n\n# A tibble: 2 × 2\n  group   mean_after\n  &lt;chr&gt;        &lt;dbl&gt;\n1 Control       105.\n2 Walking       115.\n\n\nBoth means are now above 100, and the walking group looks worse than the control group. Three wrong numbers were enough to turn the answer around, and R gave no error.\n\n\n\n\n\n\n\n\n\nTipTask 2, click to see solution\n\n\n\n\n\n\nlibrary(broom)\n\nlm(after ~ group + before, data = walking) %&gt;%\n  tidy(conf.int = TRUE) %&gt;%\n  filter(term == \"groupWalking\") %&gt;%\n  select(term, estimate, conf.low, conf.high)\n\n# A tibble: 1 × 4\n  term         estimate conf.low conf.high\n  &lt;chr&gt;           &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;\n1 groupWalking    -5.91    -8.90     -2.92\n\n\nThe heart rate is 5.9 beats lower in the walking group for people who had the same heart rate before (95% CI 2.9 to 8.9). The answer is almost the same as before. Many researchers prefer this model for trials with a measurement before and after.",
+    "crumbs": [
+      "Your Own Project",
+      "Clean a Messy File (Easy)"
+    ]
+  },
+  {
+    "objectID": "programme/messy-data.html#use-it-for-your-own-study",
+    "href": "programme/messy-data.html#use-it-for-your-own-study",
+    "title": "Clean a Messy File",
+    "section": "Use It for Your Own Study",
+    "text": "Use It for Your Own Study\nCopy the code to a new document, and go through the table in step 3 with your own file. These things are common too.\n\nColors. R can’t see that a cell is yellow. Make a new column in a copy of the file and write what the color means.\nSeveral sheets. excel_sheets(file) shows their names. Use sheet = in read_excel().\nA comma in numbers, such as 7,5. Use parse_number(x, locale = locale(decimal_mark = \",\")).\nNames or ID numbers of real people. Remove them before you share the file with anybody.\n\nAre you still collecting data? Then read the Ten Rules for a Good Spreadsheet, and you will have much less to clean.\nData source. Made up for this course. The code that makes the file is in R/make-walking-data.R.\nWhat’s next. Go to Plan Your Project.",
+    "crumbs": [
+      "Your Own Project",
+      "Clean a Messy File (Easy)"
+    ]
+  },
+  {
     "objectID": "programme/plan-your-project.html",
     "href": "programme/plan-your-project.html",
     "title": "Plan Your Project",
@@ -1580,7 +1679,7 @@
     "href": "programme/plan-your-project.html#start-from-this-document",
     "title": "Plan Your Project",
     "section": "6. Start from This Document",
-    "text": "6. Start from This Document\nMake a new Quarto document called analysis.qmd and paste this into it. It has the same steps as the case studies.\n---\ntitle: \"My question\"\nauthor: \"My name\"\ndate: today\nformat:\n  html:\n    toc: true\n    embed-resources: true\n---\n\n## 1. The question\n\n## 2. Get the data\n\n```{r}\nlibrary(tidyverse)\n\nraw &lt;- read_csv(\"data_raw/my_file.csv\")\nglimpse(raw)\n```\n\n## 3. Clean the data\n\n```{r}\nclean &lt;- raw %&gt;%\n  rename() %&gt;%\n  mutate() %&gt;%\n  filter()\n\n# how many rows did I lose, and why?\nnrow(raw)\nnrow(clean)\n\nwrite_csv(clean, \"data/clean.csv\")\n```\n\n## 4. Summarise\n\n```{r}\nclean %&gt;%\n  group_by() %&gt;%\n  summarise(n = n())\n```\n\n## 5. Plot\n\n```{r}\nggplot(clean, aes())\n\nggsave(\"results/figure_1.png\", width = 6, height = 4, dpi = 300)\n```\n\n## 6. Test and write\n\n## What this study can't tell\n\n## Versions\n\n```{r}\nsessionInfo()\n```\nembed-resources: true puts the figures inside the HTML file, so you can send one file to your supervisor.\nIn step 6, also check that your test or model suits the data. Copy the check from the case study with the same method.\n\n\n\nMethod\nSee the check in\n\n\n\n\nt-test\nMaternal Health\n\n\nANOVA\nEcology\n\n\nLinear regression\nEnvironmental Health\n\n\nCox model\nCancer Research",
+    "text": "6. Start from This Document\nMake a new Quarto document called analysis.qmd and paste this into it. It has the same steps as the case studies.\n---\ntitle: \"My question\"\nauthor: \"My name\"\ndate: today\nformat:\n  html:\n    toc: true\n    embed-resources: true\n---\n\n## 1. The question\n\n## 2. Get the data\n\n```{r}\nlibrary(tidyverse)\n\nraw &lt;- read_csv(\"data_raw/my_file.csv\")\nglimpse(raw)\n```\n\n## 3. Clean the data\n\n```{r}\nclean &lt;- raw %&gt;%\n  rename() %&gt;%\n  mutate() %&gt;%\n  filter()\n\n# how many rows did I lose, and why?\nnrow(raw)\nnrow(clean)\n\nwrite_csv(clean, \"data/clean.csv\")\n```\n\n## 4. Summarise\n\n```{r}\nclean %&gt;%\n  group_by() %&gt;%\n  summarise(n = n())\n```\n\n## 5. Plot\n\n```{r}\nggplot(clean, aes())\n\nggsave(\"results/figure_1.png\", width = 6, height = 4, dpi = 300)\n```\n\n## 6. Test and write\n\n## What this study can't tell\n\n## Versions\n\n```{r}\nsessionInfo()\n```\nembed-resources: true puts the figures inside the HTML file, so you can send one file to your supervisor.\nIs your file messy? Clean a Messy File has a list of what to look for in step 3.\nIn step 6, also check that your test or model suits the data. Copy the check from the case study with the same method.\n\n\n\nMethod\nSee the check in\n\n\n\n\nt-test\nMaternal Health\n\n\nANOVA\nEcology\n\n\nLinear regression\nEnvironmental Health\n\n\nCox model\nCancer Research",
     "crumbs": [
       "Your Own Project",
       "Plan Your Project"
@@ -1822,7 +1921,7 @@
     "href": "appendix/troubleshooting.html#still-stuck",
     "title": "Appendix C — Troubleshooting & FAQ",
     "section": "C.12 Still Stuck?",
-    "text": "C.12 Still Stuck?\n\nOpen the help page of a function with a question mark, for example ?left_join. See Read a Help Page.\nSearch for the error message on Stack Overflow or in the Posit Community. Leave out your own file names, and never post data about people.\nLook up new words in the Glossary.\nTake a break. Many errors are easy to see ten minutes later.",
+    "text": "C.12 Still Stuck?\n\nOpen the help page of a function with a question mark, for example ?left_join. See Read a Help Page.\nSearch for the error message on Stack Overflow or in the Posit Community. Leave out your own file names, and never post data about people.\nLook up new words in the Glossary.\nDid you find a mistake in the course? Choose Report a problem on the page. You need a free GitHub account, and everybody can read what you write.\nTake a break. Many errors are easy to see ten minutes later.",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>C</span>  <span class='chapter-title'>Troubleshooting & FAQ</span>"
