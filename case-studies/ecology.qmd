@@ -155,6 +155,17 @@ TukeyHSD(model) %>%
 **Be careful.** Nobody chose the use of the fields by chance. The conservation sites may be wetter or have poorer soil, and this may be the real reason. The number of
 species also doesn't tell you **which** species they are. A field with few but rare species can be more valuable.
 
+## Check Your Understanding
+
+1. What is `n` in the test?
+`r mcq(c(answer = "The 20 sites", "The 30 plant species", "All the plants that were found"))`
+
+2. ANOVA gives a small p-value. Why do we also use Tukey's test?
+`r mcq(c("To make the p-value smaller", answer = "To see which groups are different from each other", "To look for missing values"))`
+
+3. True or false? The study shows that nature conservation lowers the number of species.
+`r torf(FALSE)`
+
 ## Try It Yourself
 
 1.  `moisture` goes from 1 (dry) to 5 (wet). How many sites of each use are there at each level?

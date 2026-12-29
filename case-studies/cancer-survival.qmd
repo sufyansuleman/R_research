@@ -184,6 +184,17 @@ The p-value is 0.48, so there is no sign of a problem.
 
 **Be careful.** Patients in a trial are often younger and healthier than other patients, so the effect may be different in a normal hospital. The trial is also old, and there are newer treatments now.
 
+## Check Your Understanding
+
+1. A patient was still alive when the study ended. What do we know?
+`r mcq(c(answer = "The patient lived at least until then", "The patient was cured", "Nothing, so we leave the patient out"))`
+
+2. What does a hazard ratio of 0.69 mean here?
+`r mcq(c("31% of the patients died", "Patients lived 31% longer", answer = "At any time, the risk of dying was 31% lower"))`
+
+3. True or false? In the `colon` data, each patient has only one row.
+`r torf(FALSE)`
+
 ## Try It Yourself
 
 1.  Use the rows with `etype == 1`, the time until the cancer came back. What is the hazard ratio for both medicines?

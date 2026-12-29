@@ -1,0 +1,200 @@
+# Maternal Health, Birth Weight and Smoking {.unnumbered #sec-case-birth-weight}
+
+```{r setup}
+#| include: false
+#| eval: true
+source(here::here("R/functions.R"))
+source(here::here("R/load-packages.R"))
+knitr::opts_knit$set(root.dir = here::here())
+```
+
+::: {.callout-note appearance="default" icon="false"}
+## Case Study Overview
+
+**Estimated time.** About 30 minutes
+
+**Level.** Easy
+
+**The question.** Do babies weigh less when the mother smokes?
+
+**The data.** 189 births at a hospital in the USA in 1986
+
+**What you practise.** `mutate()`, `case_when()`, `group_by()`, `summarise()`, a plot of two groups and a t-test
+
+**The method.** Learn more in [Two Separate Groups](https://sufyansuleman.github.io/R_analysis/sessions/stats-tests.html#two-separate-groups).
+:::
+
+## 1. The Question
+
+Small babies have a higher risk of health problems. We want to know if babies weigh less when the mother smokes during pregnancy.
+
+We compare **one number**, the birth weight, between **two separate groups** of mothers. This is one of the most common questions in research.
+
+## 2. Get the Data
+
+`birthwt` is in the package `MASS`, which comes with R.
+
+```{r}
+#| message: false
+#| warning: false
+library(tidyverse)
+library(broom)
+
+births <- MASS::birthwt
+
+glimpse(births)
+```
+
+`MASS::birthwt` takes the data without loading the package. `MASS` also has a function called `select()`, and it would hide the one from tidyverse.
+
+Each row is one birth. We need these columns.
+
+| Column | Meaning |
+|---|---|
+| `bwt` | Birth weight, in grams |
+| `smoke` | 1 if the mother smoked during pregnancy, 0 if not |
+| `race` | 1 white, 2 black, 3 other, as written in the study |
+
+## 3. Clean the Data
+
+Change the numbers to clear words and keep the columns we need.
+
+```{r}
+babies <- births %>%
+  mutate(
+    smoking = if_else(smoke == 1, "Smoker", "Non-smoker"),
+    race = case_when(
+      race == 1 ~ "White",
+      race == 2 ~ "Black",
+      race == 3 ~ "Other"
+    )
+  ) %>%
+  select(smoking, race, weight = bwt)
+
+head(babies)
+```
+
+Check for missing values, and look at the lowest and the highest weight.
+
+```{r}
+babies %>%
+  summarise(
+    missing = sum(is.na(weight)),
+    lowest = min(weight),
+    highest = max(weight)
+  )
+```
+
+Nothing is missing, and a weight from 709 to 4990 g is possible for a baby.
+
+## 4. Summarise
+
+```{r}
+babies %>%
+  group_by(smoking) %>%
+  summarise(babies = n(), mean_weight = mean(weight), sd = sd(weight))
+```
+
+The mean is 3056 g for non-smokers and 2772 g for smokers. The groups don't have the same size, and that is fine.
+
+## 5. Plot
+
+```{r}
+#| fig-width: 5.5
+#| fig-height: 3.8
+#| fig-alt: "Birth weight of 189 babies in two groups, with one point for each baby and a line at each mean. The mean is lower for babies of smokers, but the two groups overlap a lot"
+ggplot(babies, aes(x = smoking, y = weight)) +
+  geom_jitter(width = 0.1, height = 0, color = "#0072B2", alpha = 0.6) +
+  stat_summary(fun = mean, geom = "crossbar", width = 0.4) +
+  labs(x = "Mother", y = "Birth weight (g)") +
+  theme_classic()
+```
+
+The mean is lower for smokers, but the groups overlap a lot. Some smokers have large babies, and some non-smokers have small ones. So the result is about the
+**mean** and not about each baby.
+
+Save the figure in your `results` folder. `ggsave()` takes the last plot you made.
+
+```{r}
+#| label: save-figure
+#| eval: false
+ggsave("results/birth_weight.png", width = 5.5, height = 3.8, dpi = 300)
+```
+
+## 6. Test and Write
+
+We compare the means of two separate groups, so we use a t-test. Write the number first, then `~` and the group.
+
+```{r}
+t.test(weight ~ smoking, data = babies)
+```
+
+R uses **Welch's t-test**, which also works when the groups have different sizes or a different spread. Look at three things.
+
+-   **The means** are in the last line. The difference is 3056 - 2772 = 284 g.
+-   **The confidence interval** goes from 79 to 489 g. It doesn't contain 0.
+-   **The p-value** is 0.007.
+
+R takes the first group minus the second, in alphabetical order. The interval is above 0, so the **non-smokers** have the heavier babies.
+
+> Babies of mothers who smoked weighed 284 g less than babies of mothers who didn't smoke (mean 2772 g and 3056 g, 95% CI of the difference 79 to 489 g, p = 0.007, Welch's
+> t-test, n = 74 and 115 babies).
+
+**Be careful.** Chance didn't decide who smoked, so the two groups can be different in other ways too. This study alone can't show that smoking is the **cause**. We believe it is,
+because many larger studies have found the same. Also, 31% of these babies weighed less than 2500 g. In the whole country it was about 7%. So these babies are not typical, and you
+can't use the means for all births.
+
+## Check Your Understanding
+
+1. Why don't we use a paired t-test here?
+`r mcq(c("The groups are too large", answer = "Each baby is in only one of the groups", "Birth weight is not a number"))`
+
+2. The 95% confidence interval is 79 to 489 g. What does it tell you?
+`r mcq(c(answer = "The true difference may be small or large, but probably not 0", "95% of the babies weigh from 79 to 489 g", "The difference is certainly 284 g"))`
+
+3. True or false? Every baby of a smoker weighs less than every baby of a non-smoker.
+`r torf(FALSE)`
+
+## Try It Yourself
+
+1.  A birth weight below 2500 g is called **low birth weight**. What percentage of the babies has it in each group? Test the difference, as in the [clinical trial](clinical-trial.qmd).
+2.  Use `lm()` to adjust for `race`. What happens to the difference between smokers and non-smokers?
+
+::: {.callout-tip collapse="true" title="Task 1, click to see solution"}
+```{r}
+babies %>%
+  group_by(smoking) %>%
+  summarise(babies = n(), low = sum(weight < 2500), percent = 100 * mean(weight < 2500))
+
+prop.test(x = c(30, 29), n = c(74, 115))
+```
+
+Of the babies of smokers 41% had a low birth weight, and of the others 25%. The difference is 15 percentage points (95% CI 0.5 to 30).
+:::
+
+::: {.callout-tip collapse="true" title="Task 2, click to see solution"}
+```{r}
+lm(weight ~ smoking + race, data = babies) %>%
+  tidy(conf.int = TRUE) %>%
+  filter(term == "smokingSmoker") %>%
+  select(term, estimate, conf.low, conf.high)
+
+babies %>%
+  group_by(race) %>%
+  summarise(mothers = n(), smokers_percent = 100 * mean(smoking == "Smoker"), mean_weight = mean(weight))
+```
+
+The difference grows from 284 g to 429 g (95% CI 214 to 644). White mothers smoked most often, but they also had the heaviest babies on average. This hid a part of the difference. It is
+**confounding**. In a study like this, race often stands for differences in living conditions and health care.
+:::
+
+## Use It for Your Own Study
+
+Use the same code for any number in two separate groups, such as blood pressure in patients and controls, or the length of plants with and without a treatment. You need one row for each
+person, animal or plant.
+
+-   The same people measured twice? Use a paired test, as in the [neuroscience](neuroscience.qmd) case study.
+-   Three or more groups? Look at [ecology](ecology.qmd).
+-   A few very extreme values? See [Tests Based on Ranks](https://sufyansuleman.github.io/R_analysis/sessions/stats-tests.html#tests-based-on-ranks).
+
+**Data source.** `birthwt` in the R package `MASS`, collected at Baystate Medical Center in Springfield, Massachusetts, in 1986. Published in Hosmer and Lemeshow (1989), Applied Logistic Regression.

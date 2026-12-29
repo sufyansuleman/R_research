@@ -35,6 +35,8 @@ book:
     chapters:
     - text: "Clinical Trial (Easy)"
       href: case-studies/clinical-trial.qmd
+    - text: "Maternal Health (Easy)"
+      href: case-studies/birth-weight.qmd
     - text: "Global Health (Easy)"
       href: case-studies/global-health.qmd
     - text: "Infectious Disease (Easy)"

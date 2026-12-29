@@ -4,6 +4,8 @@
 
 -   **Clinical Trial.** Medical Research Council (1948). *Streptomycin treatment of pulmonary tuberculosis*. BMJ, 2(4582), 769-782.
     <https://doi.org/10.1136/bmj.2.4582.769>. From the R package `medicaldata`.
+-   **Maternal Health.** Hosmer, D. W., & Lemeshow, S. (1989). *Applied Logistic Regression*. Wiley. The data `birthwt` is in the R package `MASS`,
+    which comes with R.
 -   **Global Health.** Bryan, J. (2025). *gapminder: Data from Gapminder*. R package. <https://doi.org/10.5281/zenodo.594018>.
 -   **Infectious Disease.** World Health Organization. *Estimates of tuberculosis burden, 2000 to 2024*. Downloaded on 28 December 2026.
     <https://extranet.who.int/tme/generateCSV.asp?ds=estimates>.

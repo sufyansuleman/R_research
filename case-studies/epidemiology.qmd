@@ -433,6 +433,17 @@ NHANES, report the weighted result.** Most cohorts, such as patients from one ho
 
 Say this openly in the discussion. Reviewers will ask.
 
+## Check Your Understanding
+
+1. Why don't we adjust for blood pressure?
+`r mcq(c("It has nothing to do with diabetes", answer = "It can be a result of obesity", "NHANES doesn't measure it"))`
+
+2. What does an odds ratio of 3.8 mean?
+`r mcq(c(answer = "The odds of diabetes are 3.8 times as high", "3.8 times as many people have diabetes", "3.8% more people have diabetes"))`
+
+3. Why do we use survey weights to describe adults in the USA?
+`r mcq(c("To make the confidence interval narrower", "To replace missing values", answer = "Some groups were invited more often than others"))`
+
 ## Try It Yourself
 
 1.  Many studies also adjust for ethnicity, `RIDRETH3`. The codes are 1 Mexican American, 2 other Hispanic, 3 non-Hispanic White, 4

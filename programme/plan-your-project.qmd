@@ -21,7 +21,8 @@ Forget the topic for a moment and look at the **shape** of the data.
 | Your data | Case study to copy from |
 |---|---|
 | Two groups and a yes or no result | [Clinical Trial](../case-studies/clinical-trial.qmd) |
-| Two groups and a number | [Plant Science](../case-studies/plant-science.qmd) |
+| Two groups and a number | [Maternal Health](../case-studies/birth-weight.qmd) |
+| An experiment with blocks or batches | [Plant Science](../case-studies/plant-science.qmd) |
 | Three or more groups and a number | [Ecology](../case-studies/ecology.qmd) |
 | Two numbers for each person or place | [Global Health](../case-studies/global-health.qmd) |
 | The same people, animals or plants many times | [Neuroscience](../case-studies/neuroscience.qmd) |

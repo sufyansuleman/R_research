@@ -4,6 +4,7 @@
 #| include: false
 #| eval: true
 source(here::here("R/functions.R"))
+library(webexercises)
 knitr::opts_knit$set(root.dir = here::here())
 ```
 
@@ -224,6 +225,17 @@ ggsave("results/volcano_plot.png", width = 6.5, height = 4.4, dpi = 300)
 higher and 94 lower.
 
 The cells also came from only four people. A list of genes is a start, and the most important ones must be tested again in new samples.
+
+## Check Your Understanding
+
+1. A gene has a `log2FoldChange` of -1. What happened to it?
+`r mcq(c("It is 1% less active", answer = "It is half as active", "It didn't change"))`
+
+2. Which column do you use to decide if a gene changed?
+`r mcq(c(answer = "padj, because we test thousands of genes", "pvalue, because it is smaller", "log2FoldChange, because it shows the size"))`
+
+3. Why is `cells` in the design?
+`r mcq(c("To compare the four people with each other", "To correct for how much each sample was sequenced", answer = "Treated and untreated cells come from the same person"))`
 
 ## Try It Yourself
 

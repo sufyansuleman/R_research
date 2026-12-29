@@ -1,10 +1,10 @@
 ---
-description: "Free case studies in R for master's students, PhD students and researchers in biology and health. Twelve small projects with real data, from the question to the sentence in your paper."
+description: "Free case studies in R for master's students, PhD students and researchers in biology and health. Thirteen small projects with real data, from the question to the sentence in your paper."
 ---
 
 # Course Overview {.unnumbered}
 
-How do people in your field use R? Here are 12 small projects with real data. Each one goes from the question to the
+How do people in your field use R? Here are 13 small projects with real data. Each one goes from the question to the
 sentence you write in your paper. The code is short and simple, so you can copy it and use it for your own data.
 
 [Start here](programme/before-you-start.qmd){.btn .btn-primary role="button"}
@@ -33,7 +33,7 @@ Follow this order. You don't need to do them all. The menu also shows the level 
 
 | Step | Level | Case studies |
 |---|---|---|
-| 1 | **Easy.** One table and one method | [Clinical trial](case-studies/clinical-trial.qmd), [infectious disease](case-studies/tuberculosis.qmd), [global health](case-studies/global-health.qmd), [environmental health](case-studies/environment.qmd), [plant science](case-studies/plant-science.qmd), [neuroscience](case-studies/neuroscience.qmd) |
+| 1 | **Easy.** One table and one method | [Clinical trial](case-studies/clinical-trial.qmd), [maternal health](case-studies/birth-weight.qmd), [infectious disease](case-studies/tuberculosis.qmd), [global health](case-studies/global-health.qmd), [environmental health](case-studies/environment.qmd), [plant science](case-studies/plant-science.qmd), [neuroscience](case-studies/neuroscience.qmd) |
 | 2 | **Medium.** More steps, or a method that may be new to you | [Ecology](case-studies/ecology.qmd), [laboratory](case-studies/laboratory.qmd), [cancer research](case-studies/cancer-survival.qmd), [genetics](case-studies/genetics.qmd) |
 | 3 | **Hard.** Several files and many steps | [Gene expression](case-studies/gene-expression.qmd), [epidemiology](case-studies/epidemiology.qmd) |
 
@@ -44,6 +44,7 @@ Follow this order. You don't need to do them all. The menu also shows the level 
 | Field | Question | What you practise | Level | Time |
 |---|---|---|---|---|
 | [Clinical trial](case-studies/clinical-trial.qmd) | Did streptomycin help patients with tuberculosis? | Compare two groups with a yes or no result | Easy | 30 min |
+| [Maternal health](case-studies/birth-weight.qmd) | Do babies weigh less when the mother smokes? | Compare a number between two groups with a t-test | Easy | 30 min |
 | [Global health](case-studies/global-health.qmd) | Do people live longer in richer countries? | Log scale, linear regression and confounding | Easy | 30 min |
 | [Infectious disease](case-studies/tuberculosis.qmd) | Are there fewer new cases of tuberculosis in the world? | Rates, countries and changes over time | Easy | 30 min |
 | [Cancer research](case-studies/cancer-survival.qmd) | Do patients live longer with medicine after the operation? | Kaplan-Meier curves and Cox regression | Medium | 45 min |
@@ -77,6 +78,7 @@ Follow this order. You don't need to do them all. The menu also shows the level 
 | I want to | Look at |
 |---|---|
 | Compare two groups with a yes or no result | [Clinical trial](case-studies/clinical-trial.qmd) |
+| Compare a number between two groups | [Maternal health](case-studies/birth-weight.qmd) |
 | Compare three or more groups | [Ecology](case-studies/ecology.qmd) |
 | Analyse an experiment with blocks or batches | [Plant science](case-studies/plant-science.qmd) |
 | Compare the same people or animals over time | [Neuroscience](case-studies/neuroscience.qmd) |
@@ -107,8 +109,9 @@ This is course 3 of four. Each one works on its own, and together they take you 
 3.  **The analysis.** Clean, summarise, plot and test.
 4.  **The result.** A sentence for a paper.
 5.  **Be careful.** What the study can't tell you.
-6.  **Try It Yourself.** Small tasks with a solution that you can open.
-7.  **Use It for Your Own Study.** What to change when you use your own data.
+6.  **Check Your Understanding.** Three questions that give you the answer at once.
+7.  **Try It Yourself.** Small tasks with a solution that you can open.
+8.  **Use It for Your Own Study.** What to change when you use your own data.
 
 New words are in the [Glossary](appendix/glossary.qmd). If you get an error, look in [Troubleshooting & FAQ](appendix/troubleshooting.qmd).
 

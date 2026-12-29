@@ -147,6 +147,17 @@ tidy(model, conf.int = TRUE) %>%
 **Be careful.** Today's weather is like yesterday's, so the days are not completely independent, and the real interval is a little wider. For long series of days, search for
 **time series regression**.
 
+## Check Your Understanding
+
+1. Why do we know so little about June?
+`r mcq(c(answer = "Ozone is missing on 21 of the 30 days", "There was no ozone in June", "June was too cold"))`
+
+2. The model uses `log2(ozone)`. What does `2^estimate` tell you?
+`r mcq(c("How many ppb higher the ozone is for each degree", answer = "How many times higher the ozone is for each degree", "The temperature where the ozone is twice as high"))`
+
+3. True or false? `TRUE ~` at the end of `case_when()` means "all the others".
+`r torf(TRUE)`
+
 ## Try It Yourself
 
 1.  Hot days are often sunny with little wind. Add `wind` and `sun` to the model. Is there still an association with temperature?

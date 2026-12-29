@@ -191,6 +191,17 @@ the uncertainty. So we give their interval and not a p-value.
 **Be careful.** This shows **what** happened and not **why**. Treatment of HIV became common in South Africa in the same years, and HIV makes people get tuberculosis
 more easily. But you need another study to show that this is the reason.
 
+## Check Your Understanding
+
+1. Why do we compare countries with rates and not with the number of cases?
+`r mcq(c("The number of cases is not known", answer = "The countries have different numbers of people", "Rates are always higher"))`
+
+2. How do you calculate the rate for the whole world?
+`r mcq(c("Take the mean of all the country rates", "Take the rate of the largest country", answer = "Add up the cases and the people, and then divide"))`
+
+3. True or false? From 2000 to 2024 the number of cases fell as much in percent as the rate.
+`r torf(FALSE)`
+
 ## Try It Yourself
 
 1.  Plot the rate for your own country and two of its neighbours.

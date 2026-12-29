@@ -135,6 +135,17 @@ glance(model)$r.squared
 **Be careful.** This is about countries, not about persons. We can't say that a person who earns twice as much lives 5 years longer. This mistake is
 called the **ecological fallacy**. Richer countries also have better schools, clean water and more doctors, so income may not be the direct reason.
 
+## Check Your Understanding
+
+1. The slope for `log2(income)` is 5.0. What does it mean?
+`r mcq(c("Life expectancy is 5 years higher when the income is 5 dollars higher", "Life expectancy is 5% higher in rich countries", answer = "Life expectancy is 5 years higher when the income is twice as high"))`
+
+2. Why do we use a log scale for income?
+`r mcq(c(answer = "1000 dollars more matters much more in a poor country than in a rich one", "Some incomes are below 0", "It removes the missing values"))`
+
+3. True or false? The result shows that a person who earns twice as much lives 5 years longer.
+`r torf(FALSE)`
+
 ## Try It Yourself
 
 1.  Add `continent` to the model. What happens to the slope?

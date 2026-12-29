@@ -132,6 +132,17 @@ We can write "increased", because chance decided which plots got nitrogen.
 **Be careful.** This is one field in one year. The soil may already have had enough phosphate. In another place or with other weather, the answer may be different, so field trials are often repeated for
 several years.
 
+## Check Your Understanding
+
+1. Why is `block` in the model?
+`r mcq(c("We want to know which block is best", "There are three types of fertiliser", answer = "The soil is not the same everywhere in the field"))`
+
+2. The confidence interval for phosphate goes from -2.1 to 1.0 kg. What can you say?
+`r mcq(c("Phosphate has no effect at all", answer = "We found no clear effect of phosphate", "Phosphate lowers the yield"))`
+
+3. True or false? We can write that nitrogen "increased" the yield, because chance decided which plots got it.
+`r torf(TRUE)`
+
 ## Try It Yourself
 
 1.  Fit the model **without** `block`. What happens to the confidence interval for nitrogen?

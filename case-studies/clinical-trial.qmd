@@ -175,6 +175,17 @@ Because chance decided the treatment, we can say that streptomycin **caused** th
 **Be careful.** The X-ray after 6 months doesn't tell us how the patients were years later. When the doctors followed them, many bacteria had become resistant to streptomycin. This is why
 tuberculosis is now treated with several medicines at the same time.
 
+## Check Your Understanding
+
+1. Why can we say that streptomycin caused the difference?
+`r mcq(c("The p-value was below 0.001", answer = "Chance decided who got the treatment", "The two groups had almost the same size"))`
+
+2. Among which patients did we see a difference?
+`r mcq(c(answer = "Those in fair or poor condition at the start", "Those in good condition at the start", "All the patients"))`
+
+3. True or false? The 95% confidence interval for the difference in improvement contains 0.
+`r torf(FALSE)`
+
 ## Try It Yourself
 
 1.  How many patients died in each group? Test the difference.

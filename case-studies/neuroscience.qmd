@@ -128,6 +128,17 @@ t.test(first_last$night_7, first_last$night_0, paired = TRUE)
 **Be careful.** People may also get slower because they are bored with the test. The full study had other groups with more sleep, but they are not in this data.
 Without a control group we can't separate the two reasons.
 
+## Check Your Understanding
+
+1. There are 144 measurements. What is `n` in the paired t-test?
+`r mcq(c("144", "8", answer = "18"))`
+
+2. Why is the test paired?
+`r mcq(c(answer = "The same people are measured on both days", "The two days have the same number of people", "The reaction time is a number"))`
+
+3. True or false? The study has no control group, so people may also get slower for another reason, such as being bored.
+`r torf(TRUE)`
+
 ## Try It Yourself
 
 1.  We used only two of the eight days. Another simple way is to calculate one slope for each person and test the slopes. `coef(lm(reaction ~ nights))[2]` gives the slope. Use it inside

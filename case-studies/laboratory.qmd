@@ -184,6 +184,17 @@ Samples A and B are fine. Sample C is above the highest standard, so its number 
 
 **Be careful.** Two wells with the same sample are technical replicates. They show that the pipetting was good. To say something about patients or animals, you need several of **them**.
 
+## Check Your Understanding
+
+1. A sample is above the highest standard. What do you do?
+`r mcq(c("Report the number that the curve gives", answer = "Dilute the sample more and measure it again", "Leave out the highest standard"))`
+
+2. At the lowest concentration, the result is only 55% of the true value. What does it mean?
+`r mcq(c("The sample was diluted too much", "The whole curve is wrong", answer = "We can't trust results that are so low"))`
+
+3. True or false? Two wells with the same sample give you `n` = 2.
+`r torf(FALSE)`
+
 ## Try It Yourself
 
 1.  Use run 2 in place of run 1. Is `top` about the same?

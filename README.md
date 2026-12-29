@@ -4,7 +4,7 @@
 
 **Case studies with real data from biology and health**
 
-A free Quarto book for master's students, PhD students and other researchers in biology and health. It has 12 small projects with
+A free Quarto book for master's students, PhD students and other researchers in biology and health. It has 13 small projects with
 real data and simple tidyverse code, from the question to the sentence in the paper.
 
 **Live site** https://sufyansuleman.github.io/R_research/
@@ -21,6 +21,7 @@ real data and simple tidyverse code, from the question to the sentence in the pa
 ## Content
 
 - [Clinical Trial, Streptomycin for Tuberculosis](case-studies/clinical-trial.qmd)
+- [Maternal Health, Birth Weight and Smoking](case-studies/birth-weight.qmd)
 - [Global Health, Income and Life Expectancy](case-studies/global-health.qmd)
 - [Infectious Disease, Tuberculosis in the World](case-studies/tuberculosis.qmd)
 - [Cancer Research, Survival after Treatment](case-studies/cancer-survival.qmd)

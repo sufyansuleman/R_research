@@ -250,6 +250,10 @@ through a case study, check here first.
 :   The same sample measured more than once. It doesn't give you a larger n.
     See [Laboratory](../case-studies/laboratory.qmd).
 
+**T-test**
+:   A test that compares the means of two groups. Welch's t-test is for two separate groups, and a paired t-test is for the same people measured twice.
+    See [Maternal Health](../case-studies/birth-weight.qmd).
+
 **Variable**
 :   The name you give to an object so you can refer to it later, e.g.
     `my_number` in `my_number <- 10`. Created with the assignment
