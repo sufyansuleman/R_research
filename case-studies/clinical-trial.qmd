@@ -23,6 +23,20 @@ knitr::opts_knit$set(root.dir = here::here())
 percentages
 
 **The method.** Learn more in [Counts and Percentages](https://sufyansuleman.github.io/R_analysis/sessions/stats-tests.html#counts-and-percentages).
+
+**New words.** Look them up in the [Glossary](../appendix/glossary.qmd).
+:::
+
+::: {.callout-tip collapse="true" title="New functions in this case study, click to open"}
+| Function | What it does |
+|---|---|
+| `rename()` | Gives columns new names |
+| `str_remove()` | Removes a piece of a text |
+| `pivot_wider()` | Makes long data wide |
+| `geom_col()` | Draws bars with heights taken from your data |
+| `prop.test()` | Compares the percentages in two groups |
+
+: {tbl-colwidths="[40,60]"}
 :::
 
 ## 1. The Question
@@ -86,7 +100,8 @@ trial %>%
 
 ## 4. Summarise
 
-First check that the groups were similar at the start.
+Before you compare the results, ask if the comparison is fair. If most of the healthy patients were in one group, that group would do better with any
+treatment. So count the patients in each condition first.
 
 ```{r}
 trial %>%
@@ -119,7 +134,10 @@ With streptomycin 69% improved, and in the control group 33%.
 
 ## 5. Plot
 
-Was the effect the same for all patients? Make one group of bars for each condition.
+So more patients improved with streptomycin. But did it help everybody? Before you run the code, guess who gained the most, the patients in good, fair
+or poor condition.
+
+Make one group of bars for each condition.
 
 ```{r}
 by_condition <- trial %>%
@@ -149,28 +167,35 @@ All patients in good condition improved, with or without the medicine. The diffe
 poor condition, about half improved with streptomycin and nobody did without it. The groups are small, so be careful with the
 exact numbers.
 
-Save the figure in your `results` folder. `ggsave()` takes the last plot you made.
-
 ```{r}
 #| label: save-figure
 #| eval: false
+# saves the last plot in your results folder
 ggsave("results/streptomycin.png", width = 6, height = 3.6, dpi = 300)
 ```
 
 ## 6. Test and Write
 
 We compare two percentages, so we use `prop.test()`. Give it the number who improved and the number of patients in each
-group.
+group. You find both in `results`.
 
 ```{r}
 prop.test(x = c(38, 17), n = c(55, 52))
 ```
 
+R prints a lot here, but you need only three things.
+
+-   **The percentages** are in the last line, 0.69 and 0.33. The difference is 69 - 33 = 36 percentage points.
+-   **The confidence interval** goes from 0.17 to 0.56, which is 17 to 56 percentage points. It doesn't contain 0.
+-   **The p-value** is 0.0004. In a paper you write p < 0.001.
+
+Now put them in one sentence.
+
 > After 6 months, 38 of 55 patients (69%) had improved with streptomycin and 17 of 52 (33%) in the control group, a
 > difference of 36 percentage points (95% CI 17 to 56, p < 0.001).
 
-Because chance decided the treatment, we can say that streptomycin **caused** the difference. We couldn't say that in the
-[epidemiology](epidemiology.qmd) case study.
+Because chance decided the treatment, we can say that streptomycin **caused** the difference. Imagine that the doctors had chosen who got it. They might
+have given it to the patients they had most hope for, and then we couldn't say this.
 
 **Be careful.** The X-ray after 6 months doesn't tell us how the patients were years later. When the doctors followed them, many bacteria had become resistant to streptomycin. This is why
 tuberculosis is now treated with several medicines at the same time.
@@ -183,8 +208,14 @@ tuberculosis is now treated with several medicines at the same time.
 2. Among which patients did we see a difference?
 `r mcq(c(answer = "Those in fair or poor condition at the start", "Those in good condition at the start", "All the patients"))`
 
-3. True or false? The 95% confidence interval for the difference in improvement contains 0.
-`r torf(FALSE)`
+3. True or false? The real difference may be clearly smaller than 36 percentage points, for example 20.
+`r torf(TRUE)`
+
+::: {.callout-tip collapse="true" title="Explanations, click to open"}
+1.  A small p-value says that chance alone is a poor explanation for the difference. It can't tell you if the groups were alike from the start. The random choice does that.
+2.  Everyone in good condition improved in both groups, so streptomycin had nothing to add there. Look at the first bars in the plot again.
+3.  The confidence interval goes from 17 to 56, and 20 is inside it. Our 36 is the best guess, but the data also fits with a smaller or a larger difference.
+:::
 
 ## Try It Yourself
 
@@ -221,3 +252,5 @@ alive or dead. Change the column names in step 3, and the rest is almost the sam
 
 **Data source.** Medical Research Council (1948). Streptomycin treatment of pulmonary tuberculosis. BMJ, 2, 769-782. The data
 comes from the R package `medicaldata`.
+
+**What's next.** Go to [Maternal Health](birth-weight.qmd). You compare two groups again, but now the result is a number.

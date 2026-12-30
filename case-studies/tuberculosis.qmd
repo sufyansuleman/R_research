@@ -22,6 +22,18 @@ knitr::opts_knit$set(root.dir = here::here())
 **What you practise.** `select()`, `filter()`, `mutate()`, `group_by()`, `summarise()`, `pivot_wider()` and line plots
 
 **The method.** Learn more in [Reshaping and Joining Data](https://sufyansuleman.github.io/R_analysis/sessions/reshape-join.html).
+
+**New words.** Look them up in the [Glossary](../appendix/glossary.qmd).
+:::
+
+::: {.callout-tip collapse="true" title="New functions in this case study, click to open"}
+| Function | What it does |
+|---|---|
+| `pivot_wider()` | Makes long data wide |
+| `geom_ribbon()` | Draws a shaded band, such as a 95% interval |
+| `scale_x_continuous()` | Changes the marks and labels on a number x axis |
+
+: {tbl-colwidths="[40,60]"}
 :::
 
 ## 1. The Question
@@ -102,7 +114,8 @@ tb <- tb %>%
 
 ## 4. Summarise
 
-**Use rates to compare countries.** A large country has many cases only because many people live there.
+**Use rates to compare countries.** A large country has many cases only because many people live there. Make both lists, and count how many
+countries are on both.
 
 ```{r}
 tb %>%
@@ -157,13 +170,12 @@ ggplot(four_countries, aes(x = year, y = rate)) +
 `geom_ribbon()` draws the band for the 95% interval. In South Africa the rate went up until about 2008, and later it fell quickly. In
 Indonesia it fell slowly until 2020, and then it went up again.
 
-The bands are wide. Nobody can count all the cases, because many people never see a doctor.
-
-Save the figure in your `results` folder. `ggsave()` takes the last plot you made.
+Look at how wide the bands are. Why is the WHO so uncertain? Nobody can count all the cases, because many people with tuberculosis never see a doctor.
 
 ```{r}
 #| label: save-figure
 #| eval: false
+# saves the last plot in your results folder
 ggsave("results/tuberculosis.png", width = 7, height = 3.8, dpi = 300)
 ```
 
@@ -179,6 +191,14 @@ change <- four_countries %>%
   mutate(change_percent = 100 * (rate_2024 - rate_2000) / rate_2000)
 
 change
+```
+
+For the text we also need the intervals. Take South Africa as an example, and include 2010, because the rate went up before it went down.
+
+```{r}
+four_countries %>%
+  filter(country == "South Africa", year %in% c(2000, 2010, 2024)) %>%
+  select(year, rate, rate_low, rate_high)
 ```
 
 **Why is there no test here?** We have all the countries and not a sample of them. The numbers are not exact, but the WHO has already calculated
@@ -199,8 +219,14 @@ more easily. But you need another study to show that this is the reason.
 2. How do you calculate the rate for the whole world?
 `r mcq(c("Take the mean of all the country rates", "Take the rate of the largest country", answer = "Add up the cases and the people, and then divide"))`
 
-3. True or false? From 2000 to 2024 the number of cases fell as much in percent as the rate.
-`r torf(FALSE)`
+3. True or false? The rate in a country can go down while the number of cases goes up.
+`r torf(TRUE)`
+
+::: {.callout-tip collapse="true" title="Explanations, click to open"}
+1.  India has the most cases, but it also has more than a billion people. The rate tells you how common the disease is, wherever you look.
+2.  If you take the mean of the rates, an island with 10 000 people counts as much as India. Add up first and divide last.
+3.  This happens when the population grows faster than the number of cases. For the whole world, the rate fell by 31% from 2000 to 2024, but the number of cases fell by only 9%.
+:::
 
 ## Try It Yourself
 
@@ -244,3 +270,5 @@ one country. You need one row for each place and year.
 **Data source.** World Health Organization (WHO), estimates of tuberculosis burden, 2000 to 2024, downloaded on 28 December 2026. We thank the countries that
 reported the data. Our copy is not changed. The [WHO terms](https://www.who.int/about/policies/publishing/data-policy/terms-and-conditions) allow use for public health purposes, and not to
 promote a company.
+
+**What's next.** Go to [Global Health](global-health.qmd), where you use the same type of data and fit your first regression.

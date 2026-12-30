@@ -47,6 +47,7 @@ jobs:
             any::lme4
             any::readxl
             any::janitor
+            any::rstatix
 
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2

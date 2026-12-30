@@ -197,9 +197,12 @@ In step 6, also check that your test or model suits the data. Copy the check fro
 | Method | See the check in |
 |---|---|
 | t-test | [Maternal Health](../case-studies/birth-weight.qmd#check-the-test) |
+| Paired t-test | [Neuroscience](../case-studies/neuroscience.qmd#check-the-test) |
 | ANOVA | [Ecology](../case-studies/ecology.qmd#check-the-model) |
 | Linear regression | [Environmental Health](../case-studies/environment.qmd#check-the-model) |
-| Cox model | [Cancer Research](../case-studies/cancer-survival.qmd) |
+| Experiment with blocks | [Plant Science](../case-studies/plant-science.qmd#check-the-model) |
+| Logistic regression | [Epidemiology](../case-studies/epidemiology.qmd#check-the-model) |
+| Cox model | [Cancer Research](../case-studies/cancer-survival.qmd#check-the-model) |
 
 ## When Should You Ask for Help?
 

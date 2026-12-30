@@ -11,7 +11,7 @@ knitr::opts_knit$set(root.dir = here::here())
 ::: {.callout-note appearance="default" icon="false"}
 ## Case Study Overview
 
-**Estimated time.** About 45 minutes
+**Estimated time.** About 60 minutes
 
 **Level.** Hard
 
@@ -22,6 +22,27 @@ knitr::opts_knit$set(root.dir = here::here())
 **What you practise.** `pivot_longer()`, `left_join()`, `case_when()`, and finding genes with the DESeq2 package
 
 **The method.** Learn more in [Many Variables at Once](https://sufyansuleman.github.io/R_analysis/sessions/many-variables.html) and [Many Tests at the Same Time](https://sufyansuleman.github.io/R_analysis/sessions/stats-tests.html#many-tests-at-the-same-time).
+
+**New words.** Look them up in the [Glossary](../appendix/glossary.qmd).
+:::
+
+::: {.callout-tip collapse="true" title="New functions in this case study, click to open"}
+| Function | What it does |
+|---|---|
+| `pivot_longer()` | Makes wide data long |
+| `left_join()` | Adds columns from another table |
+| `column_to_rownames()` and `rownames_to_column()` | Turn a column into row names, and back |
+| `as.matrix()` | Turns a table of numbers into a matrix |
+| `case_when()` | Makes groups from several conditions |
+| `DESeqDataSetFromMatrix()` | Puts the counts and the sample information together for DESeq2 |
+| `DESeq()` | Tests every gene for a difference between groups |
+| `results()` | Takes out the table of results, one row per gene |
+| `vst()` | Puts counts on a scale that suits a PCA |
+| `plotPCA()` | Runs a PCA to show which samples are alike |
+| `geom_text()` | Writes text labels on the plot |
+| `scale_color_manual()` | Lets you choose the colors |
+
+: {tbl-colwidths="[40,60]"}
 :::
 
 ## 1. The Question
@@ -92,7 +113,8 @@ counts_long %>%
   summarise(million_counts = sum(count) / 1e6, .groups = "drop")
 ```
 
-Some samples have more counts than others. This is only because they were sequenced more, so you can't compare the raw counts. DESeq2 corrects for it.
+The highest sample has twice as many counts as the lowest. Were its genes twice as active? No, it was only sequenced more. So you can't compare the raw counts,
+and DESeq2 corrects for it.
 
 DESeq2 wants the counts as a matrix with the gene as row name.
 
@@ -105,7 +127,8 @@ count_matrix <- counts %>%
 all(colnames(count_matrix) == samples$sample)
 ```
 
-The last line is important. The columns of the counts must be in the **same order** as the rows of the samples. It must say `TRUE`.
+The last line is important. The columns of the counts must be in the **same order** as the rows of the samples. It must say `TRUE`. If it says
+`FALSE`, stop and fix the order. DESeq2 would mix up treated and untreated samples, and you would get no error.
 
 ## 4. Run DESeq2
 
@@ -132,6 +155,7 @@ want to study comes last.
 ## 5. Look at the Samples
 
 Before you look at genes, check that the samples are as you expect. A **PCA plot** puts samples that are alike close to each other.
+If the treatment does something, which samples should be close?
 
 ```{r}
 #| message: false
@@ -210,32 +234,58 @@ ggplot(results_table, aes(x = log2FoldChange, y = -log10(padj), color = change))
 
 The genes with names are known to respond to steroids, so the experiment worked.
 
-Save the figure in your `results` folder. `ggsave()` takes the last plot you made.
-
 ```{r}
 #| label: save-figure
 #| eval: false
+# saves the last plot in your results folder
 ggsave("results/volcano_plot.png", width = 6.5, height = 4.4, dpi = 300)
+```
+
+For the text, change the numbers back from the log2 scale. Here is one gene with its confidence interval.
+
+```{r}
+results_table %>%
+  filter(gene == "DUSP1") %>%
+  mutate(
+    times = 2^log2FoldChange,
+    low = 2^(log2FoldChange - 1.96 * lfcSE),
+    high = 2^(log2FoldChange + 1.96 * lfcSE)
+  ) %>%
+  select(gene, times, low, high)
 ```
 
 > We compared airway muscle cells from four people with and without dexamethasone (DESeq2, adjusted for the person). Among the genes that changed (adjusted p < 0.05), 531 had an
 > estimated activity more than two times higher and 487 less than half. *DUSP1* was 7.7 times higher (95% CI 6.5 to 9.1).
 
-**Be careful.** The p-value tests if a gene changed **at all**, not if it changed two times. If you want to show that, add `lfcThreshold = 1` inside `results()`. Then only 149 genes are
-higher and 94 lower.
+**Be careful.** The p-value tests if a gene changed **at all**, not if it changed two times. If you want to show that, add `lfcThreshold = 1` inside `results()`.
+
+```{r}
+results(dds, contrast = c("treatment", "Treated", "Untreated"), lfcThreshold = 1) %>%
+  as.data.frame() %>%
+  filter(padj < 0.05) %>%
+  count(direction = if_else(log2FoldChange > 0, "Higher", "Lower"))
+```
+
+Now only 149 genes are higher and 94 lower. Before, we had 531 and 487.
 
 The cells also came from only four people. A list of genes is a start, and the most important ones must be tested again in new samples.
 
 ## Check Your Understanding
 
-1. A gene has a `log2FoldChange` of -1. What happened to it?
-`r mcq(c("It is 1% less active", answer = "It is half as active", "It didn't change"))`
+1. A gene has a `log2FoldChange` of 3. How many times higher is it in the treated cells?
+`r mcq(c("3 times", "6 times", answer = "8 times"))`
 
 2. Which column do you use to decide if a gene changed?
 `r mcq(c(answer = "padj, because we test thousands of genes", "pvalue, because it is smaller", "log2FoldChange, because it shows the size"))`
 
 3. Why is `cells` in the design?
 `r mcq(c("To compare the four people with each other", "To correct for how much each sample was sequenced", answer = "Treated and untreated cells come from the same person"))`
+
+::: {.callout-tip collapse="true" title="Explanations, click to open"}
+1.  Each step on the log2 scale is a doubling. Three steps are 2 × 2 × 2 = 8. In R you write `2^3`.
+2.  We test about 22 000 genes. Even if no gene changed, `pvalue` would be below 0.05 for about 1000 of them. `padj` corrects for this.
+3.  Cells from the same person are alike. With `cells` in the design, DESeq2 compares treated and untreated cells inside each person. The number of reads is corrected in another step.
+:::
 
 ## Try It Yourself
 
@@ -278,3 +328,5 @@ You need a table with **raw counts**, not TPM or FPKM, and a table about the sam
 biological replicates in each group. More is better.
 
 **Data source.** Himes and others (2014), PLoS ONE, [GSE52778](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE52778). The counts come from the Bioconductor package `airway` (LGPL licence). We removed genes with fewer than 10 counts in total.
+
+**What's next.** Go to [Epidemiology](epidemiology.qmd), the longest case study. It takes you through a whole study with real survey data.

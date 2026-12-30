@@ -11,9 +11,9 @@ knitr::opts_knit$set(root.dir = here::here())
 ::: {.callout-note appearance="default" icon="false"}
 ## Case Study Overview
 
-**Estimated time.** About 30 minutes
+**Estimated time.** About 45 minutes
 
-**Level.** Easy
+**Level.** Medium
 
 **The question.** Is there more ozone in the air on hot days?
 
@@ -22,6 +22,21 @@ knitr::opts_knit$set(root.dir = here::here())
 **What you practise.** Missing values, `mutate()`, `case_when()`, `group_by()`, `summarise()` and linear regression with adjustment
 
 **The method.** Learn more in [Regression](https://sufyansuleman.github.io/R_analysis/sessions/regression.html) and [Dates, Text and Missing Values](https://sufyansuleman.github.io/R_analysis/sessions/dates-text-missing.html).
+
+**New words.** Look them up in the [Glossary](../appendix/glossary.qmd).
+:::
+
+::: {.callout-tip collapse="true" title="New functions in this case study, click to open"}
+| Function | What it does |
+|---|---|
+| `case_when()` | Makes groups from several conditions |
+| `scale_y_log10()` | Puts the y axis on a log scale |
+| `lm()` | Fits a linear regression |
+| `tidy()` | Turns model results into a table, one row per term |
+| `augment()` | Adds the expected values and residuals to your data |
+| `geom_hline()` | Draws a flat line across the plot |
+
+: {tbl-colwidths="[40,60]"}
 :::
 
 ## 1. The Question
@@ -117,11 +132,10 @@ ggplot(air_ozone, aes(x = temp, y = ozone)) +
 
 Ozone has many low values and a few very high ones, so we use a log scale.
 
-Save the figure in your `results` folder. `ggsave()` takes the last plot you made.
-
 ```{r}
 #| label: save-figure
 #| eval: false
+# saves the last plot in your results folder
 ggsave("results/ozone.png", width = 6, height = 3.8, dpi = 300)
 ```
 
@@ -141,6 +155,9 @@ tidy(model, conf.int = TRUE) %>%
   ) %>%
   select(term, percent, percent_low, percent_high)
 ```
+
+So each degree goes with about 13% more ozone. What about 10 degrees? Your first thought may be 130%, but each step builds on the one before. It is
+1.13 × 1.13 × 1.13 and so on, ten times, and that gives about 3.4 times as much ozone.
 
 ### Check the Model
 
@@ -167,6 +184,8 @@ augment(model) %>%
 | A funnel, narrow at one end and wide at the other | The spread grows with the value. Try a log scale |
 | One point far away | Look at that row |
 
+Go back to our plot. Which of the four do you see?
+
 Our points are mostly a cloud, so the model is good enough. It isn't perfect, because the days on the right are closer to the line. One day is far below the others. Find it.
 
 ```{r}
@@ -176,7 +195,18 @@ air_ozone %>%
   head(1)
 ```
 
-The ozone was only 1 ppb on that day. It may be a mistake, but we can't know, so we keep it. Without it, the result below is 12% and not 13%, so it doesn't change the answer.
+The ozone was only 1 ppb on that day. It may be a mistake, but we can't know, so we keep it. But we can ask if this one day decides the
+answer. Fit the model again without it.
+
+```{r}
+lm(log2(ozone) ~ temp, data = filter(air_ozone, ozone > 1)) %>%
+  tidy() %>%
+  filter(term == "temp") %>%
+  mutate(percent = 100 * (2^estimate - 1)) %>%
+  select(term, percent)
+```
+
+The result is 12% and not 13%. One strange day doesn't change our answer, and now we know it.
 
 ### Write the Result
 
@@ -187,14 +217,20 @@ The ozone was only 1 ppb on that day. It may be a mistake, but we can't know, so
 
 ## Check Your Understanding
 
-1. Why do we know so little about June?
-`r mcq(c(answer = "Ozone is missing on 21 of the 30 days", "There was no ozone in June", "June was too cold"))`
+1. The model expects 40 ppb of ozone on a day with 25 °C. What does it expect at 26 °C?
+`r mcq(c("41 ppb", answer = "45 ppb", "53 ppb"))`
 
 2. The model uses `log2(ozone)`. What does `2^estimate` tell you?
 `r mcq(c("How many ppb higher the ozone is for each degree", answer = "How many times higher the ozone is for each degree", "The temperature where the ozone is twice as high"))`
 
-3. True or false? `TRUE ~` at the end of `case_when()` means "all the others".
-`r torf(TRUE)`
+3. True or false? A day that lies far away from the line is a mistake, so we should delete it.
+`r torf(FALSE)`
+
+::: {.callout-tip collapse="true" title="Explanations, click to open"}
+1.  The ozone is 13% higher for each degree, and 40 × 1.13 is about 45. The answer 53 comes from adding 13 ppb, but the model works in percent.
+2.  The model is fitted on a log scale. `2^` takes you back, and on the normal scale you multiply. A value of 1.13 means 13% higher.
+3.  Delete a value only when you know that it is wrong. If you are not sure, keep it, fit the model without it as well, and tell the reader if the answer changes.
+:::
 
 ## Try It Yourself
 
@@ -255,3 +291,5 @@ The points make a curve, and the spread is larger on the right. The model also e
 Use the same code for measurements over days, such as pollen, noise, water quality or the number of patients in an emergency department.
 
 **Data source.** `airquality` in R, from the New York State Department of Conservation and the National Weather Service.
+
+**What's next.** Go to [Ecology](ecology.qmd), where you compare more than two groups.

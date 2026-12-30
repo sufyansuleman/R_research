@@ -22,6 +22,22 @@ knitr::opts_knit$set(root.dir = here::here())
 **What you practise.** `filter()`, `group_by()`, `summarise()`, `mutate()`, scatter plots with a log scale and linear regression
 
 **The method.** Learn more in [Regression](https://sufyansuleman.github.io/R_analysis/sessions/regression.html).
+
+**New words.** Look them up in the [Glossary](../appendix/glossary.qmd).
+:::
+
+::: {.callout-tip collapse="true" title="New functions in this case study, click to open"}
+| Function | What it does |
+|---|---|
+| `rename()` | Gives columns new names |
+| `scale_x_log10()` | Puts the x axis on a log scale |
+| `lm()` | Fits a linear regression |
+| `tidy()` | Turns model results into a table, one row per term |
+| `glance()` | Gives one row about the whole model, such as R-squared |
+| `augment()` | Adds the expected values and residuals to your data |
+| `geom_hline()` | Draws a flat line across the plot |
+
+: {tbl-colwidths="[40,60]"}
 :::
 
 ## 1. The Question
@@ -84,6 +100,9 @@ countries %>%
 
 In 2007 the median life expectancy was 53 years in Africa and 79 years in Europe.
 
+Now compare Asia with the Americas. The median income is twice as high in the Americas, but people live almost equally long. So income is not the whole
+story. Remember this when you see the line in the plot.
+
 ## 5. Plot
 
 ```{r}
@@ -108,17 +127,17 @@ ggplot(latest, aes(x = income, y = life)) +
 On a **log scale** each step multiplies the income by the same number. This fits here, because 1000 dollars more matters a lot in a poor country and
 very little in a rich one. Try the plot without `scale_x_log10()` and you will see a curve.
 
-Save the figure in your `results` folder. `ggsave()` takes the last plot you made.
-
 ```{r}
 #| label: save-figure
 #| eval: false
+# saves the last plot in your results folder
 ggsave("results/life_expectancy.png", width = 7, height = 4, dpi = 300)
 ```
 
 ## 6. Test and Write
 
-Use `log2()` in the model. Then the slope tells you what happens when the income is **twice as high**.
+Use `log2()` in the model. Then the slope tells you what happens when the income is **twice as high**. The plot has steps of 10, because they are easy to read
+on an axis. The model has steps of 2, because they are easy to explain. It is the same line.
 
 ```{r}
 model <- lm(life ~ log2(income), data = latest)
@@ -128,6 +147,42 @@ tidy(model, conf.int = TRUE) %>%
 
 glance(model)$r.squared
 ```
+
+The last number is **R-squared**. It is the share of the differences between countries that the model explains, here 65%.
+
+### Check the Model
+
+R draws a line through any data, so check if it fits. A **residual** is how many years a country lies above or below the line. `augment()` calculates it for
+each country.
+
+```{r}
+#| label: check-model
+#| fig-width: 6
+#| fig-height: 3.4
+#| fig-alt: "Residuals against the life expectancy that the model expects, for 142 countries. Most points lie within 10 years of the line, and a small group lies about 20 years below it"
+checked <- augment(model, data = latest)
+
+ggplot(checked, aes(x = .fitted, y = .resid)) +
+  geom_hline(yintercept = 0) +
+  geom_point(color = "#0072B2", alpha = 0.6) +
+  labs(x = "Expected life expectancy (years)", y = "Residual (years)") +
+  theme_classic()
+```
+
+Most countries are close to 0, but a few are about 20 years below. When you see points like these, always find out who they are.
+
+```{r}
+checked %>%
+  arrange(.resid) %>%
+  select(country, income, life, .fitted, .resid) %>%
+  head(5)
+```
+
+They are all in Africa. In Swaziland, Botswana and South Africa many people died of HIV in these years. Angola and Equatorial Guinea earn a lot from oil, but
+most people there see little of the money. The model knows only the income, so it can't see any of this. Use the line to describe the world, and don't use it to
+guess the life expectancy of one country.
+
+### Write the Result
 
 > In 2007, life expectancy was 5.0 years higher for each doubling of the income per person (95% CI 4.4 to 5.6, linear regression, n = 142
 > countries). Income explained 65% of the variation between countries.
@@ -140,11 +195,17 @@ called the **ecological fallacy**. Richer countries also have better schools, cl
 1. The slope for `log2(income)` is 5.0. What does it mean?
 `r mcq(c("Life expectancy is 5 years higher when the income is 5 dollars higher", "Life expectancy is 5% higher in rich countries", answer = "Life expectancy is 5 years higher when the income is twice as high"))`
 
-2. Why do we use a log scale for income?
-`r mcq(c(answer = "1000 dollars more matters much more in a poor country than in a rich one", "Some incomes are below 0", "It removes the missing values"))`
+2. The income is 2000 dollars in country A and 8000 dollars in country B. How much longer does the model expect people to live in B?
+`r mcq(c("5 years", answer = "10 years", "20 years"))`
 
 3. True or false? The result shows that a person who earns twice as much lives 5 years longer.
 `r torf(FALSE)`
+
+::: {.callout-tip collapse="true" title="Explanations, click to open"}
+1.  The model uses `log2(income)`, and one step on that scale is a doubling. That is why we chose `log2()`.
+2.  From 2000 to 4000 is one doubling, and from 4000 to 8000 is another. Two doublings are 2 × 5 = 10 years.
+3.  Each point in the plot is a country and not a person. To say something about persons, you need data where each row is a person.
+:::
 
 ## Try It Yourself
 
@@ -180,3 +241,5 @@ It fell in two countries, Zimbabwe and Swaziland (now called Eswatini). Both had
 Use the same code when you have one number for each country, region, hospital or school. You need one row for each place.
 
 **Data source.** The R package `gapminder`, a part of the data from [Gapminder](https://www.gapminder.org/).
+
+**What's next.** Go to [Plant Science](plant-science.qmd), where you use the same type of model for an experiment.

@@ -24,73 +24,54 @@ This course doesn't teach R from the beginning. If you haven't taken the first t
 | My own Excel file is a mess | [Clean a Messy File](programme/messy-data.qmd) |
 | I want to know how many people or samples I need | [How Many Do You Need?](programme/plan-your-project.qmd#how-many-do-you-need) |
 
+## What a Case Study Looks Like {.unnumbered}
+
+1.  **The question.** What we want to know, and why.
+2.  **The data.** Where it comes from, and code to read it.
+3.  **The analysis.** Clean, summarise, plot and test.
+4.  **The result.** A sentence for a paper.
+5.  **Be careful.** What the study can't tell you.
+6.  **Check Your Understanding.** Three questions, with explanations that you can open.
+7.  **Try It Yourself.** Small tasks with a solution that you can open.
+8.  **Use It for Your Own Study.** What to change when you use your own data.
+
+New words are in the [Glossary](appendix/glossary.qmd). If you get an error, look in [Troubleshooting & FAQ](appendix/troubleshooting.qmd).
+
 ## Choose a Case Study {.unnumbered}
 
-You can do them in any order. Choose one that is close to your field, or one with a method you need. If you are not sure, begin with an easy one, such as
-the clinical trial.
+Is there one close to your field, or one with a method that you need? Begin there. If not, start at the top. The table goes from easy to hard, and
+a link at the end of each case study takes you to the next one. You don't need to do them all.
 
-### Not Sure Where to Begin? {.unnumbered}
-
-Follow this order. You don't need to do them all. The menu also shows the level of each case study.
-
-| Step | Level | Case studies |
-|---|---|---|
-| 1 | **Easy.** One table and one method | [Clinical trial](case-studies/clinical-trial.qmd), [maternal health](case-studies/birth-weight.qmd), [infectious disease](case-studies/tuberculosis.qmd), [global health](case-studies/global-health.qmd), [environmental health](case-studies/environment.qmd), [plant science](case-studies/plant-science.qmd), [neuroscience](case-studies/neuroscience.qmd) |
-| 2 | **Medium.** More steps, or a method that may be new to you | [Ecology](case-studies/ecology.qmd), [laboratory](case-studies/laboratory.qmd), [cancer research](case-studies/cancer-survival.qmd), [genetics](case-studies/genetics.qmd) |
-| 3 | **Hard.** Several files and many steps | [Gene expression](case-studies/gene-expression.qmd), [epidemiology](case-studies/epidemiology.qmd) |
-
-: {tbl-colwidths="[10,35,55]"}
-
-### Health and Medicine {.unnumbered}
-
-| Field | Question | What you practise | Level | Time |
+| Case study | Question | What you practise | Level | Time |
 |---|---|---|---|---|
-| [Clinical trial](case-studies/clinical-trial.qmd) | Did streptomycin help patients with tuberculosis? | Compare two groups with a yes or no result | Easy | 30 min |
-| [Maternal health](case-studies/birth-weight.qmd) | Do babies weigh less when the mother smokes? | Compare a number between two groups with a t-test | Easy | 30 min |
-| [Global health](case-studies/global-health.qmd) | Do people live longer in richer countries? | Log scale, linear regression and confounding | Easy | 30 min |
+| [Clinical trial](case-studies/clinical-trial.qmd) | Did streptomycin help patients with tuberculosis? | Compare a yes or no result in two groups | Easy | 30 min |
+| [Maternal health](case-studies/birth-weight.qmd) | Do babies weigh less when the mother smokes? | Compare a number in two groups with a t-test | Easy | 30 min |
 | [Infectious disease](case-studies/tuberculosis.qmd) | Are there fewer new cases of tuberculosis in the world? | Rates, countries and changes over time | Easy | 30 min |
-| [Cancer research](case-studies/cancer-survival.qmd) | Do patients live longer with medicine after the operation? | Kaplan-Meier curves and Cox regression | Medium | 45 min |
-| [Epidemiology](case-studies/epidemiology.qmd) | Do adults with obesity have diabetes more often? | Join files, make a Table 1, logistic regression, survey weights | Hard | 90 min |
+| [Global health](case-studies/global-health.qmd) | Do people live longer in richer countries? | See how one number changes with another, with linear regression | Easy | 30 min |
+| [Plant science](case-studies/plant-science.qmd) | Which fertiliser gives a higher yield of peas? | Analyse an experiment with blocks or batches | Easy | 30 min |
+| [Neuroscience](case-studies/neuroscience.qmd) | Do people react more slowly when they sleep too little? | Compare the same people over time | Easy | 30 min |
+| [Environmental health](case-studies/environment.qmd) | Is there more ozone in the air on hot days? | Missing values, adjustment and problems in a model | Medium | 45 min |
+| [Ecology](case-studies/ecology.qmd) | Does the use of a field change how many plant species grow there? | Compare three or more groups with ANOVA | Medium | 45 min |
+| [Laboratory](case-studies/laboratory.qmd) | How much protein is in my samples? | Calculate concentrations from a standard curve | Medium | 45 min |
+| [Cancer research](case-studies/cancer-survival.qmd) | Do patients live longer with medicine after the operation? | Study the time until something happens, with Kaplan-Meier curves and Cox regression | Medium | 45 min |
+| [Genetics](case-studies/genetics.qmd) | Where in the genome are the genes that affect cholesterol? | Read the results from a GWAS and make a Manhattan plot | Medium | 45 min |
+| [Gene expression](case-studies/gene-expression.qmd) | Which genes change when lung cells are treated with a steroid? | RNA sequencing with DESeq2, PCA and a volcano plot | Hard | 60 min |
+| [Epidemiology](case-studies/epidemiology.qmd) | Do adults with obesity have diabetes more often? | Join files, make a Table 1, adjust for age and other variables, use survey weights | Hard | 90 min |
 
-: {tbl-colwidths="[21,29,28,11,11]"}
+: {tbl-colwidths="[19,30,30,10,11]"}
 
-### Environment and Plants {.unnumbered}
+**Easy** means one table and one method. **Medium** means more steps, or a method that may be new to you. **Hard** means several files and many steps.
+The menu is sorted by field, so it has another order than this table.
 
-| Field | Question | What you practise | Level | Time |
-|---|---|---|---|---|
-| [Environmental health](case-studies/environment.qmd) | Is there more ozone in the air on hot days? | Missing values and adjustment | Easy | 30 min |
-| [Plant science](case-studies/plant-science.qmd) | Which fertiliser gives a higher yield of peas? | Experiments with blocks | Easy | 30 min |
-| [Ecology](case-studies/ecology.qmd) | Does the use of a field change how many plant species grow there? | Species counts and ANOVA | Medium | 45 min |
+Do you have data, but don't know which method fits? See [Find the Case Study That Looks Like Yours](programme/plan-your-project.qmd#find-the-case-study-that-looks-like-yours).
 
-: {tbl-colwidths="[21,29,28,11,11]"}
+## Then Do It with Your Own Data {.unnumbered}
 
-### Laboratory, Brain and Genes {.unnumbered}
+When you have done two or three case studies, it is your turn.
 
-| Field | Question | What you practise | Level | Time |
-|---|---|---|---|---|
-| [Neuroscience](case-studies/neuroscience.qmd) | Do people react more slowly when they sleep too little? | Several measurements of the same person | Easy | 30 min |
-| [Laboratory](case-studies/laboratory.qmd) | How much protein is in my samples? | Fit a curve and check an assay | Medium | 45 min |
-| [Genetics](case-studies/genetics.qmd) | Where in the genome are the genes that affect cholesterol? | Results from a GWAS and a Manhattan plot | Medium | 45 min |
-| [Gene expression](case-studies/gene-expression.qmd) | Which genes change when lung cells are treated with a steroid? | RNA sequencing with DESeq2, PCA and volcano plot | Hard | 45 min |
-
-: {tbl-colwidths="[21,29,28,11,11]"}
-
-## Find a Method {.unnumbered}
-
-| I want to | Look at |
-|---|---|
-| Compare two groups with a yes or no result | [Clinical trial](case-studies/clinical-trial.qmd) |
-| Compare a number between two groups | [Maternal health](case-studies/birth-weight.qmd) |
-| Compare three or more groups | [Ecology](case-studies/ecology.qmd) |
-| Analyse an experiment with blocks or batches | [Plant science](case-studies/plant-science.qmd) |
-| Compare the same people or animals over time | [Neuroscience](case-studies/neuroscience.qmd) |
-| Study how a number changes with another number | [Global health](case-studies/global-health.qmd) and [environmental health](case-studies/environment.qmd) |
-| Adjust for age, sex or other variables | [Epidemiology](case-studies/epidemiology.qmd) |
-| Study the time until something happens | [Cancer research](case-studies/cancer-survival.qmd) |
-| Calculate concentrations from a standard curve | [Laboratory](case-studies/laboratory.qmd) |
-| Find genes that change in RNA sequencing | [Gene expression](case-studies/gene-expression.qmd) |
-| Clean an Excel file with mistakes | [Clean a Messy File](programme/messy-data.qmd) |
-| Look at results from a GWAS | [Genetics](case-studies/genetics.qmd) |
+-   [Clean a Messy File](programme/messy-data.qmd) shows you how to find and fix the mistakes in an Excel file. The data is made up, so you can practise safely.
+-   [Plan Your Project](programme/plan-your-project.qmd) helps you to write a plan, and gives you folders and a document to start from.
+-   [Your Own Case Study](programme/own-case-study.qmd) takes you through the steps, with a list to check your work. If you don't have data yet, it shows you where to find some.
 
 ## Four Courses {.unnumbered}
 
@@ -104,27 +85,6 @@ This is course 3 of four. Each one works on its own, and together they take you 
 | [4. Statistics with R](https://sufyansuleman.github.io/R_statistics/) | You want to understand the statistics behind your analysis, from p-values to survival analysis |
 
 : {tbl-colwidths="[40,60]"}
-
-## What a Case Study Looks Like {.unnumbered}
-
-1.  **The question.** What we want to know, and why.
-2.  **The data.** Where it comes from, and code to read it.
-3.  **The analysis.** Clean, summarise, plot and test.
-4.  **The result.** A sentence for a paper.
-5.  **Be careful.** What the study can't tell you.
-6.  **Check Your Understanding.** Three questions that give you the answer at once.
-7.  **Try It Yourself.** Small tasks with a solution that you can open.
-8.  **Use It for Your Own Study.** What to change when you use your own data.
-
-New words are in the [Glossary](appendix/glossary.qmd). If you get an error, look in [Troubleshooting & FAQ](appendix/troubleshooting.qmd).
-
-## Then Do It with Your Own Data {.unnumbered}
-
-When you have done two or three case studies, it is your turn.
-
--   [Clean a Messy File](programme/messy-data.qmd) shows you how to find and fix the mistakes in an Excel file. The data is made up, so you can practise safely.
--   [Plan Your Project](programme/plan-your-project.qmd) helps you to write a plan, and gives you folders and a document to start from.
--   [Your Own Case Study](programme/own-case-study.qmd) takes you through the steps, with a list to check your work. If you don't have data yet, it shows you where to find some.
 
 ## What This Course Is Not {.unnumbered}
 

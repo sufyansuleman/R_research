@@ -24,6 +24,28 @@ differences into account?
 adjustment, and survey weights
 
 **The method.** Learn more in [Reshaping and Joining Data](https://sufyansuleman.github.io/R_analysis/sessions/reshape-join.html) and [Regression](https://sufyansuleman.github.io/R_analysis/sessions/regression.html).
+
+**New words.** Look them up in the [Glossary](../appendix/glossary.qmd).
+:::
+
+::: {.callout-tip collapse="true" title="New functions in this case study, click to open"}
+| Function | What it does |
+|---|---|
+| `left_join()` | Adds columns from another table |
+| `n_distinct()` | Counts how many different values there are |
+| `case_when()` | Makes groups from several conditions |
+| `cut()` | Splits numbers into groups, such as age groups |
+| `drop_na()` | Removes rows with missing values |
+| `tbl_summary()` and `add_overall()` | Make a table that describes the people, with a column for everybody |
+| `glm()` | Fits a logistic regression, with `family = binomial` |
+| `tidy()` | Turns model results into a table, one row per term |
+| `bind_rows()` | Puts tables on top of each other |
+| `geom_pointrange()` | Draws a point with a line, good for an estimate and its interval |
+| `svydesign()` | Tells R how the survey chose the people |
+| `svymean()` | Calculates a mean that uses the survey weights |
+| `svyglm()` | Fits a regression that uses the survey design |
+
+: {tbl-colwidths="[40,60]"}
 :::
 
 This is how a study in epidemiology goes, from the question to the text for the paper. You can use the same steps
@@ -67,6 +89,13 @@ diabetes <- haven::read_xpt("data/DIQ_J.xpt")
 ```
 :::
 
+You need two new packages. `gtsummary` makes tables and `survey` is for survey data. Install them once.
+
+```{r}
+#| eval: false
+install.packages(c("gtsummary", "survey"))
+```
+
 ```{r}
 #| message: false
 #| warning: false
@@ -75,9 +104,6 @@ library(broom)
 library(gtsummary)
 library(survey)
 ```
-
-`gtsummary` makes tables and `survey` is for survey data. Install them once with `install.packages(c("gtsummary",
-"survey"))`.
 
 ```{r}
 #| eval: false
@@ -110,7 +136,8 @@ nrow(demographics)
 n_distinct(demographics$SEQN)
 ```
 
-Then join everything to the demographics, because that file has all the people.
+Then join everything to the demographics, because that file has all the people. How many rows should there be afterwards? Decide before you run
+the code.
 
 ```{r}
 nhanes <- demographics %>%
@@ -290,7 +317,8 @@ analysis %>%
   theme_classic()
 ```
 
-In every age group, diabetes is more common when the BMI is higher. That is a good sign. The pattern is not only caused by age.
+If age explained everything, the three bars in each age group would be equally high. They are not. In every age group, diabetes is more common when
+the BMI is higher.
 
 ## 9. Fit the Models
 
@@ -338,11 +366,10 @@ After adjusting, the odds of diabetes are 3.8 times as high with a BMI of 30 or 
 Same as Risk](https://sufyansuleman.github.io/R_analysis/sessions/regression.html#odds-are-not-the-same-as-risk).
 :::
 
-Save the figure in your `results` folder. `ggsave()` takes the last plot you made.
-
 ```{r}
 #| label: save-figure
 #| eval: false
+# saves the last plot in your results folder
 ggsave("results/odds_ratios.png", width = 6.5, height = 2.8, dpi = 300)
 ```
 
@@ -406,6 +433,22 @@ tidy(weighted, exponentiate = TRUE, conf.int = TRUE) %>%
 The odds ratio is now 5.0 (95% CI 3.3 to 7.6). The conclusion is the same, but the number is higher and the interval is wider. **For a survey such as
 NHANES, report the weighted result.** Most cohorts, such as patients from one hospital, have no weights, and then you stop after step 9.
 
+### Check the Model
+
+Our model expects one more year to matter as much at 30 as at 70. That may be too simple. Add `I(age^2)`, so the effect of age can change with age, and see if
+the answer moves.
+
+```{r}
+svyglm(diabetes ~ bmi_group + age + I(age^2) + sex + education + smoking,
+       design = design, family = quasibinomial()) %>%
+  tidy(exponentiate = TRUE, conf.int = TRUE) %>%
+  filter(str_detect(term, "bmi_group")) %>%
+  select(term, estimate, conf.low, conf.high)
+```
+
+The odds ratio for a BMI of 30 or above is now 4.7 and not 5.0. The number moved a little, but the conclusion is the same. If it had changed a lot, we would have to
+think again about the model.
+
 ## 11. Write It Up
 
 **Methods**
@@ -426,8 +469,8 @@ NHANES, report the weighted result.** Most cohorts, such as patients from one ho
 -   **What came first.** Weight and diabetes were measured at the same time. This is a **cross-sectional** study. Diabetes and its treatment can also
     change the weight.
 -   **If it is a cause.** We didn't adjust for diet, physical activity or family history, and they may explain a part of the result.
--   **If age is fully taken into account.** The model expects age to have the same effect at 30 as at 70, which is too simple. We tried a model
-    where the effect of age can change. The weighted odds ratio for a BMI of 30 or above was then 4.7 and not 5.0, so the conclusion is the same.
+-   **If age is fully taken into account.** The model expects age to have the same effect at 30 as at 70, which is too simple. In step 10
+    we let the effect change, and the odds ratio was 4.7 and not 5.0. Report that you did this.
 -   **Which type of diabetes.** The question didn't separate type 1 and type 2.
 -   **What the missing people would show.** About 10% had no blood test, and they may be different from the others.
 
@@ -443,6 +486,12 @@ Say this openly in the discussion. Reviewers will ask.
 
 3. Why do we use survey weights to describe adults in the USA?
 `r mcq(c("To make the confidence interval narrower", "To replace missing values", answer = "Some groups were invited more often than others"))`
+
+::: {.callout-tip collapse="true" title="Explanations, click to open"}
+1.  Obesity can raise the blood pressure. If you adjust for it, you take away a part of the effect that you want to measure.
+2.  Odds are not the same as risk. In Table 1, 27% and 10% had diabetes, and that is 2.7 times as many people. The more common a disease is, the larger this gap gets.
+3.  NHANES invites more people from some groups than their share of the country. The weights put this right, and in our data the result went from 20% to 14%.
+:::
 
 ## Try It Yourself
 
@@ -510,3 +559,5 @@ study.
 
 **Data source.** Centers for Disease Control and Prevention (CDC), National Center for Health Statistics. National Health and Nutrition Examination Survey
 2017 to 2018. The data may be used only for statistics, and you must not try to find out who the people are.
+
+**What's next.** You have reached the last case study. Practise on [a messy Excel file](../programme/messy-data.qmd), and then [plan a project of your own](../programme/plan-your-project.qmd).

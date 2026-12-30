@@ -332,6 +332,12 @@ We made this file with a computer, and we chose that walking lowers the heart ra
 3. True or false? It is best to correct the mistakes directly in the Excel file.
 `r torf(FALSE)`
 
+::: {.callout-tip collapse="true" title="Explanations, click to open"}
+1.  When R guesses the type of a column, a value that doesn't fit can become missing without you noticing. As text, every value stays as it was typed.
+2.  56 is likely, but you don't know it. The other values from this person are fine, so you lose only one number.
+3.  If you correct the Excel file, nobody can see what you changed, and you can't go back. With code, every change is written down.
+:::
+
 ## Try It Yourself
 
 1.  What happens if you forget `999` and `560`? Calculate the mean of `after` in each group with these values in the data.

@@ -22,6 +22,19 @@ knitr::opts_knit$set(root.dir = here::here())
 **What you practise.** Data with several measurements of each person, `group_by()`, `summarise()`, `pivot_wider()` and a paired test
 
 **The method.** Learn more in [Repeated Measurements](https://sufyansuleman.github.io/R_analysis/sessions/repeated-measurements.html).
+
+**New words.** Look them up in the [Glossary](../appendix/glossary.qmd).
+:::
+
+::: {.callout-tip collapse="true" title="New functions in this case study, click to open"}
+| Function | What it does |
+|---|---|
+| `pivot_wider()` | Makes long data wide |
+| `t.test(paired = TRUE)` | Compares two measurements from the same person |
+| `coef()` | Takes the coefficients out of a model |
+| `lm()` | Fits a linear regression |
+
+: {tbl-colwidths="[40,60]"}
 :::
 
 ## 1. The Question
@@ -76,11 +89,11 @@ sleep_data %>%
   summarise(people = n(), mean_reaction = mean(reaction), sd = sd(reaction))
 ```
 
-The mean goes up every day.
+The mean goes up every day. It is tempting to stop here. But a mean can hide a person who didn't get slower at all, so look at each person next.
 
 ## 5. Plot
 
-The mean hides what happens to each person. Make one small plot for each.
+Make one small plot for each person. Is there anybody who doesn't get slower?
 
 ```{r}
 #| message: false
@@ -95,19 +108,19 @@ ggplot(sleep_data, aes(x = nights, y = reaction)) +
   theme_classic()
 ```
 
-Almost everyone gets slower, but some much more than others.
-
-Save the figure in your `results` folder. `ggsave()` takes the last plot you made.
+Almost everyone gets slower, but some much more than others. One person even gets a little faster. You find out who
+in task 2.
 
 ```{r}
 #| label: save-figure
 #| eval: false
+# saves the last plot in your results folder
 ggsave("results/reaction_time.png", width = 7.5, height = 4.6, dpi = 300)
 ```
 
 ## 6. Test and Write
 
-We have 144 measurements but only **18 people**. The measurements from one person belong together, so `n` is 18.
+We have 144 measurements. So is `n` 144? No, because the measurements from one person belong together. We have **18 people**, so `n` is 18.
 
 The simplest way is to compare the first and the last day in the same person. Put them next to each other and use a paired t-test.
 
@@ -122,6 +135,25 @@ first_last %>%
 
 t.test(first_last$night_7, first_last$night_0, paired = TRUE)
 ```
+
+### Check the Test
+
+A paired t-test uses only the **changes**, one for each person. With so few people, one extreme change could decide the result. So look at them.
+
+```{r}
+#| label: check-test
+#| fig-width: 5.5
+#| fig-height: 3
+#| fig-alt: "Histogram of the change in reaction time for 18 people. Most changes are between 50 and 150 ms, two are below 0 and none is far away from the others"
+ggplot(first_last, aes(x = change)) +
+  geom_histogram(binwidth = 50, boundary = 0, fill = "#0072B2", color = "white") +
+  labs(x = "Change in reaction time (ms)", y = "Number of people") +
+  theme_classic()
+```
+
+Most changes are in the middle, and nobody is far away from the others. The t-test is fine here.
+
+### Write the Result
 
 > After 7 nights with 3 hours of sleep, the reaction time was 85 ms longer than before (95% CI 55 to 116, p < 0.001, paired t-test, n = 18 people). It was longer in 16 of 18 people.
 
@@ -138,6 +170,12 @@ Without a control group we can't separate the two reasons.
 
 3. True or false? The study has no control group, so people may also get slower for another reason, such as being bored.
 `r torf(TRUE)`
+
+::: {.callout-tip collapse="true" title="Explanations, click to open"}
+1.  If you write 144, you pretend to have 144 people. The p-value gets much too small, and a reviewer will see it.
+2.  The same number of people in both groups doesn't make a test paired. It is paired because each value on night 7 belongs to one value on night 0.
+3.  With a second group that slept normally and did the same test, we could see how much of the change comes from being bored or tired of the test.
+:::
 
 ## Try It Yourself
 
@@ -177,3 +215,6 @@ If some measurements are missing, or you want to adjust for other variables, use
 `lmer(reaction ~ nights + (nights | person), data = sleep_data)`. You learn it in [Repeated Measurements](https://sufyansuleman.github.io/R_analysis/sessions/repeated-measurements.html), in the second course.
 
 **Data source.** Belenky and others (2003), Journal of Sleep Research. The data comes from the R package `lme4`.
+
+**What's next.** You have now seen all the easy case studies. Go to [Environmental Health](environment.qmd), where you learn to find problems in a model. If you have
+data of your own, you can also go to [Plan Your Project](../programme/plan-your-project.qmd).

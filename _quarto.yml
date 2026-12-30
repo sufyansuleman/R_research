@@ -50,7 +50,7 @@ book:
       href: case-studies/epidemiology.qmd
   - part: "Environment and Plants"
     chapters:
-    - text: "Environmental Health (Easy)"
+    - text: "Environmental Health (Medium)"
       href: case-studies/environment.qmd
     - text: "Plant Science (Easy)"
       href: case-studies/plant-science.qmd

@@ -19,9 +19,27 @@ knitr::opts_knit$set(root.dir = here::here())
 
 **The data.** Results from a genetic study of LDL cholesterol in 416 487 people
 
-**What you practise.** `filter()`, `arrange()`, `group_by()`, `slice_min()`, `left_join()` and making a Manhattan plot
+**What you practise.** `filter()`, `arrange()`, `group_by()`, `slice_max()`, `left_join()` and making a Manhattan plot
 
 **The method.** Learn more in [Many Tests at the Same Time](https://sufyansuleman.github.io/R_analysis/sessions/stats-tests.html#many-tests-at-the-same-time).
+
+**New words.** Look them up in the [Glossary](../appendix/glossary.qmd).
+:::
+
+::: {.callout-tip collapse="true" title="New functions in this case study, click to open"}
+| Function | What it does |
+|---|---|
+| `n_distinct()` | Counts how many different values there are |
+| `slice_max()` | Keeps the rows with the largest values |
+| `left_join()` and `inner_join()` | Add columns from another table. `inner_join()` keeps only the rows that match |
+| `cumsum()` | Adds up the numbers one after another, as a running total |
+| `tribble()` | Makes a small table by hand, row by row |
+| `%%` | Gives what is left after a division |
+| `geom_hline()` | Draws a flat line across the plot |
+| `geom_text()` | Writes text labels on the plot |
+| `scale_color_manual()` | Lets you choose the colors |
+
+: {tbl-colwidths="[40,60]"}
 :::
 
 ## 1. The Question
@@ -98,7 +116,7 @@ you sort and plot.
 
 ## 4. Find the Important SNPs
 
-We test millions of SNPs. With the usual limit of 0.05, a very large number would be below it only by chance. So in a GWAS the limit is **5 × 10⁻⁸**. In R you write `5e-8`.
+Imagine that you test one million SNPs, and none of them has any effect. How many get a p-value below 0.05? About 50 000, only by chance. So in a GWAS the limit is **5 × 10⁻⁸**. In R you write `5e-8`.
 
 ```{r}
 hits <- gwas %>%
@@ -107,7 +125,9 @@ hits <- gwas %>%
 nrow(hits)
 ```
 
-SNPs that are close to each other are often inherited together. So many hits can come from the same gene. Take the strongest SNP on each chromosome first.
+The p-values that R couldn't store are still far below the limit, so this filter works.
+
+Does 1087 hits mean 1087 genes? No. SNPs that are close to each other are often inherited together. So many hits can come from the same gene. Take the strongest SNP on each chromosome first.
 
 ```{r}
 hits %>%
@@ -192,17 +212,16 @@ ggplot(plot_data, aes(x = place, y = log_p, color = color_group)) +
 
 The dashed line is the limit of 5 × 10⁻⁸. The y-axis has a log scale, because *APOE* is so much stronger than all the others.
 
-Save the figure in your `results` folder. `ggsave()` takes the last plot you made.
-
 ```{r}
 #| label: save-figure
 #| eval: false
+# saves the last plot in your results folder
 ggsave("results/manhattan_plot.png", width = 8.5, height = 4.2, dpi = 300)
 ```
 
 ## 6. Understand and Write
 
-Look at two of the towers.
+Is the highest tower also the most useful one? Not always. Look at two of the lower ones.
 
 -   *HMGCR* makes the protein that **statins** block. Statins are the most used medicine for high cholesterol.
 -   *PCSK9* led to a newer group of medicines. People with the T allele of `rs11591147` have lower LDL, so researchers made medicines that block the protein.
@@ -231,8 +250,14 @@ the results may be different in other populations.
 2. Why do we sort by `log_p` and not by `p`?
 `r mcq(c("log_p is easier to write", "p has many missing values", answer = "The smallest p-values are too close to 0 for R"))`
 
-3. True or false? The gene closest to the strongest SNP is always the gene that matters.
-`r torf(FALSE)`
+3. True or false? Ten hits close to each other on one chromosome may all come from the same gene.
+`r torf(TRUE)`
+
+::: {.callout-tip collapse="true" title="Explanations, click to open"}
+1.  With many tests, many small p-values come only by chance. The strict limit keeps most of these out.
+2.  R can't store the smallest p-values, so it would put them in the wrong order. `log_p` was calculated before the numbers were lost.
+3.  Neighbours are often inherited together. If one SNP has an effect, the SNPs around it get small p-values too.
+:::
 
 ## Try It Yourself
 
@@ -273,3 +298,5 @@ The [GWAS Catalog](https://www.ebi.ac.uk/gwas/) has free results for thousands o
 `rename()` first. Check also which version of the genome the positions are from. Here it is GRCh38.
 
 **Data source.** Sakaue and others (2021), Nature Genetics, [GWAS Catalog GCST90018961](https://www.ebi.ac.uk/gwas/studies/GCST90018961), free to use (CC0).
+
+**What's next.** Go to [Gene Expression](gene-expression.qmd), where you test thousands of genes yourself.

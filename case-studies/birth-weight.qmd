@@ -22,6 +22,19 @@ knitr::opts_knit$set(root.dir = here::here())
 **What you practise.** `mutate()`, `case_when()`, `group_by()`, `summarise()`, a plot of two groups and a t-test
 
 **The method.** Learn more in [Two Separate Groups](https://sufyansuleman.github.io/R_analysis/sessions/stats-tests.html#two-separate-groups).
+
+**New words.** Look them up in the [Glossary](../appendix/glossary.qmd).
+:::
+
+::: {.callout-tip collapse="true" title="New functions in this case study, click to open"}
+| Function | What it does |
+|---|---|
+| `case_when()` | Makes groups from several conditions |
+| `t.test()` | Compares two means |
+| `lm()` | Fits a linear regression |
+| `tidy()` | Turns model results into a table, one row per term |
+
+: {tbl-colwidths="[40,60]"}
 :::
 
 ## 1. The Question
@@ -99,6 +112,9 @@ The mean is 3056 g for non-smokers and 2772 g for smokers. The groups don't have
 
 ## 5. Plot
 
+Look at the column `sd` before you make the plot. The weights vary by about 700 g inside each group, and the two means are less than 300 g apart. What do
+you think the two groups will look like next to each other?
+
 ```{r}
 #| fig-width: 5.5
 #| fig-height: 3.8
@@ -113,11 +129,10 @@ ggplot(babies, aes(x = smoking, y = weight)) +
 The mean is lower for smokers, but the groups overlap a lot. Some smokers have large babies, and some non-smokers have small ones. So the result is about the
 **mean** and not about each baby.
 
-Save the figure in your `results` folder. `ggsave()` takes the last plot you made.
-
 ```{r}
 #| label: save-figure
 #| eval: false
+# saves the last plot in your results folder
 ggsave("results/birth_weight.png", width = 5.5, height = 3.8, dpi = 300)
 ```
 
@@ -136,6 +151,7 @@ R uses **Welch's t-test**, which also works when the groups have different sizes
 -   **The p-value** is 0.007.
 
 R takes the first group minus the second, in alphabetical order. The interval is above 0, so the **non-smokers** have the heavier babies.
+It is easy to turn this around by mistake, so compare it with the means in step 4.
 
 ### Check the Test
 
@@ -156,7 +172,7 @@ ggplot(babies, aes(x = weight)) +
 Both groups have most babies in the middle and only a few at the ends. So the t-test is fine here. The shape doesn't have to be perfect,
 because the groups are large. In small groups, one extreme value matters much more.
 
-The plot can't show the most important thing, which is that each baby is counted only once.
+There is one thing that no plot can show you. The t-test expects each baby to be there only once. You have to know that from how the data was collected.
 
 ### Write the Result
 
@@ -177,6 +193,12 @@ can't use the means for all births.
 
 3. True or false? Every baby of a smoker weighs less than every baby of a non-smoker.
 `r torf(FALSE)`
+
+::: {.callout-tip collapse="true" title="Explanations, click to open"}
+1.  A paired test needs two measurements that belong together, such as the same mother in two pregnancies. Here each mother and baby is in one group only.
+2.  The interval is about the **mean difference** and not about single babies. The true difference is probably somewhere between 79 and 489 g.
+3.  Look at the plot again. Many points for smokers are higher than many points for non-smokers. A difference between two means says little about one baby.
+:::
 
 ## Try It Yourself
 
@@ -221,3 +243,5 @@ person, animal or plant.
 -   A few very extreme values? See [Tests Based on Ranks](https://sufyansuleman.github.io/R_analysis/sessions/stats-tests.html#tests-based-on-ranks).
 
 **Data source.** `birthwt` in the R package `MASS`, collected at Baystate Medical Center in Springfield, Massachusetts, in 1986. Published in Hosmer and Lemeshow (1989), Applied Logistic Regression.
+
+**What's next.** Go to [Infectious Disease](tuberculosis.qmd), where you compare countries and years.

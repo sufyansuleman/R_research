@@ -22,6 +22,22 @@ knitr::opts_knit$set(root.dir = here::here())
 **What you practise.** `mutate()`, `pivot_longer()`, `group_by()`, `summarise()` and a linear model with blocks
 
 **The method.** Learn more in [Design and Estimates](https://sufyansuleman.github.io/R_analysis/sessions/stats-design.html) and [Regression](https://sufyansuleman.github.io/R_analysis/sessions/regression.html).
+
+**New words.** Look them up in the [Glossary](../appendix/glossary.qmd).
+:::
+
+::: {.callout-tip collapse="true" title="New functions in this case study, click to open"}
+| Function | What it does |
+|---|---|
+| `pivot_longer()` | Makes wide data long |
+| `pivot_wider()` | Makes long data wide |
+| `lm()` | Fits a linear regression |
+| `tidy()` | Turns model results into a table, one row per term |
+| `str_detect()` | Asks if a text contains a word |
+| `augment()` | Adds the expected values and residuals to your data |
+| `geom_hline()` | Draws a flat line across the plot |
+
+: {tbl-colwidths="[40,60]"}
 :::
 
 ## 1. The Question
@@ -29,8 +45,8 @@ knitr::opts_knit$set(root.dir = here::here())
 Plants need nitrogen (N), phosphate (P) and potassium (K). In this trial, peas were grown on small plots with or without each of them. We want to know which one increases
 the yield.
 
-The soil is not the same everywhere in a field. So the field was divided into 6 **blocks** with 4 plots in each. Chance decided which plot got which fertiliser. You met blocks
-in [Statistics 1](https://sufyansuleman.github.io/R_analysis/sessions/stats-design.html).
+The soil is not the same everywhere in a field. So the field was divided into 6 **blocks** with 4 plots in each. Chance decided which plot got which fertiliser. Blocks are
+explained in [Design and Estimates](https://sufyansuleman.github.io/R_analysis/sessions/stats-design.html) in the second course.
 
 ## 2. Get the Data
 
@@ -86,7 +102,8 @@ peas_long %>%
   mutate(difference = Yes - No)
 ```
 
-Plots with nitrogen gave 2.5 kg more. Plots with potassium gave less.
+Plots with nitrogen gave 2.5 kg more. Plots with potassium gave less. Does that surprise you? A fertiliser should help. Look at the single plots before you
+believe it.
 
 ## 5. Plot
 
@@ -102,11 +119,13 @@ ggplot(peas_long, aes(x = used, y = yield_kg)) +
   theme_classic()
 ```
 
-Save the figure in your `results` folder. `ggsave()` takes the last plot you made.
+The points for nitrogen are higher, but the yield varies a lot in every group. A part of this comes from the soil, and we know which block each plot was in.
+So we can take that part away in the model.
 
 ```{r}
 #| label: save-figure
 #| eval: false
+# saves the last plot in your results folder
 ggsave("results/peas.png", width = 7, height = 3.6, dpi = 300)
 ```
 
@@ -123,6 +142,28 @@ tidy(model, conf.int = TRUE) %>%
 ```
 
 `!str_detect(term, "block")` removes the rows about the blocks. We need the blocks in the model, but we don't study them.
+
+### Check the Model
+
+Plot the residuals, the distance from each plot to the value the model expects.
+
+```{r}
+#| label: check-model
+#| fig-width: 6
+#| fig-height: 3.2
+#| fig-alt: "Residuals against the expected yield for 24 plots. The points lie on both sides of 0 without any pattern, and none is more than about 3 kg away"
+augment(model) %>%
+  ggplot(aes(x = .fitted, y = .resid)) +
+  geom_hline(yintercept = 0) +
+  geom_point(color = "#009E73", size = 2) +
+  labs(x = "Expected yield (kg per plot)", y = "Residual (kg)") +
+  theme_classic()
+```
+
+The points lie on both sides of 0. There is no curve, no funnel and no plot far away from the others, so the model is fine. In [Environmental
+Health](environment.qmd#check-the-model) you can see what a problem looks like.
+
+### Write the Result
 
 > Nitrogen increased the yield by 2.5 kg per plot (95% CI 1.0 to 4.1, p = 0.004, linear model with block, n = 24 plots). Potassium decreased it by 1.8 kg (95% CI 0.2 to 3.4, p =
 > 0.03). We found no clear effect of phosphate (difference -0.5 kg, 95% CI -2.1 to 1.0).
@@ -142,6 +183,12 @@ several years.
 
 3. True or false? We can write that nitrogen "increased" the yield, because chance decided which plots got it.
 `r torf(TRUE)`
+
+::: {.callout-tip collapse="true" title="Explanations, click to open"}
+1.  We don't want to know which block is best. But if we leave the blocks out, the differences in the soil end up as noise, and the effect of nitrogen is harder to see.
+2.  The interval contains 0, but it also contains a loss of 2 kg. So we can't say that phosphate does nothing. We only say that we didn't find a clear effect.
+3.  If the farmer had put nitrogen on the best soil, the soil could be the reason for the higher yield. Chance has no favourite plots.
+:::
 
 ## Try It Yourself
 
@@ -176,3 +223,5 @@ Blocks are not only for fields. A block can be a day in the lab, a cage, a plate
 here.
 
 **Data source.** `npk` in R, from Imperial College London, published in Venables and Ripley, Modern Applied Statistics with S.
+
+**What's next.** Go to [Neuroscience](neuroscience.qmd), where the same people are measured many times.

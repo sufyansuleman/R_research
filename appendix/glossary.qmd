@@ -27,11 +27,6 @@ through a case study, check here first.
 :   We don't know when the event happened, only that it had not happened when we last saw the person.
     See [Cancer Research](../case-studies/cancer-survival.qmd).
 
-**Commit**
-:   A saved version of your files in Git, with a short message about
-    what you changed.
-    See [Reproducible Research](https://sufyansuleman.github.io/R_analysis/sessions/reproducible.html).
-
 **Confidence interval**
 :   A range around an estimate that shows how uncertain it is. In the
     long run, 95 of 100 such 95% intervals contain the true value.
@@ -47,6 +42,10 @@ through a case study, check here first.
 :   The pane in RStudio where you type R code directly and see results
     immediately, without saving it to a file. Introduced in [Overview
     of R and RStudio](https://sufyansuleman.github.io/R_basic/sessions/introduction.html).
+
+**Cox regression**
+:   A model for the time until something happens. It compares the risk between groups and gives a *hazard ratio*.
+    See [Cancer Research](../case-studies/cancer-survival.qmd).
 
 **CRAN (Comprehensive R Archive Network)**
 :   The main online repository of R packages. When you run
@@ -102,11 +101,6 @@ through a case study, check here first.
     `c()`, `mean()`, or `read_csv()`. Functions take *arguments* (inputs)
     inside parentheses and usually return a result.
 
-**Git**
-:   A program that keeps the history of your files. GitHub is a website
-    where you can keep a copy.
-    See [Reproducible Research](https://sufyansuleman.github.io/R_analysis/sessions/reproducible.html).
-
 **GWAS**
 :   Genome-wide association study. It tests millions of SNPs, one at a time, for a link to a disease or a trait.
     See [Genetics](../case-studies/genetics.qmd).
@@ -135,11 +129,23 @@ through a case study, check here first.
     `library()`. See [Packages and Getting
     Help](https://sufyansuleman.github.io/R_basic/sessions/packages-libraries.html).
 
+**Linear regression**
+:   A model that draws the best straight line through the data. The slope says how much the result changes when the other variable goes up by 1.
+    See [Global Health](../case-studies/global-health.qmd).
+
 **List**
 :   A flexible data structure that can hold elements of different types
     and lengths, including other lists (a *nested list*). Access
     elements with `[[ ]]` or `$`. See [Data Frames and
     Lists](https://sufyansuleman.github.io/R_basic/sessions/df-lists.html).
+
+**Log scale**
+:   A scale where each step multiplies by the same number, such as 1, 10 and 100. It is useful when a few values are much higher than the others.
+    See [Global Health](../case-studies/global-health.qmd).
+
+**Logistic regression**
+:   A model for a yes or no result, such as ill or not ill. It gives an *odds ratio*.
+    See [Epidemiology](../case-studies/epidemiology.qmd).
 
 **Long and wide data**
 :   In long data each measurement has its own row. In wide data several
@@ -155,6 +161,10 @@ through a case study, check here first.
 **Manhattan plot**
 :   A plot of all SNPs in a GWAS along the genome. High towers are places that matter.
     See [Genetics](../case-studies/genetics.qmd).
+
+**Median**
+:   The value in the middle when you sort all the values. A few very high values don't move it, as they do with the mean.
+    See [Environmental Health](../case-studies/environment.qmd).
 
 **Mixed model**
 :   A regression for data with several measurements of the same person, animal or place.
@@ -202,6 +212,10 @@ through a case study, check here first.
 :   The chance that a study finds a difference if it is real. 80% or 90%
     is common. See [Plan Your Project](../programme/plan-your-project.qmd).
 
+**Prevalence**
+:   The share of people who have a disease at a certain time, often in percent.
+    See [Epidemiology](../case-studies/epidemiology.qmd).
+
 **Project**
 :   A folder that RStudio knows about, with an `.Rproj` file inside. R
     starts in this folder when you open the project. See [Projects and
@@ -222,10 +236,6 @@ through a case study, check here first.
 :   A model that describes how a result changes with one or more other
     variables.
     See [Regression](https://sufyansuleman.github.io/R_analysis/sessions/regression.html).
-
-**Repository**
-:   A project folder that Git follows.
-    See [Reproducible Research](https://sufyansuleman.github.io/R_analysis/sessions/reproducible.html).
 
 **Residual**
 :   The distance from a value to the value the model expects, such as

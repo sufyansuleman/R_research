@@ -22,6 +22,24 @@ knitr::opts_knit$set(root.dir = here::here())
 **What you practise.** `pivot_longer()`, `filter()`, `group_by()`, `summarise()`, `left_join()` and ANOVA
 
 **The method.** Learn more in [Three or More Groups](https://sufyansuleman.github.io/R_analysis/sessions/stats-tests.html#three-or-more-groups).
+
+**New words.** Look them up in the [Glossary](../appendix/glossary.qmd).
+:::
+
+::: {.callout-tip collapse="true" title="New functions in this case study, click to open"}
+| Function | What it does |
+|---|---|
+| `rownames_to_column()` | Turns row names into a column |
+| `pivot_longer()` | Makes wide data long |
+| `left_join()` | Adds columns from another table |
+| `aov()` | Runs an ANOVA |
+| `TukeyHSD()` | Compares all pairs of groups after ANOVA |
+| `tidy()` | Turns model results into a table, one row per term |
+| `residuals()` | Gives the distance from each value to its group mean |
+| `oneway.test()` | Runs Welch's ANOVA, which doesn't need equal spread |
+| `games_howell_test()` | Compares all pairs of groups when the spread differs |
+
+: {tbl-colwidths="[40,60]"}
 :::
 
 ## 1. The Question
@@ -67,7 +85,7 @@ wasn't there. `dune.env` describes the sites.
 ## 3. Clean the Data
 
 The name of the site is only in the row names. Make it a real column with `rownames_to_column()`. Then make the plant table long, so there is one row for each
-species at each site.
+species at each site. The table has 20 sites and 30 species. How many rows will it have when it is long?
 
 ```{r}
 sites <- dune.env %>%
@@ -82,7 +100,7 @@ plants <- dune %>%
 head(plants)
 ```
 
-`filter(cover > 0)` keeps only the species that were found.
+It would have 20 × 30 = 600 rows. Most of them say that a species was not there, and `filter(cover > 0)` keeps only those that were found.
 
 ## 4. Summarise
 
@@ -126,13 +144,12 @@ ggplot(richness, aes(x = use, y = species)) +
   theme_classic()
 ```
 
-With so few sites, always show every point.
-
-Save the figure in your `results` folder. `ggsave()` takes the last plot you made.
+With so few sites, always show every point. A bar with only the mean would hide something here. Look at the standard farms. What is different about them?
 
 ```{r}
 #| label: save-figure
 #| eval: false
+# saves the last plot in your results folder
 ggsave("results/species.png", width = 6, height = 3.6, dpi = 300)
 ```
 
@@ -169,7 +186,7 @@ richness %>%
   theme_classic()
 ```
 
-The standard farms vary much more than the others. **Welch's ANOVA** doesn't need the same spread, so run it too.
+Here is what the first plot already showed. The standard farms vary much more than the others. **Welch's ANOVA** doesn't need the same spread, so run it too.
 
 ```{r}
 oneway.test(species ~ use, data = richness)
@@ -177,8 +194,22 @@ oneway.test(species ~ use, data = richness)
 
 The p-value is 0.002, so there is still a difference between the types of use.
 
-What about the pairs? The **Games-Howell test** is like Tukey's test, but for groups with different spread. It is `games_howell_test()` in the package `rstatix`. Hobby farms still have more
-species than conservation sites (95% CI 2.6 to 6.6). But for hobby and standard farms, the interval is now -0.5 to 7.4 and contains 0, so we are less certain about that difference.
+What about the pairs? The **Games-Howell test** is like Tukey's test, but for groups with different spread. It is in the
+package `rstatix`. Install it once.
+
+```{r}
+#| eval: false
+install.packages("rstatix")
+```
+
+```{r}
+rstatix::games_howell_test(richness, species ~ use) %>%
+  select(group1, group2, estimate, conf.low, conf.high, p.adj)
+```
+
+The estimate is `group2` minus `group1`, so a minus means that `group1` has more species. Look at the two rows where `group1` is `HF`. Hobby farms still have more
+species than conservation sites (4.6 more, 95% CI 2.6 to 6.6). But for hobby and standard farms, the interval now goes from -0.5 to 7.4 when you turn it around. It contains 0, so we
+are less certain about that difference.
 
 ### Write the Result
 
@@ -199,6 +230,12 @@ species also doesn't tell you **which** species they are. A field with few but r
 
 3. True or false? The study shows that nature conservation lowers the number of species.
 `r torf(FALSE)`
+
+::: {.callout-tip collapse="true" title="Explanations, click to open"}
+1.  The use belongs to the whole field, so the site is what we compare. Counting 30 species doesn't give you 30 fields.
+2.  ANOVA answers one question, if there is a difference somewhere. Tukey's test compares the pairs and corrects for doing many tests at once.
+3.  Nobody chose the use by chance. Do task 1 below, and you will see another explanation.
+:::
 
 ## Try It Yourself
 
@@ -231,3 +268,5 @@ Use the same code for birds, insects, fish, fungi or bacteria that you count at 
 compare **which** species live at the sites, look at `metaMDS()` and `adonis2()` in `vegan`.
 
 **Data source.** `dune` and `dune.env` in the R package `vegan`, from Jongman, ter Braak and van Tongeren (1987), Data Analysis in Community and Landscape Ecology.
+
+**What's next.** Go to [Laboratory](laboratory.qmd), where a straight line is not enough.

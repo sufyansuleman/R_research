@@ -20,8 +20,16 @@ You need the basics of R from the first course, [Getting Started with R](https:/
 -   `filter()`, `mutate()`, `group_by()` and `summarise()` ([Data Wrangling with dplyr](https://sufyansuleman.github.io/R_basic/sessions/data-wrangling.html))
 -   A simple plot with `ggplot2` ([Basic Data Visualization](https://sufyansuleman.github.io/R_basic/sessions/basic-visualization.html))
 
-Some statistics also helps. If p-values and confidence intervals are new to you, read [Design and Estimates](https://sufyansuleman.github.io/R_analysis/sessions/stats-design.html) and
-[Choosing and Running Tests](https://sufyansuleman.github.io/R_analysis/sessions/stats-tests.html) in the second course.
+The case studies also use some things from the second course, [Data Analysis with R](https://sufyansuleman.github.io/R_analysis/). You can look them up on the way, but it is
+easier if you have seen them before.
+
+-   `pivot_longer()`, `pivot_wider()` and `left_join()` ([Reshaping and Joining Data](https://sufyansuleman.github.io/R_analysis/sessions/reshape-join.html))
+-   `case_when()` ([Dates, Text and Missing Values](https://sufyansuleman.github.io/R_analysis/sessions/dates-text-missing.html#text))
+-   P-values and confidence intervals ([Design and Estimates](https://sufyansuleman.github.io/R_analysis/sessions/stats-design.html))
+-   A t-test and a test for percentages ([Choosing and Running Tests](https://sufyansuleman.github.io/R_analysis/sessions/stats-tests.html))
+-   `lm()` and `tidy()` ([Regression](https://sufyansuleman.github.io/R_analysis/sessions/regression.html))
+
+Each case study begins with a box of functions that you may not know from the first course.
 
 ## Test Yourself
 
@@ -44,17 +52,33 @@ patients %>%
 3. What does `n()` count?
 `r mcq(c("The columns", answer = "The rows in each group", "The groups"))`
 
-4. The difference between two groups is 5 mmHg (95% CI -1 to 11). What can you say?
+4. You have one row for each mouse and week. You want one row for each mouse, and one column for each week. What do you use?
+`r mcq(c("pivot_longer()", answer = "pivot_wider()", "left_join()"))`
+
+5. A person is 70 years old. What does `case_when(age >= 60 ~ "Older", age >= 40 ~ "Middle", TRUE ~ "Younger")` give?
+`r mcq(c(answer = "Older", "Middle", "Older and Middle"))`
+
+6. The difference between two groups is 5 mmHg (95% CI -1 to 11). What can you say?
 `r mcq(c("There is no difference", answer = "The data can't tell if there is a difference", "The difference is certainly 5"))`
 
-5. True or false? If two things go together in a study, one of them must cause the other.
+7. True or false? If two things go together in a study, one of them must cause the other.
 `r torf(FALSE)`
 
-**Four or five correct.** You are ready.
+::: {.callout-tip collapse="true" title="Explanations, click to open"}
+1.  `>=` means 60 or more, so 60 is in the older group.
+2.  Without `na.rm = TRUE`, one missing value makes the whole mean `NA`.
+3.  `n()` counts rows, and after `group_by()` it counts them in each group.
+4.  Wide data has several measurements in one row. See [Wide and Long Data](https://sufyansuleman.github.io/R_analysis/sessions/reshape-join.html#wide-and-long-data).
+5.  70 fits the first two conditions, but R stops at the first one that is true.
+6.  The interval contains 0, so there may be no difference. But it also contains 11, so there may be a large one. See [Design and Estimates](https://sufyansuleman.github.io/R_analysis/sessions/stats-design.html).
+7.  Something else may cause both. See [Another Variable Can Change the Answer](https://sufyansuleman.github.io/R_analysis/sessions/regression.html#another-variable-can-change-the-answer).
+:::
 
-**Two or three correct.** Start with an easy case study, such as the [Clinical Trial](../case-studies/clinical-trial.qmd), and look up what you don't know.
+**Six or seven correct.** You are ready.
 
-**None or one correct.** Take [Getting Started with R](https://sufyansuleman.github.io/R_basic/) first. It is free and takes 8 to 11 hours.
+**Three to five correct.** Start with an easy case study, such as the [Clinical Trial](../case-studies/clinical-trial.qmd), and look up what you don't know.
+
+**Fewer than three correct.** Take [Getting Started with R](https://sufyansuleman.github.io/R_basic/) first. It is free and takes 8 to 11 hours.
 
 ## Install the Packages
 
@@ -84,5 +108,14 @@ dir.create("results")
 ```
 
 4.  Make a Quarto document for each case study and type the code there.
+
+## How to Work through a Case Study
+
+-   **Type the code yourself**, and run one piece at a time. Copying is faster, but you remember more when you type.
+-   **Decide what you expect before you run it.** How many rows? Which group is higher? If the result is different, stop and find out why.
+-   **When the page asks you something, answer it** before you read on.
+-   **Is a line hard to understand?** Remove it, run the code again and see what changes.
+-   **You will get errors.** We all do. Look in [Troubleshooting & FAQ](../appendix/troubleshooting.qmd).
+-   **Do the tasks before you open the solution.** But don't sit for an hour. After ten minutes, open it and see what you missed.
 
 Now [choose a case study](../index.qmd#choose-a-case-study).

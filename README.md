@@ -47,7 +47,7 @@ Excel file, and then come [Plan Your Project](programme/plan-your-project.qmd) a
      "here", "tidyverse", "usethis", "webexercises", "knitr",
      "rmarkdown", "broom", "haven", "gtsummary", "survey",
      "survival", "medicaldata", "gapminder", "vegan", "lme4",
-     "readxl", "janitor",
+     "readxl", "janitor", "rstatix",
      "BiocManager"
    ))
    BiocManager::install("DESeq2")

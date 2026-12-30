@@ -22,6 +22,24 @@ knitr::opts_knit$set(root.dir = here::here())
 **What you practise.** `filter()`, `mutate()`, `case_when()`, survival curves and Cox regression
 
 **The method.** Learn more in [Regression](https://sufyansuleman.github.io/R_analysis/sessions/regression.html). Survival analysis is explained here.
+
+**New words.** Look them up in the [Glossary](../appendix/glossary.qmd).
+:::
+
+::: {.callout-tip collapse="true" title="New functions in this case study, click to open"}
+| Function | What it does |
+|---|---|
+| `case_when()` | Makes groups from several conditions |
+| `str_remove()` | Removes a piece of a text |
+| `n_distinct()` | Counts how many different values there are |
+| `Surv()` | Puts the time and the status of each person together |
+| `survfit()` | Calculates survival curves |
+| `geom_step()` | Draws a line that goes in steps |
+| `coxph()` | Fits a Cox model, which compares risk between groups |
+| `cox.zph()` | Checks if the hazard ratio stays about the same over time |
+| `tidy()` | Turns model results into a table, one row per term |
+
+: {tbl-colwidths="[40,60]"}
 :::
 
 ## 1. The Question
@@ -37,7 +55,9 @@ The doctors followed the patients for up to 9 years.
 
 ### Why Can't We Just Compare the Mean Time?
 
-When the study ended, many patients were still alive. We know that they lived **at least** until then, but not how long. This
+Think of a patient who was still alive when the study ended. What would you write as the survival time?
+
+There were many patients like this. We know that they lived **at least** until then, but not how long. This
 is called **censored** data. If we leave these patients out, we lose the ones who did best. Survival analysis is made for this.
 
 You need two columns for each patient.
@@ -133,7 +153,8 @@ ggplot(curve_data, aes(x = time, y = 100 * estimate, color = treatment)) +
 
 A step down means that a patient died. Levamisole alone gives the same curve as no medicine. The curve for both medicines is higher.
 
-How many were alive after 5 years?
+To read a curve, choose a year, go up to the curve and then left to the percentage. Try it for 5 years, and write down your numbers. Then let R
+calculate them.
 
 ```{r}
 summary(curves, times = 5)
@@ -141,11 +162,10 @@ summary(curves, times = 5)
 
 Look at the column `survival`. After 5 years 63% were alive with both medicines, and 53% without medicine.
 
-Save the figure in your `results` folder. `ggsave()` takes the last plot you made.
-
 ```{r}
 #| label: save-figure
 #| eval: false
+# saves the last plot in your results folder
 ggsave("results/survival.png", width = 7, height = 4, dpi = 300)
 ```
 
@@ -170,6 +190,8 @@ tidy(model, exponentiate = TRUE, conf.int = TRUE) %>%
 
 With both medicines the hazard ratio is 0.69. At any time, the risk of dying was 31% lower than without medicine.
 
+### Check the Model
+
 The model expects this ratio to be about the same during the whole study. Check it with `cox.zph()`. A small p-value is a warning.
 
 ```{r}
@@ -177,6 +199,8 @@ cox.zph(model)
 ```
 
 The p-value is 0.48, so there is no sign of a problem.
+
+### Write the Result
 
 > Patients who got levamisole and 5-FU after the operation had a lower risk of dying than patients without medicine (hazard ratio
 > 0.69, 95% CI 0.55 to 0.87, p = 0.002, n = 929 patients in three groups, 452 deaths). After 5 years 63% were alive with both medicines and
@@ -192,8 +216,14 @@ The p-value is 0.48, so there is no sign of a problem.
 2. What does a hazard ratio of 0.69 mean here?
 `r mcq(c("31% of the patients died", "Patients lived 31% longer", answer = "At any time, the risk of dying was 31% lower"))`
 
-3. True or false? In the `colon` data, each patient has only one row.
-`r torf(FALSE)`
+3. True or false? If we left out all the patients who were still alive, survival would look worse than it really was.
+`r torf(TRUE)`
+
+::: {.callout-tip collapse="true" title="Explanations, click to open"}
+1.  We don't know how long the patient lived after the study, but the time until then counts. Leaving the patient out would throw away good news.
+2.  A hazard ratio compares the risk at any time. It doesn't tell you how many died or how much longer people lived. For that, use the curve.
+3.  Only the patients who died would be left, and they are the ones who did worst. This is why we need survival analysis.
+:::
 
 ## Try It Yourself
 
@@ -209,9 +239,14 @@ cancer_back <- colon %>%
 coxph(Surv(years, status) ~ rx, data = cancer_back) %>%
   tidy(exponentiate = TRUE, conf.int = TRUE) %>%
   select(term, estimate, conf.low, conf.high)
+
+colon %>%
+  group_by(id) %>%
+  summarise(came_back = status[etype == 1], died = status[etype == 2]) %>%
+  count(came_back, died)
 ```
 
-The hazard ratio is 0.60 (95% CI 0.48 to 0.76), so the cancer came back less often with both medicines. 38 patients died without the
+The hazard ratio is 0.60 (95% CI 0.48 to 0.76), so the cancer came back less often with both medicines. The second table shows that 38 patients died without the
 cancer coming back. They count as censored here, so the model is only about the cancer coming back and not about all bad outcomes.
 :::
 
@@ -220,6 +255,8 @@ cancer coming back. They count as censored here, so the model is only about the 
 coxph(Surv(years, status) ~ treatment + nodes, data = patients) %>%
   tidy(exponentiate = TRUE, conf.int = TRUE) %>%
   select(term, estimate, conf.low, conf.high)
+
+sum(is.na(patients$nodes))
 ```
 
 For each extra lymph node with cancer, the risk of dying at any time is about 10% higher, for patients with the same treatment.
@@ -233,3 +270,5 @@ germinates. You need one row for each patient or sample, with a time and a statu
 
 **Data source.** Moertel and others studied levamisole and fluorouracil after surgery for colon cancer. The data comes from the R
 package `survival`.
+
+**What's next.** Go to [Genetics](genetics.qmd), where you look at more than 50 000 results at once.

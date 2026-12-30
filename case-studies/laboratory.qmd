@@ -22,6 +22,23 @@ knitr::opts_knit$set(root.dir = here::here())
 **What you practise.** `filter()`, `group_by()`, `summarise()`, `mutate()`, fitting a curve and checking an assay
 
 **The method.** Learn more in [What Is a Replicate?](https://sufyansuleman.github.io/R_analysis/sessions/stats-design.html#what-is-a-replicate). Fitting a curve is explained here.
+
+**New words.** Look them up in the [Glossary](../appendix/glossary.qmd).
+:::
+
+::: {.callout-tip collapse="true" title="New functions in this case study, click to open"}
+| Function | What it does |
+|---|---|
+| `as_tibble()` | Turns data into a tidyverse table |
+| `nls()` | Fits a curve that is not a straight line |
+| `SSlogis()` | Describes an S-shaped curve and finds start values for it |
+| `tidy()` | Turns model results into a table, one row per term |
+| `predict()` | Calculates what the model expects for new data |
+| `scale_x_log10()` | Puts the x axis on a log scale |
+| `coef()` | Takes the coefficients out of a model |
+| `function()` | Makes your own function |
+
+: {tbl-colwidths="[40,60]"}
 :::
 
 ## 1. The Question
@@ -97,7 +114,7 @@ ggplot(standards, aes(x = conc, y = od)) +
   theme_classic()
 ```
 
-The points don't follow a straight line. They have the shape of an S, which is normal for an ELISA. So `lm()` doesn't fit here.
+Would you draw a straight line through these points? They have the shape of an S, which is normal for an ELISA. So `lm()` doesn't fit here.
 
 ## 5. Fit the Curve
 
@@ -131,11 +148,10 @@ ggplot(standards, aes(x = conc, y = od)) +
 
 The curve goes through the points, so it is a good fit.
 
-Save the figure in your `results` folder. `ggsave()` takes the last plot you made.
-
 ```{r}
 #| label: save-figure
 #| eval: false
+# saves the last plot in your results folder
 ggsave("results/standard_curve.png", width = 5.5, height = 3.6, dpi = 300)
 ```
 
@@ -153,7 +169,7 @@ od_to_conc <- function(od) {
 }
 ```
 
-**Test it on the standards**, where you know the answer. Many labs want the result to be from 80 to 120% of the true value.
+Don't trust a function only because it runs. **Test it on the standards**, where you know the answer. Many labs want the result to be from 80 to 120% of the true value.
 
 ```{r}
 standards %>%
@@ -178,7 +194,9 @@ sample_means %>%
   )
 ```
 
-Samples A and B are fine. Sample C is above the highest standard, so its number is only a guess. **Don't report it.** Dilute the sample more and measure it again.
+Samples A and B are fine. Now look at sample C. R gives you a number, and it looks as good as the others. Would you send it to your supervisor?
+
+Sample C is above the highest standard, so its number is only a guess. **Don't report it.** Dilute the sample more and measure it again.
 
 > Concentrations were calculated from a three-parameter logistic standard curve. Samples and standards were measured twice and the mean was used. The range of the assay was 0.195 to 12.5.
 
@@ -194,6 +212,12 @@ Samples A and B are fine. Sample C is above the highest standard, so its number 
 
 3. True or false? Two wells with the same sample give you `n` = 2.
 `r torf(FALSE)`
+
+::: {.callout-tip collapse="true" title="Explanations, click to open"}
+1.  Above the highest standard you have no points, so nobody knows how the curve goes there. A small error in the OD gives a large error in the result.
+2.  The curve is good for all the other standards. Near zero the OD is so low that a tiny difference changes the result a lot. So this is the lower limit of the assay.
+3.  Two wells tell you how well you pipette. They come from the same person or animal, so `n` is still 1.
+:::
 
 ## Try It Yourself
 
@@ -229,3 +253,5 @@ Put your own standards and samples in two CSV files with the same column names, 
 package is made for this, and also for IC50 values.
 
 **Data source.** `DNase` in R, from Davidian and Giltinan (1995), Nonlinear Models for Repeated Measurement Data. The help page doesn't give the unit of the concentration.
+
+**What's next.** Go to [Cancer Research](cancer-survival.qmd), where you study the time until something happens.
