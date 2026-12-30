@@ -425,7 +425,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>The method.</strong> Learn more in <a href="https://sufyansuleman.github.io/R_analysis/sessions/research-data.html#clean-the-file-with-code">Clean the File with Code</a> and <a href="https://sufyansuleman.github.io/R_analysis/sessions/dates-text-missing.html">Dates, Text and Missing Values</a>.</p>
 </div>
 </div>
-<p>The files in the case studies are quite tidy. Your own file is probably not. Here you clean a file with the mistakes that people really make in Excel.</p>
+<p>Have you ever opened a file from somebody else and wondered what happened to it? The files in the case studies are quite tidy, but your own file is probably not. Here you clean one with the mistakes that people really make in Excel.</p>
 <section id="the-question" class="level2">
 <h2 class="anchored" data-anchor-id="the-question">1. The Question</h2>
 <p>In this made-up study, chance put 64 people in a <strong>walking group</strong> or a <strong>control group</strong>. Two people measured the resting heart rate before the study and after 12 weeks, and typed the numbers in Excel. We want to compare the change in the two groups.</p>
@@ -515,7 +515,7 @@ $ Comments                    &lt;chr&gt; NA, NA, NA, NA, NA, NA, "moved to anot
 </table>
 <section id="the-names-of-the-columns" class="level3">
 <h3 class="anchored" data-anchor-id="the-names-of-the-columns">The Names of the Columns</h3>
-<p><code>clean_names()</code> makes all names small letters with <code>_</code> between the words. Then give the long ones a shorter name.</p>
+<p>Would you like to type <code>Heart rate after 12 weeks</code> every time you need that column? <code>clean_names()</code> makes all names small letters with <code>_</code> between the words. Then give the long ones a shorter name.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>people <span class="ot">&lt;-</span> raw <span class="sc">%&gt;%</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">clean_names</span>() <span class="sc">%&gt;%</span></span>
@@ -530,6 +530,7 @@ $ Comments                    &lt;chr&gt; NA, NA, NA, NA, NA, NA, "moved to anot
 </section>
 <section id="rows-that-are-not-people" class="level3">
 <h3 class="anchored" data-anchor-id="rows-that-are-not-people">Rows That Are Not People</h3>
+<p>The first rows of a file often look fine, so look at the last ones too. Is there something here that isn’t a person?</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tail</span>(people, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -578,6 +579,7 @@ $ Comments                    &lt;chr&gt; NA, NA, NA, NA, NA, NA, "moved to anot
 </section>
 <section id="different-spellings" class="level3">
 <h3 class="anchored" data-anchor-id="different-spellings">Different Spellings</h3>
+<p>The study has two groups. How many do you think R finds?</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>people <span class="sc">%&gt;%</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(group)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -595,7 +597,7 @@ $ Comments                    &lt;chr&gt; NA, NA, NA, NA, NA, NA, "moved to anot
 8 walking     4</code></pre>
 </div>
 </div>
-<p>R sees <code>Control</code>, <code>control</code> and <code>Contol</code> as different groups. Make all letters small, and look at how the word begins.</p>
+<p>It finds eight. To R, <code>Control</code>, <code>control</code> and <code>Contol</code> are different groups. Make all letters small, and look at how the word begins.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>people <span class="ot">&lt;-</span> people <span class="sc">%&gt;%</span></span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
@@ -682,6 +684,7 @@ $ Comments                    &lt;chr&gt; NA, NA, NA, NA, NA, NA, "moved to anot
 </section>
 <section id="values-that-are-impossible" class="level3">
 <h3 class="anchored" data-anchor-id="values-that-are-impossible">Values That Are Impossible</h3>
+<p>Now all the columns have the right type, but are the values true? Look at the smallest and the largest one in each column. Two of them can’t be right. Can you find them?</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>people <span class="sc">%&gt;%</span></span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(birth_date, before, after) <span class="sc">%&gt;%</span></span>
@@ -697,7 +700,7 @@ $ Comments                    &lt;chr&gt; NA, NA, NA, NA, NA, NA, "moved to anot
                       NA's   :1       NA's   :5       </code></pre>
 </div>
 </div>
-<p>Two values can’t be right. One person is born in 2062, and one has a heart rate of 560.</p>
+<p>One person is born in 2062, and one has a heart rate of 560.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>people <span class="sc">%&gt;%</span></span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(birth_date <span class="sc">&gt;</span> <span class="fu">ymd</span>(<span class="st">"2026-01-01"</span>) <span class="sc">|</span> after <span class="sc">&gt;</span> <span class="dv">200</span>) <span class="sc">%&gt;%</span></span>
@@ -762,6 +765,7 @@ $ Comments                    &lt;chr&gt; NA, NA, NA, NA, NA, NA, "moved to anot
 </section>
 <section id="plot" class="level2">
 <h2 class="anchored" data-anchor-id="plot">5. Plot</h2>
+<p>A mean can hide a mistake that we missed. So look at every person before you trust the table.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>walking <span class="sc">%&gt;%</span></span>
 <span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(change)) <span class="sc">%&gt;%</span></span>
@@ -786,7 +790,7 @@ $ Comments                    &lt;chr&gt; NA, NA, NA, NA, NA, NA, "moved to anot
 </section>
 <section id="test-and-write" class="level2">
 <h2 class="anchored" data-anchor-id="test-and-write">6. Test and Write</h2>
-<p>We compare a number, the change, between two separate groups. This is a t-test, as in <a href="../case-studies/birth-weight.html">Maternal Health</a>.</p>
+<p>The heart rate fell by about 5 in one group and hardly moved in the other. Could that be chance? We compare a number, the change, between two separate groups. This is a t-test, as in <a href="../case-studies/birth-weight.html">Maternal Health</a>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(change <span class="sc">~</span> group, <span class="at">data =</span> walking)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -812,6 +816,24 @@ mean in group Control mean in group Walking
 </blockquote>
 <p><strong>Be careful.</strong> Five of the seven are from the walking group. If people stopped because walking was hard for them, the result looks better than it is. Always ask <strong>why</strong> a value is missing.</p>
 <p>We made this file with a computer, and we chose that walking lowers the heart rate by 5. So here we know that the cleaning gave a good answer. With real data you never know, so write down every step.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Common Mistakes
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Leaving <code>999</code> in the data.</strong> R doesn’t know that it means “missing”. It counts it as a real heart rate, and you get no error.</li>
+<li><strong>Guessing the right value.</strong> 560 was probably 56, but you don’t know it. Ask, or make the value missing.</li>
+<li><strong>Removing the whole person because of one wrong value.</strong> Then you also lose all the values that were fine.</li>
+<li><strong>Keeping the first of two rows that are different.</strong> If a person is there twice with different numbers, find out which row is right. Don’t just pick one.</li>
+</ul>
+</div>
+</div>
 </section>
 <section id="check-your-understanding" class="level2">
 <h2 class="anchored" data-anchor-id="check-your-understanding">Check Your Understanding</h2>
@@ -821,7 +843,7 @@ mean in group Control mean in group Walking
 <li><p>True or false? It is best to correct the mistakes directly in the Excel file. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p></li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -830,7 +852,7 @@ mean in group Control mean in group Walking
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ol type="1">
 <li>When R guesses the type of a column, a value that doesn’t fit can become missing without you noticing. As text, every value stays as it was typed.</li>
@@ -848,7 +870,7 @@ mean in group Control mean in group Walking
 <li>People with a high heart rate before the study often have a lower one the next time, also without walking. Use <code>lm()</code> to compare <code>after</code> between the groups and adjust for <code>before</code>.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -857,7 +879,7 @@ mean in group Control mean in group Walking
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>raw <span class="sc">%&gt;%</span></span>
@@ -883,7 +905,7 @@ mean in group Control mean in group Walking
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -892,7 +914,7 @@ mean in group Control mean in group Walking
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(broom)</span>
