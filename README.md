@@ -37,26 +37,11 @@ real data and simple tidyverse code, from the question to the sentence in the pa
 Three more pages help learners do the same with their own data. [Clean a Messy File](programme/messy-data.qmd) is practice with a made-up
 Excel file, and then come [Plan Your Project](programme/plan-your-project.qmd) and [Your Own Case Study](programme/own-case-study.qmd).
 
-## Running the Book Locally
+## How to Use This Course
 
-1. Clone this repository and open `R_research.Rproj` in RStudio.
-2. Install the required packages.
-
-   ```r
-   install.packages(c(
-     "here", "tidyverse", "usethis", "webexercises", "knitr",
-     "rmarkdown", "broom", "haven", "gtsummary", "survey",
-     "survival", "medicaldata", "gapminder", "vegan", "lme4",
-     "readxl", "janitor", "rstatix",
-     "BiocManager"
-   ))
-   BiocManager::install("DESeq2")
-   ```
-
-3. Install [Quarto](https://quarto.org/docs/get-started/), then run `quarto preview` for a live preview or `quarto render`
-   to build the site in `_book/`.
-4. After you change a case study, render it and commit its folder in `_freeze/` too. The website build uses these saved results. It doesn't
-   install DESeq2, so it fails if the saved results for the gene expression page are out of date.
+Read the [course online](https://sufyansuleman.github.io/R_research/) and do the work alongside it in RStudio. You don't need to
+download this repository. [Before You Start](https://sufyansuleman.github.io/R_research/programme/before-you-start.html) shows you
+what to install.
 
 ## Project Structure
 
