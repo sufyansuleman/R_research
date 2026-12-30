@@ -24,7 +24,7 @@ knitr::opts_knit$set(root.dir = here::here())
 **The method.** Learn more in [Clean the File with Code](https://sufyansuleman.github.io/R_analysis/sessions/research-data.html#clean-the-file-with-code) and [Dates, Text and Missing Values](https://sufyansuleman.github.io/R_analysis/sessions/dates-text-missing.html).
 :::
 
-The files in the case studies are quite tidy. Your own file is probably not. Here you clean a file with the mistakes that people really make in Excel.
+Have you ever opened a file from somebody else and wondered what happened to it? The files in the case studies are quite tidy, but your own file is probably not. Here you clean one with the mistakes that people really make in Excel.
 
 ## 1. The Question
 
@@ -96,7 +96,7 @@ Don't fix things one by one when you see them. Go through the same list every ti
 
 ### The Names of the Columns
 
-`clean_names()` makes all names small letters with `_` between the words. Then give the long ones a shorter name.
+Would you like to type `Heart rate after 12 weeks` every time you need that column? `clean_names()` makes all names small letters with `_` between the words. Then give the long ones a shorter name.
 
 ```{r}
 people <- raw %>%
@@ -107,6 +107,8 @@ names(people)
 ```
 
 ### Rows That Are Not People
+
+The first rows of a file often look fine, so look at the last ones too. Is there something here that isn't a person?
 
 ```{r}
 tail(people, 3)
@@ -142,12 +144,14 @@ Now there are 64. If the two rows were different, `distinct()` would keep both, 
 
 ### Different Spellings
 
+The study has two groups. How many do you think R finds?
+
 ```{r}
 people %>%
   count(group)
 ```
 
-R sees `Control`, `control` and `Contol` as different groups. Make all letters small, and look at how the word begins.
+It finds eight. To R, `Control`, `control` and `Contol` are different groups. Make all letters small, and look at how the word begins.
 
 ```{r}
 people <- people %>%
@@ -213,13 +217,15 @@ Is `02/09/1988` in September or in February? The file can't tell you. Here, othe
 
 ### Values That Are Impossible
 
+Now all the columns have the right type, but are the values true? Look at the smallest and the largest one in each column. Two of them can't be right. Can you find them?
+
 ```{r}
 people %>%
   select(birth_date, before, after) %>%
   summary()
 ```
 
-Two values can't be right. One person is born in 2062, and one has a heart rate of 560.
+One person is born in 2062, and one has a heart rate of 560.
 
 ```{r}
 people %>%
@@ -279,6 +285,8 @@ We can calculate the change for 57 of the 64 people. Five are missing in the wal
 
 ## 5. Plot
 
+A mean can hide a mistake that we missed. So look at every person before you trust the table.
+
 ```{r}
 #| label: plot-change
 #| fig-width: 5.5
@@ -304,7 +312,7 @@ ggsave("results/walking.png", width = 5.5, height = 3.8, dpi = 300)
 
 ## 6. Test and Write
 
-We compare a number, the change, between two separate groups. This is a t-test, as in [Maternal Health](../case-studies/birth-weight.qmd).
+The heart rate fell by about 5 in one group and hardly moved in the other. Could that be chance? We compare a number, the change, between two separate groups. This is a t-test, as in [Maternal Health](../case-studies/birth-weight.qmd).
 
 ```{r}
 t.test(change ~ group, data = walking)
@@ -320,6 +328,13 @@ A reader must also know what you did with the data. Write it in the methods.
 **Be careful.** Five of the seven are from the walking group. If people stopped because walking was hard for them, the result looks better than it is. Always ask **why** a value is missing.
 
 We made this file with a computer, and we chose that walking lowers the heart rate by 5. So here we know that the cleaning gave a good answer. With real data you never know, so write down every step.
+
+::: {.callout-warning title="Common Mistakes"}
+-   **Leaving `999` in the data.** R doesn't know that it means "missing". It counts it as a real heart rate, and you get no error.
+-   **Guessing the right value.** 560 was probably 56, but you don't know it. Ask, or make the value missing.
+-   **Removing the whole person because of one wrong value.** Then you also lose all the values that were fine.
+-   **Keeping the first of two rows that are different.** If a person is there twice with different numbers, find out which row is right. Don't just pick one.
+:::
 
 ## Check Your Understanding
 
