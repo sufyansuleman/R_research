@@ -241,7 +241,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../case-studies/environment.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Environmental Health (Easy)</span></a>
+ <span class="menu-text">Environmental Health (Medium)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -369,7 +369,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#clean-the-data" id="toc-clean-the-data" class="nav-link" data-scroll-target="#clean-the-data">3. Clean the Data</a></li>
   <li><a href="#summarise" id="toc-summarise" class="nav-link" data-scroll-target="#summarise">4. Summarise</a></li>
   <li><a href="#plot" id="toc-plot" class="nav-link" data-scroll-target="#plot">5. Plot</a></li>
-  <li><a href="#test-and-write" id="toc-test-and-write" class="nav-link" data-scroll-target="#test-and-write">6. Test and Write</a></li>
+  <li><a href="#test-and-write" id="toc-test-and-write" class="nav-link" data-scroll-target="#test-and-write">6. Test and Write</a>
+  <ul class="collapse">
+  <li><a href="#check-the-test" id="toc-check-the-test" class="nav-link" data-scroll-target="#check-the-test">Check the Test</a></li>
+  <li><a href="#write-the-result" id="toc-write-the-result" class="nav-link" data-scroll-target="#write-the-result">Write the Result</a></li>
+  </ul></li>
   <li><a href="#check-your-understanding" id="toc-check-your-understanding" class="nav-link" data-scroll-target="#check-your-understanding">Check Your Understanding</a></li>
   <li><a href="#try-it-yourself" id="toc-try-it-yourself" class="nav-link" data-scroll-target="#try-it-yourself">Try It Yourself</a></li>
   <li><a href="#use-it-for-your-own-study" id="toc-use-it-for-your-own-study" class="nav-link" data-scroll-target="#use-it-for-your-own-study">Use It for Your Own Study</a></li>
@@ -414,6 +418,52 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>The data.</strong> Reaction time of 18 people, measured every day in a sleep study</p>
 <p><strong>What you practise.</strong> Data with several measurements of each person, <code>group_by()</code>, <code>summarise()</code>, <code>pivot_wider()</code> and a paired test</p>
 <p><strong>The method.</strong> Learn more in <a href="https://sufyansuleman.github.io/R_analysis/sessions/repeated-measurements.html">Repeated Measurements</a>.</p>
+<p><strong>New words.</strong> Look them up in the <a href="../appendix/glossary.html">Glossary</a>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>New functions in this case study, click to open
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 60%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>pivot_wider()</code></td>
+<td>Makes long data wide</td>
+</tr>
+<tr class="even">
+<td><code>t.test(paired = TRUE)</code></td>
+<td>Compares two measurements from the same person</td>
+</tr>
+<tr class="odd">
+<td><code>coef()</code></td>
+<td>Takes the coefficients out of a model</td>
+</tr>
+<tr class="even">
+<td><code>lm()</code></td>
+<td>Fits a linear regression</td>
+</tr>
+</tbody>
+</table>
+</div>
 </div>
 </div>
 <section id="the-question" class="level2">
@@ -486,11 +536,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 8      7     18          351.  67.0</code></pre>
 </div>
 </div>
-<p>The mean goes up every day.</p>
+<p>The mean goes up every day. It is tempting to stop here. But a mean can hide a person who didn’t get slower at all, so look at each person next.</p>
 </section>
 <section id="plot" class="level2">
 <h2 class="anchored" data-anchor-id="plot">5. Plot</h2>
-<p>The mean hides what happens to each person. Make one small plot for each.</p>
+<p>Make one small plot for each person. Is there anybody who doesn’t get slower?</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(sleep_data, <span class="fu">aes</span>(<span class="at">x =</span> nights, <span class="at">y =</span> reaction)) <span class="sc">+</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">1</span>, <span class="at">color =</span> <span class="st">"#0072B2"</span>) <span class="sc">+</span></span>
@@ -506,15 +556,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>Almost everyone gets slower, but some much more than others.</p>
-<p>Save the figure in your <code>results</code> folder. <code>ggsave()</code> takes the last plot you made.</p>
+<p>Almost everyone gets slower, but some much more than others. One person even gets a little faster. You find out who in task 2.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">"results/reaction_time.png"</span>, <span class="at">width =</span> <span class="fl">7.5</span>, <span class="at">height =</span> <span class="fl">4.6</span>, <span class="at">dpi =</span> <span class="dv">300</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># saves the last plot in your results folder</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">"results/reaction_time.png"</span>, <span class="at">width =</span> <span class="fl">7.5</span>, <span class="at">height =</span> <span class="fl">4.6</span>, <span class="at">dpi =</span> <span class="dv">300</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="test-and-write" class="level2">
 <h2 class="anchored" data-anchor-id="test-and-write">6. Test and Write</h2>
-<p>We have 144 measurements but only <strong>18 people</strong>. The measurements from one person belong together, so <code>n</code> is 18.</p>
+<p>We have 144 measurements. So is <code>n</code> 144? No, because the measurements from one person belong together. We have <strong>18 people</strong>, so <code>n</code> is 18.</p>
 <p>The simplest way is to compare the first and the last day in the same person. Put them next to each other and use a paired t-test.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>first_last <span class="ot">&lt;-</span> sleep_data <span class="sc">%&gt;%</span></span>
@@ -545,10 +595,31 @@ mean difference
        85.48932 </code></pre>
 </div>
 </div>
+<section id="check-the-test" class="level3">
+<h3 class="anchored" data-anchor-id="check-the-test">Check the Test</h3>
+<p>A paired t-test uses only the <strong>changes</strong>, one for each person. With so few people, one extreme change could decide the result. So look at them.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(first_last, <span class="fu">aes</span>(<span class="at">x =</span> change)) <span class="sc">+</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">binwidth =</span> <span class="dv">50</span>, <span class="at">boundary =</span> <span class="dv">0</span>, <span class="at">fill =</span> <span class="st">"#0072B2"</span>, <span class="at">color =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Change in reaction time (ms)"</span>, <span class="at">y =</span> <span class="st">"Number of people"</span>) <span class="sc">+</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="neuroscience_files/figure-html/check-test-1.png" class="img-fluid figure-img" alt="Histogram of the change in reaction time for 18 people. Most changes are between 50 and 150 ms, two are below 0 and none is far away from the others" width="528"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Most changes are in the middle, and nobody is far away from the others. The t-test is fine here.</p>
+</section>
+<section id="write-the-result" class="level3">
+<h3 class="anchored" data-anchor-id="write-the-result">Write the Result</h3>
 <blockquote class="blockquote">
 <p>After 7 nights with 3 hours of sleep, the reaction time was 85 ms longer than before (95% CI 55 to 116, p &lt; 0.001, paired t-test, n = 18 people). It was longer in 16 of 18 people.</p>
 </blockquote>
 <p><strong>Be careful.</strong> People may also get slower because they are bored with the test. The full study had other groups with more sleep, but they are not in this data. Without a control group we can’t separate the two reasons.</p>
+</section>
 </section>
 <section id="check-your-understanding" class="level2">
 <h2 class="anchored" data-anchor-id="check-your-understanding">Check Your Understanding</h2>
@@ -557,6 +628,26 @@ mean difference
 <li><p>Why is the test paired? <select class="webex-select"><option value="blank"></option><option value="answer">The same people are measured on both days</option><option value="">The two days have the same number of people</option><option value="">The reaction time is a number</option></select></p></li>
 <li><p>True or false? The study has no control group, so people may also get slower for another reason, such as being bored. <select class="webex-select"><option value="blank"></option><option value="answer">TRUE</option><option value="">FALSE</option></select></p></li>
 </ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Explanations, click to open
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>If you write 144, you pretend to have 144 people. The p-value gets much too small, and a reviewer will see it.</li>
+<li>The same number of people in both groups doesn’t make a test paired. It is paired because each value on night 7 belongs to one value on night 0.</li>
+<li>With a second group that slept normally and did the same test, we could see how much of the change comes from being bored or tired of the test.</li>
+</ol>
+</div>
+</div>
+</div>
 </section>
 <section id="try-it-yourself" class="level2">
 <h2 class="anchored" data-anchor-id="try-it-yourself">Try It Yourself</h2>
@@ -565,7 +656,7 @@ mean difference
 <li>Which person was affected the least?</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -574,14 +665,14 @@ mean difference
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>slopes <span class="ot">&lt;-</span> sleep_data <span class="sc">%&gt;%</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(person) <span class="sc">%&gt;%</span></span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">slope =</span> <span class="fu">coef</span>(<span class="fu">lm</span>(reaction <span class="sc">~</span> nights))[<span class="dv">2</span>])</span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(slopes<span class="sc">$</span>slope)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>slopes <span class="ot">&lt;-</span> sleep_data <span class="sc">%&gt;%</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(person) <span class="sc">%&gt;%</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">slope =</span> <span class="fu">coef</span>(<span class="fu">lm</span>(reaction <span class="sc">~</span> nights))[<span class="dv">2</span>])</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(slopes<span class="sc">$</span>slope)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     One Sample t-test
@@ -601,7 +692,7 @@ mean of x
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -610,13 +701,13 @@ mean of x
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>This uses <code>slopes</code> from task 1, so run that code first.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>slopes <span class="sc">%&gt;%</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(slope) <span class="sc">%&gt;%</span></span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>slopes <span class="sc">%&gt;%</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(slope) <span class="sc">%&gt;%</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 3 × 2
   person slope
@@ -636,6 +727,7 @@ mean of x
 <p>Use the same code when you follow patients, animals or plants over time. First make one number for each of them, such as the change or the slope, and then test these numbers.</p>
 <p>If some measurements are missing, or you want to adjust for other variables, use a <strong>mixed model</strong>. For this data it is <code>lmer(reaction ~ nights + (nights | person), data = sleep_data)</code>. You learn it in <a href="https://sufyansuleman.github.io/R_analysis/sessions/repeated-measurements.html">Repeated Measurements</a>, in the second course.</p>
 <p><strong>Data source.</strong> Belenky and others (2003), Journal of Sleep Research. The data comes from the R package <code>lme4</code>.</p>
+<p><strong>What’s next.</strong> You have now seen all the easy case studies. Go to <a href="../case-studies/environment.html">Environmental Health</a>, where you learn to find problems in a model. If you have data of your own, you can also go to <a href="../programme/plan-your-project.html">Plan Your Project</a>.</p>
 
 
 </section>

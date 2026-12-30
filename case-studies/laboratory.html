@@ -241,7 +241,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../case-studies/environment.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Environmental Health (Easy)</span></a>
+ <span class="menu-text">Environmental Health (Medium)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -414,6 +414,68 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>The data.</strong> A real ELISA with 8 known concentrations, and three made-up samples</p>
 <p><strong>What you practise.</strong> <code>filter()</code>, <code>group_by()</code>, <code>summarise()</code>, <code>mutate()</code>, fitting a curve and checking an assay</p>
 <p><strong>The method.</strong> Learn more in <a href="https://sufyansuleman.github.io/R_analysis/sessions/stats-design.html#what-is-a-replicate">What Is a Replicate?</a>. Fitting a curve is explained here.</p>
+<p><strong>New words.</strong> Look them up in the <a href="../appendix/glossary.html">Glossary</a>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>New functions in this case study, click to open
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 60%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>as_tibble()</code></td>
+<td>Turns data into a tidyverse table</td>
+</tr>
+<tr class="even">
+<td><code>nls()</code></td>
+<td>Fits a curve that is not a straight line</td>
+</tr>
+<tr class="odd">
+<td><code>SSlogis()</code></td>
+<td>Describes an S-shaped curve and finds start values for it</td>
+</tr>
+<tr class="even">
+<td><code>tidy()</code></td>
+<td>Turns model results into a table, one row per term</td>
+</tr>
+<tr class="odd">
+<td><code>predict()</code></td>
+<td>Calculates what the model expects for new data</td>
+</tr>
+<tr class="even">
+<td><code>scale_x_log10()</code></td>
+<td>Puts the x axis on a log scale</td>
+</tr>
+<tr class="odd">
+<td><code>coef()</code></td>
+<td>Takes the coefficients out of a model</td>
+</tr>
+<tr class="even">
+<td><code>function()</code></td>
+<td>Makes your own function</td>
+</tr>
+</tbody>
+</table>
+</div>
 </div>
 </div>
 <section id="the-question" class="level2">
@@ -521,7 +583,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>The points don’t follow a straight line. They have the shape of an S, which is normal for an ELISA. So <code>lm()</code> doesn’t fit here.</p>
+<p>Would you draw a straight line through these points? They have the shape of an S, which is normal for an ELISA. So <code>lm()</code> doesn’t fit here.</p>
 </section>
 <section id="fit-the-curve" class="level2">
 <h2 class="anchored" data-anchor-id="fit-the-curve">5. Fit the Curve</h2>
@@ -561,9 +623,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>The curve goes through the points, so it is a good fit.</p>
-<p>Save the figure in your <code>results</code> folder. <code>ggsave()</code> takes the last plot you made.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">"results/standard_curve.png"</span>, <span class="at">width =</span> <span class="fl">5.5</span>, <span class="at">height =</span> <span class="fl">3.6</span>, <span class="at">dpi =</span> <span class="dv">300</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># saves the last plot in your results folder</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">"results/standard_curve.png"</span>, <span class="at">width =</span> <span class="fl">5.5</span>, <span class="at">height =</span> <span class="fl">3.6</span>, <span class="at">dpi =</span> <span class="dv">300</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="find-the-concentrations" class="level2">
@@ -578,7 +640,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">exp</span>(middle <span class="sc">-</span> width <span class="sc">*</span> <span class="fu">log</span>(top <span class="sc">/</span> od <span class="sc">-</span> <span class="dv">1</span>))</span>
 <span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><strong>Test it on the standards</strong>, where you know the answer. Many labs want the result to be from 80 to 120% of the true value.</p>
+<p>Don’t trust a function only because it runs. <strong>Test it on the standards</strong>, where you know the answer. Many labs want the result to be from 80 to 120% of the true value.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>standards <span class="sc">%&gt;%</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(conc) <span class="sc">%&gt;%</span></span>
@@ -619,7 +681,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 3 C            10  1.92   21.2   No         212.  </code></pre>
 </div>
 </div>
-<p>Samples A and B are fine. Sample C is above the highest standard, so its number is only a guess. <strong>Don’t report it.</strong> Dilute the sample more and measure it again.</p>
+<p>Samples A and B are fine. Now look at sample C. R gives you a number, and it looks as good as the others. Would you send it to your supervisor?</p>
+<p>Sample C is above the highest standard, so its number is only a guess. <strong>Don’t report it.</strong> Dilute the sample more and measure it again.</p>
 <blockquote class="blockquote">
 <p>Concentrations were calculated from a three-parameter logistic standard curve. Samples and standards were measured twice and the mean was used. The range of the assay was 0.195 to 12.5.</p>
 </blockquote>
@@ -632,6 +695,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p>At the lowest concentration, the result is only 55% of the true value. What does it mean? <select class="webex-select"><option value="blank"></option><option value="">The sample was diluted too much</option><option value="">The whole curve is wrong</option><option value="answer">We can’t trust results that are so low</option></select></p></li>
 <li><p>True or false? Two wells with the same sample give you <code>n</code> = 2. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p></li>
 </ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Explanations, click to open
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Above the highest standard you have no points, so nobody knows how the curve goes there. A small error in the OD gives a large error in the result.</li>
+<li>The curve is good for all the other standards. Near zero the OD is so low that a tiny difference changes the result a lot. So this is the lower limit of the assay.</li>
+<li>Two wells tell you how well you pipette. They come from the same person or animal, so <code>n</code> is still 1.</li>
+</ol>
+</div>
+</div>
+</div>
 </section>
 <section id="try-it-yourself" class="level2">
 <h2 class="anchored" data-anchor-id="try-it-yourself">Try It Yourself</h2>
@@ -640,7 +723,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Sample D has an OD of 0.60 and was diluted 5 times. What is the concentration in the original sample, with the curve from run 1?</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -649,7 +732,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>run_2 <span class="ot">&lt;-</span> DNase <span class="sc">%&gt;%</span></span>
@@ -673,7 +756,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -682,7 +765,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(<span class="at">sample =</span> <span class="st">"D"</span>, <span class="at">od =</span> <span class="fl">0.60</span>, <span class="at">dilution =</span> <span class="dv">5</span>) <span class="sc">%&gt;%</span></span>
@@ -703,6 +786,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="use-it-for-your-own-study">Use It for Your Own Study</h2>
 <p>Put your own standards and samples in two CSV files with the same column names, and run the code again. For curves that don’t start at zero, use a curve with four parameters. The <code>drc</code> package is made for this, and also for IC50 values.</p>
 <p><strong>Data source.</strong> <code>DNase</code> in R, from Davidian and Giltinan (1995), Nonlinear Models for Repeated Measurement Data. The help page doesn’t give the unit of the concentration.</p>
+<p><strong>What’s next.</strong> Go to <a href="../case-studies/cancer-survival.html">Cancer Research</a>, where you study the time until something happens.</p>
 
 
 </section>

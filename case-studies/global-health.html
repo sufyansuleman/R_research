@@ -241,7 +241,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../case-studies/environment.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Environmental Health (Easy)</span></a>
+ <span class="menu-text">Environmental Health (Medium)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -369,7 +369,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#clean-the-data" id="toc-clean-the-data" class="nav-link" data-scroll-target="#clean-the-data">3. Clean the Data</a></li>
   <li><a href="#summarise" id="toc-summarise" class="nav-link" data-scroll-target="#summarise">4. Summarise</a></li>
   <li><a href="#plot" id="toc-plot" class="nav-link" data-scroll-target="#plot">5. Plot</a></li>
-  <li><a href="#test-and-write" id="toc-test-and-write" class="nav-link" data-scroll-target="#test-and-write">6. Test and Write</a></li>
+  <li><a href="#test-and-write" id="toc-test-and-write" class="nav-link" data-scroll-target="#test-and-write">6. Test and Write</a>
+  <ul class="collapse">
+  <li><a href="#check-the-model" id="toc-check-the-model" class="nav-link" data-scroll-target="#check-the-model">Check the Model</a></li>
+  <li><a href="#write-the-result" id="toc-write-the-result" class="nav-link" data-scroll-target="#write-the-result">Write the Result</a></li>
+  </ul></li>
   <li><a href="#check-your-understanding" id="toc-check-your-understanding" class="nav-link" data-scroll-target="#check-your-understanding">Check Your Understanding</a></li>
   <li><a href="#try-it-yourself" id="toc-try-it-yourself" class="nav-link" data-scroll-target="#try-it-yourself">Try It Yourself</a></li>
   <li><a href="#use-it-for-your-own-study" id="toc-use-it-for-your-own-study" class="nav-link" data-scroll-target="#use-it-for-your-own-study">Use It for Your Own Study</a></li>
@@ -414,6 +418,64 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>The data.</strong> 142 countries, every fifth year from 1952 to 2007</p>
 <p><strong>What you practise.</strong> <code>filter()</code>, <code>group_by()</code>, <code>summarise()</code>, <code>mutate()</code>, scatter plots with a log scale and linear regression</p>
 <p><strong>The method.</strong> Learn more in <a href="https://sufyansuleman.github.io/R_analysis/sessions/regression.html">Regression</a>.</p>
+<p><strong>New words.</strong> Look them up in the <a href="../appendix/glossary.html">Glossary</a>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>New functions in this case study, click to open
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 60%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>rename()</code></td>
+<td>Gives columns new names</td>
+</tr>
+<tr class="even">
+<td><code>scale_x_log10()</code></td>
+<td>Puts the x axis on a log scale</td>
+</tr>
+<tr class="odd">
+<td><code>lm()</code></td>
+<td>Fits a linear regression</td>
+</tr>
+<tr class="even">
+<td><code>tidy()</code></td>
+<td>Turns model results into a table, one row per term</td>
+</tr>
+<tr class="odd">
+<td><code>glance()</code></td>
+<td>Gives one row about the whole model, such as R-squared</td>
+</tr>
+<tr class="even">
+<td><code>augment()</code></td>
+<td>Adds the expected values and residuals to your data</td>
+</tr>
+<tr class="odd">
+<td><code>geom_hline()</code></td>
+<td>Draws a flat line across the plot</td>
+</tr>
+</tbody>
+</table>
+</div>
 </div>
 </div>
 <section id="the-question" class="level2">
@@ -497,6 +559,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>In 2007 the median life expectancy was 53 years in Africa and 79 years in Europe.</p>
+<p>Now compare Asia with the Americas. The median income is twice as high in the Americas, but people live almost equally long. So income is not the whole story. Remember this when you see the line in the plot.</p>
 </section>
 <section id="plot" class="level2">
 <h2 class="anchored" data-anchor-id="plot">5. Plot</h2>
@@ -521,14 +584,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>On a <strong>log scale</strong> each step multiplies the income by the same number. This fits here, because 1000 dollars more matters a lot in a poor country and very little in a rich one. Try the plot without <code>scale_x_log10()</code> and you will see a curve.</p>
-<p>Save the figure in your <code>results</code> folder. <code>ggsave()</code> takes the last plot you made.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">"results/life_expectancy.png"</span>, <span class="at">width =</span> <span class="dv">7</span>, <span class="at">height =</span> <span class="dv">4</span>, <span class="at">dpi =</span> <span class="dv">300</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># saves the last plot in your results folder</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">"results/life_expectancy.png"</span>, <span class="at">width =</span> <span class="dv">7</span>, <span class="at">height =</span> <span class="dv">4</span>, <span class="at">dpi =</span> <span class="dv">300</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="test-and-write" class="level2">
 <h2 class="anchored" data-anchor-id="test-and-write">6. Test and Write</h2>
-<p>Use <code>log2()</code> in the model. Then the slope tells you what happens when the income is <strong>twice as high</strong>.</p>
+<p>Use <code>log2()</code> in the model. Then the slope tells you what happens when the income is <strong>twice as high</strong>. The plot has steps of 10, because they are easy to read on an axis. The model has steps of 2, because they are easy to explain. It is the same line.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">lm</span>(life <span class="sc">~</span> <span class="fu">log2</span>(income), <span class="at">data =</span> latest)</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -546,18 +609,80 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>[1] 0.654449</code></pre>
 </div>
 </div>
+<p>The last number is <strong>R-squared</strong>. It is the share of the differences between countries that the model explains, here 65%.</p>
+<section id="check-the-model" class="level3">
+<h3 class="anchored" data-anchor-id="check-the-model">Check the Model</h3>
+<p>R draws a line through any data, so check if it fits. A <strong>residual</strong> is how many years a country lies above or below the line. <code>augment()</code> calculates it for each country.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>checked <span class="ot">&lt;-</span> <span class="fu">augment</span>(model, <span class="at">data =</span> latest)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(checked, <span class="fu">aes</span>(<span class="at">x =</span> .fitted, <span class="at">y =</span> .resid)) <span class="sc">+</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">color =</span> <span class="st">"#0072B2"</span>, <span class="at">alpha =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Expected life expectancy (years)"</span>, <span class="at">y =</span> <span class="st">"Residual (years)"</span>) <span class="sc">+</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="global-health_files/figure-html/check-model-1.png" class="img-fluid figure-img" alt="Residuals against the life expectancy that the model expects, for 142 countries. Most points lie within 10 years of the line, and a small group lies about 20 years below it" width="576"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Most countries are close to 0, but a few are about 20 years below. When you see points like these, always find out who they are.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>checked <span class="sc">%&gt;%</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(.resid) <span class="sc">%&gt;%</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(country, income, life, .fitted, .resid) <span class="sc">%&gt;%</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>(<span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 5 × 5
+  country           income  life .fitted .resid
+  &lt;fct&gt;              &lt;dbl&gt; &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;
+1 Swaziland          4513.  39.6    65.6  -25.9
+2 Angola             4797.  42.7    66.0  -23.3
+3 Botswana          12570.  50.7    72.9  -22.2
+4 South Africa       9270.  49.3    70.7  -21.4
+5 Equatorial Guinea 12154.  51.6    72.7  -21.1</code></pre>
+</div>
+</div>
+<p>They are all in Africa. In Swaziland, Botswana and South Africa many people died of HIV in these years. Angola and Equatorial Guinea earn a lot from oil, but most people there see little of the money. The model knows only the income, so it can’t see any of this. Use the line to describe the world, and don’t use it to guess the life expectancy of one country.</p>
+</section>
+<section id="write-the-result" class="level3">
+<h3 class="anchored" data-anchor-id="write-the-result">Write the Result</h3>
 <blockquote class="blockquote">
 <p>In 2007, life expectancy was 5.0 years higher for each doubling of the income per person (95% CI 4.4 to 5.6, linear regression, n = 142 countries). Income explained 65% of the variation between countries.</p>
 </blockquote>
 <p><strong>Be careful.</strong> This is about countries, not about persons. We can’t say that a person who earns twice as much lives 5 years longer. This mistake is called the <strong>ecological fallacy</strong>. Richer countries also have better schools, clean water and more doctors, so income may not be the direct reason.</p>
 </section>
+</section>
 <section id="check-your-understanding" class="level2">
 <h2 class="anchored" data-anchor-id="check-your-understanding">Check Your Understanding</h2>
 <ol type="1">
 <li><p>The slope for <code>log2(income)</code> is 5.0. What does it mean? <select class="webex-select"><option value="blank"></option><option value="">Life expectancy is 5 years higher when the income is 5 dollars higher</option><option value="">Life expectancy is 5% higher in rich countries</option><option value="answer">Life expectancy is 5 years higher when the income is twice as high</option></select></p></li>
-<li><p>Why do we use a log scale for income? <select class="webex-select"><option value="blank"></option><option value="answer">1000 dollars more matters much more in a poor country than in a rich one</option><option value="">Some incomes are below 0</option><option value="">It removes the missing values</option></select></p></li>
+<li><p>The income is 2000 dollars in country A and 8000 dollars in country B. How much longer does the model expect people to live in B? <select class="webex-select"><option value="blank"></option><option value="">5 years</option><option value="answer">10 years</option><option value="">20 years</option></select></p></li>
 <li><p>True or false? The result shows that a person who earns twice as much lives 5 years longer. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p></li>
 </ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Explanations, click to open
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>The model uses <code>log2(income)</code>, and one step on that scale is a doubling. That is why we chose <code>log2()</code>.</li>
+<li>From 2000 to 4000 is one doubling, and from 4000 to 8000 is another. Two doublings are 2 × 5 = 10 years.</li>
+<li>Each point in the plot is a country and not a person. To say something about persons, you need data where each row is a person.</li>
+</ol>
+</div>
+</div>
+</div>
 </section>
 <section id="try-it-yourself" class="level2">
 <h2 class="anchored" data-anchor-id="try-it-yourself">Try It Yourself</h2>
@@ -566,7 +691,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>In which countries did life expectancy fall from 1952 to 2007? Use <code>pivot_wider()</code>.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -575,13 +700,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">lm</span>(life <span class="sc">~</span> <span class="fu">log2</span>(income) <span class="sc">+</span> continent, <span class="at">data =</span> latest) <span class="sc">%&gt;%</span></span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(<span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(term <span class="sc">==</span> <span class="st">"log2(income)"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(term, estimate, conf.low, conf.high)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">lm</span>(life <span class="sc">~</span> <span class="fu">log2</span>(income) <span class="sc">+</span> continent, <span class="at">data =</span> latest) <span class="sc">%&gt;%</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(<span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(term <span class="sc">==</span> <span class="st">"log2(income)"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(term, estimate, conf.low, conf.high)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 4
   term         estimate conf.low conf.high
@@ -594,7 +719,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -603,15 +728,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>countries <span class="sc">%&gt;%</span></span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(year <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">1952</span>, <span class="dv">2007</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(country, year, life) <span class="sc">%&gt;%</span></span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> year, <span class="at">values_from =</span> life, <span class="at">names_prefix =</span> <span class="st">"life_"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">change =</span> life_2007 <span class="sc">-</span> life_1952) <span class="sc">%&gt;%</span></span>
-<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(change <span class="sc">&lt;</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>countries <span class="sc">%&gt;%</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(year <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">1952</span>, <span class="dv">2007</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(country, year, life) <span class="sc">%&gt;%</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> year, <span class="at">values_from =</span> life, <span class="at">names_prefix =</span> <span class="st">"life_"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">change =</span> life_2007 <span class="sc">-</span> life_1952) <span class="sc">%&gt;%</span></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(change <span class="sc">&lt;</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 4
   country   life_1952 life_2007 change
@@ -629,6 +754,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="use-it-for-your-own-study">Use It for Your Own Study</h2>
 <p>Use the same code when you have one number for each country, region, hospital or school. You need one row for each place.</p>
 <p><strong>Data source.</strong> The R package <code>gapminder</code>, a part of the data from <a href="https://www.gapminder.org/">Gapminder</a>.</p>
+<p><strong>What’s next.</strong> Go to <a href="../case-studies/plant-science.html">Plant Science</a>, where you use the same type of model for an experiment.</p>
 
 
 </section>

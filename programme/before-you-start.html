@@ -241,7 +241,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../case-studies/environment.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Environmental Health (Easy)</span></a>
+ <span class="menu-text">Environmental Health (Medium)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -368,6 +368,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#test-yourself" id="toc-test-yourself" class="nav-link" data-scroll-target="#test-yourself">Test Yourself</a></li>
   <li><a href="#install-the-packages" id="toc-install-the-packages" class="nav-link" data-scroll-target="#install-the-packages">Install the Packages</a></li>
   <li><a href="#make-a-project" id="toc-make-a-project" class="nav-link" data-scroll-target="#make-a-project">Make a Project</a></li>
+  <li><a href="#how-to-work-through-a-case-study" id="toc-how-to-work-through-a-case-study" class="nav-link" data-scroll-target="#how-to-work-through-a-case-study">How to Work through a Case Study</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/sufyansuleman/R_research/issues/new" class="toc-action"><i class="bi bi-github"></i>Report a problem</a></li></ul></div></nav>
     </div>
@@ -404,7 +405,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><code>filter()</code>, <code>mutate()</code>, <code>group_by()</code> and <code>summarise()</code> (<a href="https://sufyansuleman.github.io/R_basic/sessions/data-wrangling.html">Data Wrangling with dplyr</a>)</li>
 <li>A simple plot with <code>ggplot2</code> (<a href="https://sufyansuleman.github.io/R_basic/sessions/basic-visualization.html">Basic Data Visualization</a>)</li>
 </ul>
-<p>Some statistics also helps. If p-values and confidence intervals are new to you, read <a href="https://sufyansuleman.github.io/R_analysis/sessions/stats-design.html">Design and Estimates</a> and <a href="https://sufyansuleman.github.io/R_analysis/sessions/stats-tests.html">Choosing and Running Tests</a> in the second course.</p>
+<p>The case studies also use some things from the second course, <a href="https://sufyansuleman.github.io/R_analysis/">Data Analysis with R</a>. You can look them up on the way, but it is easier if you have seen them before.</p>
+<ul>
+<li><code>pivot_longer()</code>, <code>pivot_wider()</code> and <code>left_join()</code> (<a href="https://sufyansuleman.github.io/R_analysis/sessions/reshape-join.html">Reshaping and Joining Data</a>)</li>
+<li><code>case_when()</code> (<a href="https://sufyansuleman.github.io/R_analysis/sessions/dates-text-missing.html#text">Dates, Text and Missing Values</a>)</li>
+<li>P-values and confidence intervals (<a href="https://sufyansuleman.github.io/R_analysis/sessions/stats-design.html">Design and Estimates</a>)</li>
+<li>A t-test and a test for percentages (<a href="https://sufyansuleman.github.io/R_analysis/sessions/stats-tests.html">Choosing and Running Tests</a>)</li>
+<li><code>lm()</code> and <code>tidy()</code> (<a href="https://sufyansuleman.github.io/R_analysis/sessions/regression.html">Regression</a>)</li>
+</ul>
+<p>Each case study begins with a box of functions that you may not know from the first course.</p>
 </section>
 <section id="test-yourself" class="level2">
 <h2 class="anchored" data-anchor-id="test-yourself">Test Yourself</h2>
@@ -419,12 +428,38 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p>In which group is a person who is 60 years old? <select class="webex-select"><option value="blank"></option><option value="answer">Older</option><option value="">Younger</option><option value="">Neither of them</option></select></p></li>
 <li><p>What does <code>na.rm = TRUE</code> do? <select class="webex-select"><option value="blank"></option><option value="">Changes missing values to 0</option><option value="answer">Leaves out missing values when it calculates the mean</option><option value="">Gives an error if a value is missing</option></select></p></li>
 <li><p>What does <code>n()</code> count? <select class="webex-select"><option value="blank"></option><option value="">The columns</option><option value="answer">The rows in each group</option><option value="">The groups</option></select></p></li>
+<li><p>You have one row for each mouse and week. You want one row for each mouse, and one column for each week. What do you use? <select class="webex-select"><option value="blank"></option><option value="">pivot_longer()</option><option value="answer">pivot_wider()</option><option value="">left_join()</option></select></p></li>
+<li><p>A person is 70 years old. What does <code>case_when(age &gt;= 60 ~ "Older", age &gt;= 40 ~ "Middle", TRUE ~ "Younger")</code> give? <select class="webex-select"><option value="blank"></option><option value="answer">Older</option><option value="">Middle</option><option value="">Older and Middle</option></select></p></li>
 <li><p>The difference between two groups is 5 mmHg (95% CI -1 to 11). What can you say? <select class="webex-select"><option value="blank"></option><option value="">There is no difference</option><option value="answer">The data can’t tell if there is a difference</option><option value="">The difference is certainly 5</option></select></p></li>
 <li><p>True or false? If two things go together in a study, one of them must cause the other. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p></li>
 </ol>
-<p><strong>Four or five correct.</strong> You are ready.</p>
-<p><strong>Two or three correct.</strong> Start with an easy case study, such as the <a href="../case-studies/clinical-trial.html">Clinical Trial</a>, and look up what you don’t know.</p>
-<p><strong>None or one correct.</strong> Take <a href="https://sufyansuleman.github.io/R_basic/">Getting Started with R</a> first. It is free and takes 8 to 11 hours.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Explanations, click to open
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><code>&gt;=</code> means 60 or more, so 60 is in the older group.</li>
+<li>Without <code>na.rm = TRUE</code>, one missing value makes the whole mean <code>NA</code>.</li>
+<li><code>n()</code> counts rows, and after <code>group_by()</code> it counts them in each group.</li>
+<li>Wide data has several measurements in one row. See <a href="https://sufyansuleman.github.io/R_analysis/sessions/reshape-join.html#wide-and-long-data">Wide and Long Data</a>.</li>
+<li>70 fits the first two conditions, but R stops at the first one that is true.</li>
+<li>The interval contains 0, so there may be no difference. But it also contains 11, so there may be a large one. See <a href="https://sufyansuleman.github.io/R_analysis/sessions/stats-design.html">Design and Estimates</a>.</li>
+<li>Something else may cause both. See <a href="https://sufyansuleman.github.io/R_analysis/sessions/regression.html#another-variable-can-change-the-answer">Another Variable Can Change the Answer</a>.</li>
+</ol>
+</div>
+</div>
+</div>
+<p><strong>Six or seven correct.</strong> You are ready.</p>
+<p><strong>Three to five correct.</strong> Start with an easy case study, such as the <a href="../case-studies/clinical-trial.html">Clinical Trial</a>, and look up what you don’t know.</p>
+<p><strong>Fewer than three correct.</strong> Take <a href="https://sufyansuleman.github.io/R_basic/">Getting Started with R</a> first. It is free and takes 8 to 11 hours.</p>
 </section>
 <section id="install-the-packages" class="level2">
 <h2 class="anchored" data-anchor-id="install-the-packages">Install the Packages</h2>
@@ -450,6 +485,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ol start="4" type="1">
 <li>Make a Quarto document for each case study and type the code there.</li>
 </ol>
+</section>
+<section id="how-to-work-through-a-case-study" class="level2">
+<h2 class="anchored" data-anchor-id="how-to-work-through-a-case-study">How to Work through a Case Study</h2>
+<ul>
+<li><strong>Type the code yourself</strong>, and run one piece at a time. Copying is faster, but you remember more when you type.</li>
+<li><strong>Decide what you expect before you run it.</strong> How many rows? Which group is higher? If the result is different, stop and find out why.</li>
+<li><strong>When the page asks you something, answer it</strong> before you read on.</li>
+<li><strong>Is a line hard to understand?</strong> Remove it, run the code again and see what changes.</li>
+<li><strong>You will get errors.</strong> We all do. Look in <a href="../appendix/troubleshooting.html">Troubleshooting &amp; FAQ</a>.</li>
+<li><strong>Do the tasks before you open the solution.</strong> But don’t sit for an hour. After ten minutes, open it and see what you missed.</li>
+</ul>
 <p>Now <a href="../index.html#choose-a-case-study">choose a case study</a>.</p>
 
 

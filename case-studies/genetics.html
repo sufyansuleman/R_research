@@ -241,7 +241,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../case-studies/environment.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Environmental Health (Easy)</span></a>
+ <span class="menu-text">Environmental Health (Medium)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -412,8 +412,74 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Level.</strong> Medium</p>
 <p><strong>The question.</strong> Where in the genome are the genes that affect cholesterol?</p>
 <p><strong>The data.</strong> Results from a genetic study of LDL cholesterol in 416 487 people</p>
-<p><strong>What you practise.</strong> <code>filter()</code>, <code>arrange()</code>, <code>group_by()</code>, <code>slice_min()</code>, <code>left_join()</code> and making a Manhattan plot</p>
+<p><strong>What you practise.</strong> <code>filter()</code>, <code>arrange()</code>, <code>group_by()</code>, <code>slice_max()</code>, <code>left_join()</code> and making a Manhattan plot</p>
 <p><strong>The method.</strong> Learn more in <a href="https://sufyansuleman.github.io/R_analysis/sessions/stats-tests.html#many-tests-at-the-same-time">Many Tests at the Same Time</a>.</p>
+<p><strong>New words.</strong> Look them up in the <a href="../appendix/glossary.html">Glossary</a>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>New functions in this case study, click to open
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 60%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>n_distinct()</code></td>
+<td>Counts how many different values there are</td>
+</tr>
+<tr class="even">
+<td><code>slice_max()</code></td>
+<td>Keeps the rows with the largest values</td>
+</tr>
+<tr class="odd">
+<td><code>left_join()</code> and <code>inner_join()</code></td>
+<td>Add columns from another table. <code>inner_join()</code> keeps only the rows that match</td>
+</tr>
+<tr class="even">
+<td><code>cumsum()</code></td>
+<td>Adds up the numbers one after another, as a running total</td>
+</tr>
+<tr class="odd">
+<td><code>tribble()</code></td>
+<td>Makes a small table by hand, row by row</td>
+</tr>
+<tr class="even">
+<td><code>%%</code></td>
+<td>Gives what is left after a division</td>
+</tr>
+<tr class="odd">
+<td><code>geom_hline()</code></td>
+<td>Draws a flat line across the plot</td>
+</tr>
+<tr class="even">
+<td><code>geom_text()</code></td>
+<td>Writes text labels on the plot</td>
+</tr>
+<tr class="odd">
+<td><code>scale_color_manual()</code></td>
+<td>Lets you choose the colors</td>
+</tr>
+</tbody>
+</table>
+</div>
 </div>
 </div>
 <section id="the-question" class="level2">
@@ -531,7 +597,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="find-the-important-snps" class="level2">
 <h2 class="anchored" data-anchor-id="find-the-important-snps">4. Find the Important SNPs</h2>
-<p>We test millions of SNPs. With the usual limit of 0.05, a very large number would be below it only by chance. So in a GWAS the limit is <strong>5 × 10⁻⁸</strong>. In R you write <code>5e-8</code>.</p>
+<p>Imagine that you test one million SNPs, and none of them has any effect. How many get a p-value below 0.05? About 50 000, only by chance. So in a GWAS the limit is <strong>5 × 10⁻⁸</strong>. In R you write <code>5e-8</code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>hits <span class="ot">&lt;-</span> gwas <span class="sc">%&gt;%</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(p <span class="sc">&lt;</span> <span class="fl">5e-8</span>)</span>
@@ -541,7 +607,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>[1] 1087</code></pre>
 </div>
 </div>
-<p>SNPs that are close to each other are often inherited together. So many hits can come from the same gene. Take the strongest SNP on each chromosome first.</p>
+<p>The p-values that R couldn’t store are still far below the limit, so this filter works.</p>
+<p>Does 1087 hits mean 1087 genes? No.&nbsp;SNPs that are close to each other are often inherited together. So many hits can come from the same gene. Take the strongest SNP on each chromosome first.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>hits <span class="sc">%&gt;%</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(chr) <span class="sc">%&gt;%</span></span>
@@ -631,14 +698,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>The dashed line is the limit of 5 × 10⁻⁸. The y-axis has a log scale, because <em>APOE</em> is so much stronger than all the others.</p>
-<p>Save the figure in your <code>results</code> folder. <code>ggsave()</code> takes the last plot you made.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">"results/manhattan_plot.png"</span>, <span class="at">width =</span> <span class="fl">8.5</span>, <span class="at">height =</span> <span class="fl">4.2</span>, <span class="at">dpi =</span> <span class="dv">300</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># saves the last plot in your results folder</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">"results/manhattan_plot.png"</span>, <span class="at">width =</span> <span class="fl">8.5</span>, <span class="at">height =</span> <span class="fl">4.2</span>, <span class="at">dpi =</span> <span class="dv">300</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="understand-and-write" class="level2">
 <h2 class="anchored" data-anchor-id="understand-and-write">6. Understand and Write</h2>
-<p>Look at two of the towers.</p>
+<p>Is the highest tower also the most useful one? Not always. Look at two of the lower ones.</p>
 <ul>
 <li><em>HMGCR</em> makes the protein that <strong>statins</strong> block. Statins are the most used medicine for high cholesterol.</li>
 <li><em>PCSK9</em> led to a newer group of medicines. People with the T allele of <code>rs11591147</code> have lower LDL, so researchers made medicines that block the protein.</li>
@@ -668,8 +735,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ol type="1">
 <li><p>Why is the limit 5 × 10⁻⁸ and not 0.05? <select class="webex-select"><option value="blank"></option><option value="answer">We test millions of SNPs</option><option value="">The study has few people</option><option value="">R can’t store smaller numbers</option></select></p></li>
 <li><p>Why do we sort by <code>log_p</code> and not by <code>p</code>? <select class="webex-select"><option value="blank"></option><option value="">log_p is easier to write</option><option value="">p has many missing values</option><option value="answer">The smallest p-values are too close to 0 for R</option></select></p></li>
-<li><p>True or false? The gene closest to the strongest SNP is always the gene that matters. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p></li>
+<li><p>True or false? Ten hits close to each other on one chromosome may all come from the same gene. <select class="webex-select"><option value="blank"></option><option value="answer">TRUE</option><option value="">FALSE</option></select></p></li>
 </ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Explanations, click to open
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>With many tests, many small p-values come only by chance. The strict limit keeps most of these out.</li>
+<li>R can’t store the smallest p-values, so it would put them in the wrong order. <code>log_p</code> was calculated before the numbers were lost.</li>
+<li>Neighbours are often inherited together. If one SNP has an effect, the SNPs around it get small p-values too.</li>
+</ol>
+</div>
+</div>
+</div>
 </section>
 <section id="try-it-yourself" class="level2">
 <h2 class="anchored" data-anchor-id="try-it-yourself">Try It Yourself</h2>
@@ -678,7 +765,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Make a plot of only chromosome 1, from position 54 000 000 to 56 000 000. Which gene is the tower?</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -687,7 +774,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>hits <span class="sc">%&gt;%</span></span>
@@ -709,7 +796,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -718,7 +805,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>gwas <span class="sc">%&gt;%</span></span>
@@ -745,6 +832,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="use-it-for-your-own-study">Use It for Your Own Study</h2>
 <p>The <a href="https://www.ebi.ac.uk/gwas/">GWAS Catalog</a> has free results for thousands of diseases and traits. Look for “Full summary statistics”. The columns may have other names, so use <code>rename()</code> first. Check also which version of the genome the positions are from. Here it is GRCh38.</p>
 <p><strong>Data source.</strong> Sakaue and others (2021), Nature Genetics, <a href="https://www.ebi.ac.uk/gwas/studies/GCST90018961">GWAS Catalog GCST90018961</a>, free to use (CC0).</p>
+<p><strong>What’s next.</strong> Go to <a href="../case-studies/gene-expression.html">Gene Expression</a>, where you test thousands of genes yourself.</p>
 
 
 </section>

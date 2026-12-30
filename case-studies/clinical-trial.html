@@ -241,7 +241,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../case-studies/environment.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Environmental Health (Easy)</span></a>
+ <span class="menu-text">Environmental Health (Medium)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -414,6 +414,56 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>The data.</strong> 107 patients from a famous trial in 1948, one of the first with random treatment groups</p>
 <p><strong>What you practise.</strong> <code>count()</code>, <code>filter()</code>, <code>mutate()</code>, <code>group_by()</code>, <code>summarise()</code>, a bar plot and a test for two percentages</p>
 <p><strong>The method.</strong> Learn more in <a href="https://sufyansuleman.github.io/R_analysis/sessions/stats-tests.html#counts-and-percentages">Counts and Percentages</a>.</p>
+<p><strong>New words.</strong> Look them up in the <a href="../appendix/glossary.html">Glossary</a>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>New functions in this case study, click to open
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 60%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>rename()</code></td>
+<td>Gives columns new names</td>
+</tr>
+<tr class="even">
+<td><code>str_remove()</code></td>
+<td>Removes a piece of a text</td>
+</tr>
+<tr class="odd">
+<td><code>pivot_wider()</code></td>
+<td>Makes long data wide</td>
+</tr>
+<tr class="even">
+<td><code>geom_col()</code></td>
+<td>Draws bars with heights taken from your data</td>
+</tr>
+<tr class="odd">
+<td><code>prop.test()</code></td>
+<td>Compares the percentages in two groups</td>
+</tr>
+</tbody>
+</table>
+</div>
 </div>
 </div>
 <section id="the-question" class="level2">
@@ -523,7 +573,7 @@ $ improved            &lt;lgl&gt; TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE
 </section>
 <section id="summarise" class="level2">
 <h2 class="anchored" data-anchor-id="summarise">4. Summarise</h2>
-<p>First check that the groups were similar at the start.</p>
+<p>Before you compare the results, ask if the comparison is fair. If most of the healthy patients were in one group, that group would do better with any treatment. So count the patients in each condition first.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>trial <span class="sc">%&gt;%</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(treatment, condition) <span class="sc">%&gt;%</span></span>
@@ -564,7 +614,8 @@ $ improved            &lt;lgl&gt; TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE
 </section>
 <section id="plot" class="level2">
 <h2 class="anchored" data-anchor-id="plot">5. Plot</h2>
-<p>Was the effect the same for all patients? Make one group of bars for each condition.</p>
+<p>So more patients improved with streptomycin. But did it help everybody? Before you run the code, guess who gained the most, the patients in good, fair or poor condition.</p>
+<p>Make one group of bars for each condition.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>by_condition <span class="ot">&lt;-</span> trial <span class="sc">%&gt;%</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(condition, treatment) <span class="sc">%&gt;%</span></span>
@@ -603,14 +654,14 @@ $ improved            &lt;lgl&gt; TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE
 </div>
 </div>
 <p>All patients in good condition improved, with or without the medicine. The difference is in the others. Among patients in poor condition, about half improved with streptomycin and nobody did without it. The groups are small, so be careful with the exact numbers.</p>
-<p>Save the figure in your <code>results</code> folder. <code>ggsave()</code> takes the last plot you made.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">"results/streptomycin.png"</span>, <span class="at">width =</span> <span class="dv">6</span>, <span class="at">height =</span> <span class="fl">3.6</span>, <span class="at">dpi =</span> <span class="dv">300</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># saves the last plot in your results folder</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">"results/streptomycin.png"</span>, <span class="at">width =</span> <span class="dv">6</span>, <span class="at">height =</span> <span class="fl">3.6</span>, <span class="at">dpi =</span> <span class="dv">300</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="test-and-write" class="level2">
 <h2 class="anchored" data-anchor-id="test-and-write">6. Test and Write</h2>
-<p>We compare two percentages, so we use <code>prop.test()</code>. Give it the number who improved and the number of patients in each group.</p>
+<p>We compare two percentages, so we use <code>prop.test()</code>. Give it the number who improved and the number of patients in each group. You find both in <code>results</code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">prop.test</span>(<span class="at">x =</span> <span class="fu">c</span>(<span class="dv">38</span>, <span class="dv">17</span>), <span class="at">n =</span> <span class="fu">c</span>(<span class="dv">55</span>, <span class="dv">52</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -627,10 +678,17 @@ sample estimates:
 0.6909091 0.3269231 </code></pre>
 </div>
 </div>
+<p>R prints a lot here, but you need only three things.</p>
+<ul>
+<li><strong>The percentages</strong> are in the last line, 0.69 and 0.33. The difference is 69 - 33 = 36 percentage points.</li>
+<li><strong>The confidence interval</strong> goes from 0.17 to 0.56, which is 17 to 56 percentage points. It doesn’t contain 0.</li>
+<li><strong>The p-value</strong> is 0.0004. In a paper you write p &lt; 0.001.</li>
+</ul>
+<p>Now put them in one sentence.</p>
 <blockquote class="blockquote">
 <p>After 6 months, 38 of 55 patients (69%) had improved with streptomycin and 17 of 52 (33%) in the control group, a difference of 36 percentage points (95% CI 17 to 56, p &lt; 0.001).</p>
 </blockquote>
-<p>Because chance decided the treatment, we can say that streptomycin <strong>caused</strong> the difference. We couldn’t say that in the <a href="../case-studies/epidemiology.html">epidemiology</a> case study.</p>
+<p>Because chance decided the treatment, we can say that streptomycin <strong>caused</strong> the difference. Imagine that the doctors had chosen who got it. They might have given it to the patients they had most hope for, and then we couldn’t say this.</p>
 <p><strong>Be careful.</strong> The X-ray after 6 months doesn’t tell us how the patients were years later. When the doctors followed them, many bacteria had become resistant to streptomycin. This is why tuberculosis is now treated with several medicines at the same time.</p>
 </section>
 <section id="check-your-understanding" class="level2">
@@ -638,8 +696,28 @@ sample estimates:
 <ol type="1">
 <li><p>Why can we say that streptomycin caused the difference? <select class="webex-select"><option value="blank"></option><option value="">The p-value was below 0.001</option><option value="answer">Chance decided who got the treatment</option><option value="">The two groups had almost the same size</option></select></p></li>
 <li><p>Among which patients did we see a difference? <select class="webex-select"><option value="blank"></option><option value="answer">Those in fair or poor condition at the start</option><option value="">Those in good condition at the start</option><option value="">All the patients</option></select></p></li>
-<li><p>True or false? The 95% confidence interval for the difference in improvement contains 0. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p></li>
+<li><p>True or false? The real difference may be clearly smaller than 36 percentage points, for example 20. <select class="webex-select"><option value="blank"></option><option value="answer">TRUE</option><option value="">FALSE</option></select></p></li>
 </ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Explanations, click to open
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>A small p-value says that chance alone is a poor explanation for the difference. It can’t tell you if the groups were alike from the start. The random choice does that.</li>
+<li>Everyone in good condition improved in both groups, so streptomycin had nothing to add there. Look at the first bars in the plot again.</li>
+<li>The confidence interval goes from 17 to 56, and 20 is inside it. Our 36 is the best guess, but the data also fits with a smaller or a larger difference.</li>
+</ol>
+</div>
+</div>
+</div>
 </section>
 <section id="try-it-yourself" class="level2">
 <h2 class="anchored" data-anchor-id="try-it-yourself">Try It Yourself</h2>
@@ -648,7 +726,7 @@ sample estimates:
 <li>Keep only the patients in fair condition. What percentage improved in each group?</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -657,7 +735,7 @@ sample estimates:
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>trial <span class="sc">%&gt;%</span></span>
@@ -691,7 +769,7 @@ sample estimates:
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -700,7 +778,7 @@ sample estimates:
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>trial <span class="sc">%&gt;%</span></span>
@@ -724,6 +802,7 @@ sample estimates:
 <h2 class="anchored" data-anchor-id="use-it-for-your-own-study">Use It for Your Own Study</h2>
 <p>You can use the same code for any study with two groups and a yes or no result, such as infected or not, pregnant or not, and alive or dead. Change the column names in step 3, and the rest is almost the same.</p>
 <p><strong>Data source.</strong> Medical Research Council (1948). Streptomycin treatment of pulmonary tuberculosis. BMJ, 2, 769-782. The data comes from the R package <code>medicaldata</code>.</p>
+<p><strong>What’s next.</strong> Go to <a href="../case-studies/birth-weight.html">Maternal Health</a>. You compare two groups again, but now the result is a number.</p>
 
 
 </section>

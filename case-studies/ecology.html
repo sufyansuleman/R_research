@@ -241,7 +241,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../case-studies/environment.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Environmental Health (Easy)</span></a>
+ <span class="menu-text">Environmental Health (Medium)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -418,6 +418,72 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>The data.</strong> 30 plant species counted at 20 sites on a Dutch island</p>
 <p><strong>What you practise.</strong> <code>pivot_longer()</code>, <code>filter()</code>, <code>group_by()</code>, <code>summarise()</code>, <code>left_join()</code> and ANOVA</p>
 <p><strong>The method.</strong> Learn more in <a href="https://sufyansuleman.github.io/R_analysis/sessions/stats-tests.html#three-or-more-groups">Three or More Groups</a>.</p>
+<p><strong>New words.</strong> Look them up in the <a href="../appendix/glossary.html">Glossary</a>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>New functions in this case study, click to open
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 60%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>rownames_to_column()</code></td>
+<td>Turns row names into a column</td>
+</tr>
+<tr class="even">
+<td><code>pivot_longer()</code></td>
+<td>Makes wide data long</td>
+</tr>
+<tr class="odd">
+<td><code>left_join()</code></td>
+<td>Adds columns from another table</td>
+</tr>
+<tr class="even">
+<td><code>aov()</code></td>
+<td>Runs an ANOVA</td>
+</tr>
+<tr class="odd">
+<td><code>TukeyHSD()</code></td>
+<td>Compares all pairs of groups after ANOVA</td>
+</tr>
+<tr class="even">
+<td><code>tidy()</code></td>
+<td>Turns model results into a table, one row per term</td>
+</tr>
+<tr class="odd">
+<td><code>residuals()</code></td>
+<td>Gives the distance from each value to its group mean</td>
+</tr>
+<tr class="even">
+<td><code>oneway.test()</code></td>
+<td>Runs Welch’s ANOVA, which doesn’t need equal spread</td>
+</tr>
+<tr class="odd">
+<td><code>games_howell_test()</code></td>
+<td>Compares all pairs of groups when the spread differs</td>
+</tr>
+</tbody>
+</table>
+</div>
 </div>
 </div>
 <section id="the-question" class="level2">
@@ -486,7 +552,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="clean-the-data" class="level2">
 <h2 class="anchored" data-anchor-id="clean-the-data">3. Clean the Data</h2>
-<p>The name of the site is only in the row names. Make it a real column with <code>rownames_to_column()</code>. Then make the plant table long, so there is one row for each species at each site.</p>
+<p>The name of the site is only in the row names. Make it a real column with <code>rownames_to_column()</code>. Then make the plant table long, so there is one row for each species at each site. The table has 20 sites and 30 species. How many rows will it have when it is long?</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>sites <span class="ot">&lt;-</span> dune.env <span class="sc">%&gt;%</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rownames_to_column</span>(<span class="st">"site"</span>) <span class="sc">%&gt;%</span></span>
@@ -510,7 +576,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 6 2     Achimill     3</code></pre>
 </div>
 </div>
-<p><code>filter(cover &gt; 0)</code> keeps only the species that were found.</p>
+<p>It would have 20 × 30 = 600 rows. Most of them say that a species was not there, and <code>filter(cover &gt; 0)</code> keeps only those that were found.</p>
 </section>
 <section id="summarise" class="level2">
 <h2 class="anchored" data-anchor-id="summarise">4. Summarise</h2>
@@ -582,10 +648,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>With so few sites, always show every point.</p>
-<p>Save the figure in your <code>results</code> folder. <code>ggsave()</code> takes the last plot you made.</p>
+<p>With so few sites, always show every point. A bar with only the mean would hide something here. Look at the standard farms. What is different about them?</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">"results/species.png"</span>, <span class="at">width =</span> <span class="dv">6</span>, <span class="at">height =</span> <span class="fl">3.6</span>, <span class="at">dpi =</span> <span class="dv">300</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># saves the last plot in your results folder</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">"results/species.png"</span>, <span class="at">width =</span> <span class="dv">6</span>, <span class="at">height =</span> <span class="fl">3.6</span>, <span class="at">dpi =</span> <span class="dv">300</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="test-and-write" class="level2">
@@ -637,7 +703,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 </div>
 </div>
-<p>The standard farms vary much more than the others. <strong>Welch’s ANOVA</strong> doesn’t need the same spread, so run it too.</p>
+<p>Here is what the first plot already showed. The standard farms vary much more than the others. <strong>Welch’s ANOVA</strong> doesn’t need the same spread, so run it too.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">oneway.test</span>(species <span class="sc">~</span> use, <span class="at">data =</span> richness)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -649,7 +715,26 @@ F = 15.179, num df = 3.0000, denom df = 6.6509, p-value = 0.002292</code></pre>
 </div>
 </div>
 <p>The p-value is 0.002, so there is still a difference between the types of use.</p>
-<p>What about the pairs? The <strong>Games-Howell test</strong> is like Tukey’s test, but for groups with different spread. It is <code>games_howell_test()</code> in the package <code>rstatix</code>. Hobby farms still have more species than conservation sites (95% CI 2.6 to 6.6). But for hobby and standard farms, the interval is now -0.5 to 7.4 and contains 0, so we are less certain about that difference.</p>
+<p>What about the pairs? The <strong>Games-Howell test</strong> is like Tukey’s test, but for groups with different spread. It is in the package <code>rstatix</code>. Install it once.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"rstatix"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>rstatix<span class="sc">::</span><span class="fu">games_howell_test</span>(richness, species <span class="sc">~</span> use) <span class="sc">%&gt;%</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(group1, group2, estimate, conf.low, conf.high, p.adj)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 6
+  group1 group2 estimate conf.low conf.high    p.adj
+  &lt;chr&gt;  &lt;chr&gt;     &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;
+1 BF     HF         2.27    -2.29     6.82  0.279   
+2 BF     NM        -2.33    -7.30     2.63  0.261   
+3 BF     SF        -1.17    -5.86     3.52  0.835   
+4 HF     NM        -4.6     -6.64    -2.56  0.000484
+5 HF     SF        -3.43    -7.37     0.506 0.087   
+6 NM     SF         1.17    -2.74     5.08  0.742   </code></pre>
+</div>
+</div>
+<p>The estimate is <code>group2</code> minus <code>group1</code>, so a minus means that <code>group1</code> has more species. Look at the two rows where <code>group1</code> is <code>HF</code>. Hobby farms still have more species than conservation sites (4.6 more, 95% CI 2.6 to 6.6). But for hobby and standard farms, the interval now goes from -0.5 to 7.4 when you turn it around. It contains 0, so we are less certain about that difference.</p>
 </section>
 <section id="write-the-result" class="level3">
 <h3 class="anchored" data-anchor-id="write-the-result">Write the Result</h3>
@@ -666,6 +751,26 @@ F = 15.179, num df = 3.0000, denom df = 6.6509, p-value = 0.002292</code></pre>
 <li><p>ANOVA gives a small p-value. Why do we also use Tukey’s test? <select class="webex-select"><option value="blank"></option><option value="">To make the p-value smaller</option><option value="answer">To see which groups are different from each other</option><option value="">To look for missing values</option></select></p></li>
 <li><p>True or false? The study shows that nature conservation lowers the number of species. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p></li>
 </ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Explanations, click to open
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>The use belongs to the whole field, so the site is what we compare. Counting 30 species doesn’t give you 30 fields.</li>
+<li>ANOVA answers one question, if there is a difference somewhere. Tukey’s test compares the pairs and corrects for doing many tests at once.</li>
+<li>Nobody chose the use by chance. Do task 1 below, and you will see another explanation.</li>
+</ol>
+</div>
+</div>
+</div>
 </section>
 <section id="try-it-yourself" class="level2">
 <h2 class="anchored" data-anchor-id="try-it-yourself">Try It Yourself</h2>
@@ -674,7 +779,7 @@ F = 15.179, num df = 3.0000, denom df = 6.6509, p-value = 0.002292</code></pre>
 <li>How many of the 30 species were found only at one site?</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -683,12 +788,12 @@ F = 15.179, num df = 3.0000, denom df = 6.6509, p-value = 0.002292</code></pre>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>sites <span class="sc">%&gt;%</span></span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(use, moisture) <span class="sc">%&gt;%</span></span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> moisture, <span class="at">values_from =</span> n, <span class="at">values_fill =</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>sites <span class="sc">%&gt;%</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(use, moisture) <span class="sc">%&gt;%</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> moisture, <span class="at">values_from =</span> n, <span class="at">values_fill =</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 4 × 5
   use     `1`   `2`   `4`   `5`
@@ -704,7 +809,7 @@ F = 15.179, num df = 3.0000, denom df = 6.6509, p-value = 0.002292</code></pre>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -713,12 +818,12 @@ F = 15.179, num df = 3.0000, denom df = 6.6509, p-value = 0.002292</code></pre>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>plants <span class="sc">%&gt;%</span></span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(species) <span class="sc">%&gt;%</span></span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(n <span class="sc">==</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>plants <span class="sc">%&gt;%</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(species) <span class="sc">%&gt;%</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(n <span class="sc">==</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 3 × 2
   species      n
@@ -737,6 +842,7 @@ F = 15.179, num df = 3.0000, denom df = 6.6509, p-value = 0.002292</code></pre>
 <h2 class="anchored" data-anchor-id="use-it-for-your-own-study">Use It for Your Own Study</h2>
 <p>Use the same code for birds, insects, fish, fungi or bacteria that you count at several places. Write the numbers with one row for each site and one column for each species. To compare <strong>which</strong> species live at the sites, look at <code>metaMDS()</code> and <code>adonis2()</code> in <code>vegan</code>.</p>
 <p><strong>Data source.</strong> <code>dune</code> and <code>dune.env</code> in the R package <code>vegan</code>, from Jongman, ter Braak and van Tongeren (1987), Data Analysis in Community and Landscape Ecology.</p>
+<p><strong>What’s next.</strong> Go to <a href="../case-studies/laboratory.html">Laboratory</a>, where a straight line is not enough.</p>
 
 
 </section>

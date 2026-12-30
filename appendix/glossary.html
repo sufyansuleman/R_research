@@ -206,7 +206,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../case-studies/environment.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Environmental Health (Easy)</span></a>
+ <span class="menu-text">Environmental Health (Medium)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -371,10 +371,6 @@ A group of plots, animals or samples that are alike, such as those from the same
 <dd>
 We don’t know when the event happened, only that it had not happened when we last saw the person. See <a href="../case-studies/cancer-survival.html">Cancer Research</a>.
 </dd>
-<dt><strong>Commit</strong></dt>
-<dd>
-A saved version of your files in Git, with a short message about what you changed. See <a href="https://sufyansuleman.github.io/R_analysis/sessions/reproducible.html">Reproducible Research</a>.
-</dd>
 <dt><strong>Confidence interval</strong></dt>
 <dd>
 A range around an estimate that shows how uncertain it is. In the long run, 95 of 100 such 95% intervals contain the true value. See <a href="https://sufyansuleman.github.io/R_analysis/sessions/stats-design.html">Statistics 1, Design and Estimates</a>.
@@ -386,6 +382,10 @@ A variable that affects both what you study and the result, such as age. It can 
 <dt><strong>Console</strong></dt>
 <dd>
 The pane in RStudio where you type R code directly and see results immediately, without saving it to a file. Introduced in <a href="https://sufyansuleman.github.io/R_basic/sessions/introduction.html">Overview of R and RStudio</a>.
+</dd>
+<dt><strong>Cox regression</strong></dt>
+<dd>
+A model for the time until something happens. It compares the risk between groups and gives a <em>hazard ratio</em>. See <a href="../case-studies/cancer-survival.html">Cancer Research</a>.
 </dd>
 <dt><strong>CRAN (Comprehensive R Archive Network)</strong></dt>
 <dd>
@@ -427,10 +427,6 @@ How many times higher or lower something is. On the log2 scale, 1 means two time
 <dd>
 A reusable piece of code that performs a specific task, e.g. <code>c()</code>, <code>mean()</code>, or <code>read_csv()</code>. Functions take <em>arguments</em> (inputs) inside parentheses and usually return a result.
 </dd>
-<dt><strong>Git</strong></dt>
-<dd>
-A program that keeps the history of your files. GitHub is a website where you can keep a copy. See <a href="https://sufyansuleman.github.io/R_analysis/sessions/reproducible.html">Reproducible Research</a>.
-</dd>
 <dt><strong>GWAS</strong></dt>
 <dd>
 Genome-wide association study. It tests millions of SNPs, one at a time, for a link to a disease or a trait. See <a href="../case-studies/genetics.html">Genetics</a>.
@@ -455,9 +451,21 @@ One of the distinct categories that a <em>factor</em> can take. For example, a f
 <dd>
 The folder on your computer where installed R packages are stored. Load a package from your library into your session with <code>library()</code>. See <a href="https://sufyansuleman.github.io/R_basic/sessions/packages-libraries.html">Packages and Getting Help</a>.
 </dd>
+<dt><strong>Linear regression</strong></dt>
+<dd>
+A model that draws the best straight line through the data. The slope says how much the result changes when the other variable goes up by 1. See <a href="../case-studies/global-health.html">Global Health</a>.
+</dd>
 <dt><strong>List</strong></dt>
 <dd>
 A flexible data structure that can hold elements of different types and lengths, including other lists (a <em>nested list</em>). Access elements with <code>[[ ]]</code> or <code>$</code>. See <a href="https://sufyansuleman.github.io/R_basic/sessions/df-lists.html">Data Frames and Lists</a>.
+</dd>
+<dt><strong>Log scale</strong></dt>
+<dd>
+A scale where each step multiplies by the same number, such as 1, 10 and 100. It is useful when a few values are much higher than the others. See <a href="../case-studies/global-health.html">Global Health</a>.
+</dd>
+<dt><strong>Logistic regression</strong></dt>
+<dd>
+A model for a yes or no result, such as ill or not ill.&nbsp;It gives an <em>odds ratio</em>. See <a href="../case-studies/epidemiology.html">Epidemiology</a>.
 </dd>
 <dt><strong>Long and wide data</strong></dt>
 <dd>
@@ -470,6 +478,10 @@ Code that does the same task for each value in a vector, for example <code>for (
 <dt><strong>Manhattan plot</strong></dt>
 <dd>
 A plot of all SNPs in a GWAS along the genome. High towers are places that matter. See <a href="../case-studies/genetics.html">Genetics</a>.
+</dd>
+<dt><strong>Median</strong></dt>
+<dd>
+The value in the middle when you sort all the values. A few very high values don’t move it, as they do with the mean. See <a href="../case-studies/environment.html">Environmental Health</a>.
 </dd>
 <dt><strong>Mixed model</strong></dt>
 <dd>
@@ -507,6 +519,10 @@ The operator <code>%&gt;%</code>. It takes the result on its left and gives it t
 <dd>
 The chance that a study finds a difference if it is real. 80% or 90% is common. See <a href="../programme/plan-your-project.html">Plan Your Project</a>.
 </dd>
+<dt><strong>Prevalence</strong></dt>
+<dd>
+The share of people who have a disease at a certain time, often in percent. See <a href="../case-studies/epidemiology.html">Epidemiology</a>.
+</dd>
 <dt><strong>Project</strong></dt>
 <dd>
 A folder that RStudio knows about, with an <code>.Rproj</code> file inside. R starts in this folder when you open the project. See <a href="https://sufyansuleman.github.io/R_basic/sessions/projects-quarto.html">Projects and Quarto</a>.
@@ -522,10 +538,6 @@ A file (<code>.qmd</code>) that holds text, code and results together. Render it
 <dt><strong>Regression</strong></dt>
 <dd>
 A model that describes how a result changes with one or more other variables. See <a href="https://sufyansuleman.github.io/R_analysis/sessions/regression.html">Regression</a>.
-</dd>
-<dt><strong>Repository</strong></dt>
-<dd>
-A project folder that Git follows. See <a href="https://sufyansuleman.github.io/R_analysis/sessions/reproducible.html">Reproducible Research</a>.
 </dd>
 <dt><strong>Residual</strong></dt>
 <dd>

@@ -241,7 +241,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../case-studies/environment.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Environmental Health (Easy)</span></a>
+ <span class="menu-text">Environmental Health (Medium)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -372,7 +372,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#clean-the-data" id="toc-clean-the-data" class="nav-link" data-scroll-target="#clean-the-data">3. Clean the Data</a></li>
   <li><a href="#summarise" id="toc-summarise" class="nav-link" data-scroll-target="#summarise">4. Summarise</a></li>
   <li><a href="#plot" id="toc-plot" class="nav-link" data-scroll-target="#plot">5. Plot</a></li>
-  <li><a href="#test-and-write" id="toc-test-and-write" class="nav-link" data-scroll-target="#test-and-write">6. Test and Write</a></li>
+  <li><a href="#test-and-write" id="toc-test-and-write" class="nav-link" data-scroll-target="#test-and-write">6. Test and Write</a>
+  <ul class="collapse">
+  <li><a href="#check-the-model" id="toc-check-the-model" class="nav-link" data-scroll-target="#check-the-model">Check the Model</a></li>
+  <li><a href="#write-the-result" id="toc-write-the-result" class="nav-link" data-scroll-target="#write-the-result">Write the Result</a></li>
+  </ul></li>
   <li><a href="#check-your-understanding" id="toc-check-your-understanding" class="nav-link" data-scroll-target="#check-your-understanding">Check Your Understanding</a></li>
   <li><a href="#try-it-yourself" id="toc-try-it-yourself" class="nav-link" data-scroll-target="#try-it-yourself">Try It Yourself</a></li>
   <li><a href="#use-it-for-your-own-study" id="toc-use-it-for-your-own-study" class="nav-link" data-scroll-target="#use-it-for-your-own-study">Use It for Your Own Study</a></li>
@@ -417,6 +421,72 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>The data.</strong> 929 patients from a trial with three treatment groups</p>
 <p><strong>What you practise.</strong> <code>filter()</code>, <code>mutate()</code>, <code>case_when()</code>, survival curves and Cox regression</p>
 <p><strong>The method.</strong> Learn more in <a href="https://sufyansuleman.github.io/R_analysis/sessions/regression.html">Regression</a>. Survival analysis is explained here.</p>
+<p><strong>New words.</strong> Look them up in the <a href="../appendix/glossary.html">Glossary</a>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>New functions in this case study, click to open
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 60%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>case_when()</code></td>
+<td>Makes groups from several conditions</td>
+</tr>
+<tr class="even">
+<td><code>str_remove()</code></td>
+<td>Removes a piece of a text</td>
+</tr>
+<tr class="odd">
+<td><code>n_distinct()</code></td>
+<td>Counts how many different values there are</td>
+</tr>
+<tr class="even">
+<td><code>Surv()</code></td>
+<td>Puts the time and the status of each person together</td>
+</tr>
+<tr class="odd">
+<td><code>survfit()</code></td>
+<td>Calculates survival curves</td>
+</tr>
+<tr class="even">
+<td><code>geom_step()</code></td>
+<td>Draws a line that goes in steps</td>
+</tr>
+<tr class="odd">
+<td><code>coxph()</code></td>
+<td>Fits a Cox model, which compares risk between groups</td>
+</tr>
+<tr class="even">
+<td><code>cox.zph()</code></td>
+<td>Checks if the hazard ratio stays about the same over time</td>
+</tr>
+<tr class="odd">
+<td><code>tidy()</code></td>
+<td>Turns model results into a table, one row per term</td>
+</tr>
+</tbody>
+</table>
+</div>
 </div>
 </div>
 <section id="the-question" class="level2">
@@ -430,7 +500,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>The doctors followed the patients for up to 9 years.</p>
 <section id="why-cant-we-just-compare-the-mean-time" class="level3">
 <h3 class="anchored" data-anchor-id="why-cant-we-just-compare-the-mean-time">Why Can’t We Just Compare the Mean Time?</h3>
-<p>When the study ended, many patients were still alive. We know that they lived <strong>at least</strong> until then, but not how long. This is called <strong>censored</strong> data. If we leave these patients out, we lose the ones who did best. Survival analysis is made for this.</p>
+<p>Think of a patient who was still alive when the study ended. What would you write as the survival time?</p>
+<p>There were many patients like this. We know that they lived <strong>at least</strong> until then, but not how long. This is called <strong>censored</strong> data. If we leave these patients out, we lose the ones who did best. Survival analysis is made for this.</p>
 <p>You need two columns for each patient.</p>
 <table class="caption-top table">
 <colgroup>
@@ -563,7 +634,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>A step down means that a patient died. Levamisole alone gives the same curve as no medicine. The curve for both medicines is higher.</p>
-<p>How many were alive after 5 years?</p>
+<p>To read a curve, choose a year, go up to the curve and then left to the percentage. Try it for 5 years, and write down your numbers. Then let R calculate them.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(curves, <span class="at">times =</span> <span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -589,9 +660,9 @@ upper 95% CI
 </div>
 </div>
 <p>Look at the column <code>survival</code>. After 5 years 63% were alive with both medicines, and 53% without medicine.</p>
-<p>Save the figure in your <code>results</code> folder. <code>ggsave()</code> takes the last plot you made.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">"results/survival.png"</span>, <span class="at">width =</span> <span class="dv">7</span>, <span class="at">height =</span> <span class="dv">4</span>, <span class="at">dpi =</span> <span class="dv">300</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># saves the last plot in your results folder</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">"results/survival.png"</span>, <span class="at">width =</span> <span class="dv">7</span>, <span class="at">height =</span> <span class="dv">4</span>, <span class="at">dpi =</span> <span class="dv">300</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="test-and-write" class="level2">
@@ -634,6 +705,8 @@ upper 95% CI
 </div>
 </div>
 <p>With both medicines the hazard ratio is 0.69. At any time, the risk of dying was 31% lower than without medicine.</p>
+<section id="check-the-model" class="level3">
+<h3 class="anchored" data-anchor-id="check-the-model">Check the Model</h3>
 <p>The model expects this ratio to be about the same during the whole study. Check it with <code>cox.zph()</code>. A small p-value is a warning.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cox.zph</span>(model)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -644,18 +717,42 @@ GLOBAL     1.48  2 0.48</code></pre>
 </div>
 </div>
 <p>The p-value is 0.48, so there is no sign of a problem.</p>
+</section>
+<section id="write-the-result" class="level3">
+<h3 class="anchored" data-anchor-id="write-the-result">Write the Result</h3>
 <blockquote class="blockquote">
 <p>Patients who got levamisole and 5-FU after the operation had a lower risk of dying than patients without medicine (hazard ratio 0.69, 95% CI 0.55 to 0.87, p = 0.002, n = 929 patients in three groups, 452 deaths). After 5 years 63% were alive with both medicines and 53% without. We found no clear effect of levamisole alone (hazard ratio 0.97, 95% CI 0.78 to 1.21).</p>
 </blockquote>
 <p><strong>Be careful.</strong> Patients in a trial are often younger and healthier than other patients, so the effect may be different in a normal hospital. The trial is also old, and there are newer treatments now.</p>
+</section>
 </section>
 <section id="check-your-understanding" class="level2">
 <h2 class="anchored" data-anchor-id="check-your-understanding">Check Your Understanding</h2>
 <ol type="1">
 <li><p>A patient was still alive when the study ended. What do we know? <select class="webex-select"><option value="blank"></option><option value="answer">The patient lived at least until then</option><option value="">The patient was cured</option><option value="">Nothing, so we leave the patient out</option></select></p></li>
 <li><p>What does a hazard ratio of 0.69 mean here? <select class="webex-select"><option value="blank"></option><option value="">31% of the patients died</option><option value="">Patients lived 31% longer</option><option value="answer">At any time, the risk of dying was 31% lower</option></select></p></li>
-<li><p>True or false? In the <code>colon</code> data, each patient has only one row. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p></li>
+<li><p>True or false? If we left out all the patients who were still alive, survival would look worse than it really was. <select class="webex-select"><option value="blank"></option><option value="answer">TRUE</option><option value="">FALSE</option></select></p></li>
 </ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Explanations, click to open
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>We don’t know how long the patient lived after the study, but the time until then counts. Leaving the patient out would throw away good news.</li>
+<li>A hazard ratio compares the risk at any time. It doesn’t tell you how many died or how much longer people lived. For that, use the curve.</li>
+<li>Only the patients who died would be left, and they are the ones who did worst. This is why we need survival analysis.</li>
+</ol>
+</div>
+</div>
+</div>
 </section>
 <section id="try-it-yourself" class="level2">
 <h2 class="anchored" data-anchor-id="try-it-yourself">Try It Yourself</h2>
@@ -664,7 +761,7 @@ GLOBAL     1.48  2 0.48</code></pre>
 <li>Cancer in many lymph nodes (<code>nodes</code>) is a bad sign. Add it to the model for death. What does the hazard ratio mean?</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -673,7 +770,7 @@ GLOBAL     1.48  2 0.48</code></pre>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>cancer_back <span class="ot">&lt;-</span> colon <span class="sc">%&gt;%</span></span>
@@ -690,13 +787,26 @@ GLOBAL     1.48  2 0.48</code></pre>
 1 rxLev        0.985    0.799     1.21 
 2 rxLev+5FU    0.599    0.475     0.756</code></pre>
 </div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>colon <span class="sc">%&gt;%</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(id) <span class="sc">%&gt;%</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">came_back =</span> status[etype <span class="sc">==</span> <span class="dv">1</span>], <span class="at">died =</span> status[etype <span class="sc">==</span> <span class="dv">2</span>]) <span class="sc">%&gt;%</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(came_back, died)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 3
+  came_back  died     n
+      &lt;dbl&gt; &lt;dbl&gt; &lt;int&gt;
+1         0     0   423
+2         0     1    38
+3         1     0    54
+4         1     1   414</code></pre>
 </div>
-<p>The hazard ratio is 0.60 (95% CI 0.48 to 0.76), so the cancer came back less often with both medicines. 38 patients died without the cancer coming back. They count as censored here, so the model is only about the cancer coming back and not about all bad outcomes.</p>
+</div>
+<p>The hazard ratio is 0.60 (95% CI 0.48 to 0.76), so the cancer came back less often with both medicines. The second table shows that 38 patients died without the cancer coming back. They count as censored here, so the model is only about the cancer coming back and not about all bad outcomes.</p>
 </div>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -705,12 +815,12 @@ GLOBAL     1.48  2 0.48</code></pre>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">coxph</span>(<span class="fu">Surv</span>(years, status) <span class="sc">~</span> treatment <span class="sc">+</span> nodes, <span class="at">data =</span> patients) <span class="sc">%&gt;%</span></span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(<span class="at">exponentiate =</span> <span class="cn">TRUE</span>, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(term, estimate, conf.low, conf.high)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">coxph</span>(<span class="fu">Surv</span>(years, status) <span class="sc">~</span> treatment <span class="sc">+</span> nodes, <span class="at">data =</span> patients) <span class="sc">%&gt;%</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(<span class="at">exponentiate =</span> <span class="cn">TRUE</span>, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(term, estimate, conf.low, conf.high)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 3 × 4
   term                       estimate conf.low conf.high
@@ -718,6 +828,10 @@ GLOBAL     1.48  2 0.48</code></pre>
 1 treatmentLevamisole           0.921    0.740     1.15 
 2 treatmentLevamisole + 5-FU    0.671    0.530     0.849
 3 nodes                         1.10     1.08      1.11 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">is.na</span>(patients<span class="sc">$</span>nodes))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 18</code></pre>
 </div>
 </div>
 <p>For each extra lymph node with cancer, the risk of dying at any time is about 10% higher, for patients with the same treatment. The number of nodes is missing for 18 patients. <code>coxph()</code> leaves them out without a message in this table, so the model uses 911 patients and not 929.</p>
@@ -729,6 +843,7 @@ GLOBAL     1.48  2 0.48</code></pre>
 <h2 class="anchored" data-anchor-id="use-it-for-your-own-study">Use It for Your Own Study</h2>
 <p>You can use the same code for the time until any event, such as a relapse, the birth of a child, a machine that breaks or a seed that germinates. You need one row for each patient or sample, with a time and a status.</p>
 <p><strong>Data source.</strong> Moertel and others studied levamisole and fluorouracil after surgery for colon cancer. The data comes from the R package <code>survival</code>.</p>
+<p><strong>What’s next.</strong> Go to <a href="../case-studies/genetics.html">Genetics</a>, where you look at more than 50 000 results at once.</p>
 
 
 </section>

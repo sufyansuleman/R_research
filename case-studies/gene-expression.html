@@ -241,7 +241,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../case-studies/environment.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Environmental Health (Easy)</span></a>
+ <span class="menu-text">Environmental Health (Medium)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -408,12 +408,90 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Estimated time.</strong> About 45 minutes</p>
+<p><strong>Estimated time.</strong> About 60 minutes</p>
 <p><strong>Level.</strong> Hard</p>
 <p><strong>The question.</strong> Which genes change when lung cells are treated with a steroid?</p>
 <p><strong>The data.</strong> RNA sequencing of 8 samples, with counts for more than 22 000 genes</p>
 <p><strong>What you practise.</strong> <code>pivot_longer()</code>, <code>left_join()</code>, <code>case_when()</code>, and finding genes with the DESeq2 package</p>
 <p><strong>The method.</strong> Learn more in <a href="https://sufyansuleman.github.io/R_analysis/sessions/many-variables.html">Many Variables at Once</a> and <a href="https://sufyansuleman.github.io/R_analysis/sessions/stats-tests.html#many-tests-at-the-same-time">Many Tests at the Same Time</a>.</p>
+<p><strong>New words.</strong> Look them up in the <a href="../appendix/glossary.html">Glossary</a>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>New functions in this case study, click to open
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 60%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>pivot_longer()</code></td>
+<td>Makes wide data long</td>
+</tr>
+<tr class="even">
+<td><code>left_join()</code></td>
+<td>Adds columns from another table</td>
+</tr>
+<tr class="odd">
+<td><code>column_to_rownames()</code> and <code>rownames_to_column()</code></td>
+<td>Turn a column into row names, and back</td>
+</tr>
+<tr class="even">
+<td><code>as.matrix()</code></td>
+<td>Turns a table of numbers into a matrix</td>
+</tr>
+<tr class="odd">
+<td><code>case_when()</code></td>
+<td>Makes groups from several conditions</td>
+</tr>
+<tr class="even">
+<td><code>DESeqDataSetFromMatrix()</code></td>
+<td>Puts the counts and the sample information together for DESeq2</td>
+</tr>
+<tr class="odd">
+<td><code>DESeq()</code></td>
+<td>Tests every gene for a difference between groups</td>
+</tr>
+<tr class="even">
+<td><code>results()</code></td>
+<td>Takes out the table of results, one row per gene</td>
+</tr>
+<tr class="odd">
+<td><code>vst()</code></td>
+<td>Puts counts on a scale that suits a PCA</td>
+</tr>
+<tr class="even">
+<td><code>plotPCA()</code></td>
+<td>Runs a PCA to show which samples are alike</td>
+</tr>
+<tr class="odd">
+<td><code>geom_text()</code></td>
+<td>Writes text labels on the plot</td>
+</tr>
+<tr class="even">
+<td><code>scale_color_manual()</code></td>
+<td>Lets you choose the colors</td>
+</tr>
+</tbody>
+</table>
+</div>
 </div>
 </div>
 <section id="the-question" class="level2">
@@ -499,7 +577,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 8 SRR1039521 N061011 Treated             21.2</code></pre>
 </div>
 </div>
-<p>Some samples have more counts than others. This is only because they were sequenced more, so you can’t compare the raw counts. DESeq2 corrects for it.</p>
+<p>The highest sample has twice as many counts as the lowest. Were its genes twice as active? No, it was only sequenced more. So you can’t compare the raw counts, and DESeq2 corrects for it.</p>
 <p>DESeq2 wants the counts as a matrix with the gene as row name.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>count_matrix <span class="ot">&lt;-</span> counts <span class="sc">%&gt;%</span></span>
@@ -512,7 +590,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>[1] TRUE</code></pre>
 </div>
 </div>
-<p>The last line is important. The columns of the counts must be in the <strong>same order</strong> as the rows of the samples. It must say <code>TRUE</code>.</p>
+<p>The last line is important. The columns of the counts must be in the <strong>same order</strong> as the rows of the samples. It must say <code>TRUE</code>. If it says <code>FALSE</code>, stop and fix the order. DESeq2 would mix up treated and untreated samples, and you would get no error.</p>
 </section>
 <section id="run-deseq2" class="level2">
 <h2 class="anchored" data-anchor-id="run-deseq2">4. Run DESeq2</h2>
@@ -535,7 +613,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="look-at-the-samples" class="level2">
 <h2 class="anchored" data-anchor-id="look-at-the-samples">5. Look at the Samples</h2>
-<p>Before you look at genes, check that the samples are as you expect. A <strong>PCA plot</strong> puts samples that are alike close to each other.</p>
+<p>Before you look at genes, check that the samples are as you expect. A <strong>PCA plot</strong> puts samples that are alike close to each other. If the treatment does something, which samples should be close?</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>pca <span class="ot">&lt;-</span> <span class="fu">plotPCA</span>(<span class="fu">vst</span>(dds), <span class="at">intgroup =</span> <span class="fu">c</span>(<span class="st">"treatment"</span>, <span class="st">"cells"</span>), <span class="at">returnData =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -630,23 +708,72 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>The genes with names are known to respond to steroids, so the experiment worked.</p>
-<p>Save the figure in your <code>results</code> folder. <code>ggsave()</code> takes the last plot you made.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">"results/volcano_plot.png"</span>, <span class="at">width =</span> <span class="fl">6.5</span>, <span class="at">height =</span> <span class="fl">4.4</span>, <span class="at">dpi =</span> <span class="dv">300</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># saves the last plot in your results folder</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">"results/volcano_plot.png"</span>, <span class="at">width =</span> <span class="fl">6.5</span>, <span class="at">height =</span> <span class="fl">4.4</span>, <span class="at">dpi =</span> <span class="dv">300</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>For the text, change the numbers back from the log2 scale. Here is one gene with its confidence interval.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>results_table <span class="sc">%&gt;%</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(gene <span class="sc">==</span> <span class="st">"DUSP1"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">times =</span> <span class="dv">2</span><span class="sc">^</span>log2FoldChange,</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">low =</span> <span class="dv">2</span><span class="sc">^</span>(log2FoldChange <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> lfcSE),</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">high =</span> <span class="dv">2</span><span class="sc">^</span>(log2FoldChange <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span> lfcSE)</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(gene, times, low, high)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 4
+  gene  times   low  high
+  &lt;chr&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
+1 DUSP1  7.72  6.54  9.11</code></pre>
+</div>
 </div>
 <blockquote class="blockquote">
 <p>We compared airway muscle cells from four people with and without dexamethasone (DESeq2, adjusted for the person). Among the genes that changed (adjusted p &lt; 0.05), 531 had an estimated activity more than two times higher and 487 less than half. <em>DUSP1</em> was 7.7 times higher (95% CI 6.5 to 9.1).</p>
 </blockquote>
-<p><strong>Be careful.</strong> The p-value tests if a gene changed <strong>at all</strong>, not if it changed two times. If you want to show that, add <code>lfcThreshold = 1</code> inside <code>results()</code>. Then only 149 genes are higher and 94 lower.</p>
+<p><strong>Be careful.</strong> The p-value tests if a gene changed <strong>at all</strong>, not if it changed two times. If you want to show that, add <code>lfcThreshold = 1</code> inside <code>results()</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">results</span>(dds, <span class="at">contrast =</span> <span class="fu">c</span>(<span class="st">"treatment"</span>, <span class="st">"Treated"</span>, <span class="st">"Untreated"</span>), <span class="at">lfcThreshold =</span> <span class="dv">1</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.data.frame</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(padj <span class="sc">&lt;</span> <span class="fl">0.05</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(<span class="at">direction =</span> <span class="fu">if_else</span>(log2FoldChange <span class="sc">&gt;</span> <span class="dv">0</span>, <span class="st">"Higher"</span>, <span class="st">"Lower"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  direction   n
+1    Higher 149
+2     Lower  94</code></pre>
+</div>
+</div>
+<p>Now only 149 genes are higher and 94 lower. Before, we had 531 and 487.</p>
 <p>The cells also came from only four people. A list of genes is a start, and the most important ones must be tested again in new samples.</p>
 </section>
 <section id="check-your-understanding" class="level2">
 <h2 class="anchored" data-anchor-id="check-your-understanding">Check Your Understanding</h2>
 <ol type="1">
-<li><p>A gene has a <code>log2FoldChange</code> of -1. What happened to it? <select class="webex-select"><option value="blank"></option><option value="">It is 1% less active</option><option value="answer">It is half as active</option><option value="">It didn’t change</option></select></p></li>
+<li><p>A gene has a <code>log2FoldChange</code> of 3. How many times higher is it in the treated cells? <select class="webex-select"><option value="blank"></option><option value="">3 times</option><option value="">6 times</option><option value="answer">8 times</option></select></p></li>
 <li><p>Which column do you use to decide if a gene changed? <select class="webex-select"><option value="blank"></option><option value="answer">padj, because we test thousands of genes</option><option value="">pvalue, because it is smaller</option><option value="">log2FoldChange, because it shows the size</option></select></p></li>
 <li><p>Why is <code>cells</code> in the design? <select class="webex-select"><option value="blank"></option><option value="">To compare the four people with each other</option><option value="">To correct for how much each sample was sequenced</option><option value="answer">Treated and untreated cells come from the same person</option></select></p></li>
 </ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Explanations, click to open
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Each step on the log2 scale is a doubling. Three steps are 2 × 2 × 2 = 8. In R you write <code>2^3</code>.</li>
+<li>We test about 22 000 genes. Even if no gene changed, <code>pvalue</code> would be below 0.05 for about 1000 of them. <code>padj</code> corrects for this.</li>
+<li>Cells from the same person are alike. With <code>cells</code> in the design, DESeq2 compares treated and untreated cells inside each person. The number of reads is corrected in another step.</li>
+</ol>
+</div>
+</div>
+</div>
 </section>
 <section id="try-it-yourself" class="level2">
 <h2 class="anchored" data-anchor-id="try-it-yourself">Try It Yourself</h2>
@@ -655,7 +782,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Plot the counts of <em>KLF15</em> in treated and untreated cells. Use <code>counts_long</code>, and connect the two samples from the same person with a line.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -664,14 +791,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>results_table <span class="sc">%&gt;%</span></span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(padj <span class="sc">&lt;</span> <span class="fl">0.05</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(log2FoldChange) <span class="sc">%&gt;%</span></span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(gene, log2FoldChange, padj) <span class="sc">%&gt;%</span></span>
-<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>results_table <span class="sc">%&gt;%</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(padj <span class="sc">&lt;</span> <span class="fl">0.05</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(log2FoldChange) <span class="sc">%&gt;%</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(gene, log2FoldChange, padj) <span class="sc">%&gt;%</span></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 10 × 3
    gene      log2FoldChange     padj
@@ -693,7 +820,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -702,21 +829,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>counts_long <span class="sc">%&gt;%</span></span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(gene <span class="sc">==</span> <span class="st">"KLF15"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">treatment =</span> <span class="fu">factor</span>(treatment, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Untreated"</span>, <span class="st">"Treated"</span>))) <span class="sc">%&gt;%</span></span>
-<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> treatment, <span class="at">y =</span> count, <span class="at">group =</span> cells)) <span class="sc">+</span></span>
-<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">color =</span> <span class="st">"grey60"</span>) <span class="sc">+</span></span>
-<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">color =</span> <span class="st">"#D55E00"</span>, <span class="at">size =</span> <span class="fl">2.5</span>) <span class="sc">+</span></span>
-<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Counts of KLF15"</span>) <span class="sc">+</span></span>
-<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>counts_long <span class="sc">%&gt;%</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(gene <span class="sc">==</span> <span class="st">"KLF15"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">treatment =</span> <span class="fu">factor</span>(treatment, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Untreated"</span>, <span class="st">"Treated"</span>))) <span class="sc">%&gt;%</span></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> treatment, <span class="at">y =</span> count, <span class="at">group =</span> cells)) <span class="sc">+</span></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">color =</span> <span class="st">"grey60"</span>) <span class="sc">+</span></span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">color =</span> <span class="st">"#D55E00"</span>, <span class="at">size =</span> <span class="fl">2.5</span>) <span class="sc">+</span></span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Counts of KLF15"</span>) <span class="sc">+</span></span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="gene-expression_files/figure-html/unnamed-chunk-15-1.png" class="img-fluid figure-img" alt="Counts of the gene KLF15 in untreated and treated cells from four people. The count is much higher in treated cells from every person" width="432"></p>
+<p><img src="gene-expression_files/figure-html/unnamed-chunk-17-1.png" class="img-fluid figure-img" alt="Counts of the gene KLF15 in untreated and treated cells from four people. The count is much higher in treated cells from every person" width="432"></p>
 </figure>
 </div>
 </div>
@@ -730,6 +857,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="use-it-for-your-own-study">Use It for Your Own Study</h2>
 <p>You need a table with <strong>raw counts</strong>, not TPM or FPKM, and a table about the samples. The core facility that did the sequencing can usually give you the counts. Use at least three biological replicates in each group. More is better.</p>
 <p><strong>Data source.</strong> Himes and others (2014), PLoS ONE, <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE52778">GSE52778</a>. The counts come from the Bioconductor package <code>airway</code> (LGPL licence). We removed genes with fewer than 10 counts in total.</p>
+<p><strong>What’s next.</strong> Go to <a href="../case-studies/epidemiology.html">Epidemiology</a>, the longest case study. It takes you through a whole study with real survey data.</p>
 
 
 </section>
