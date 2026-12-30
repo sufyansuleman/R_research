@@ -42,8 +42,10 @@ knitr::opts_knit$set(root.dir = here::here())
 
 ## 1. The Question
 
-Life expectancy is the number of years a newborn child can expect to live, if nothing changes. We want to know if it is higher in countries with
-a higher income.
+Do people live longer in richer countries? You would probably say yes. But how much longer? Take a guess before you go on. If one country has twice the
+income of another, how many years longer do people live there? Write down your number, and we will come back to it in step 6.
+
+We measure this with life expectancy. It is the number of years a newborn child can expect to live, if nothing changes.
 
 ## 2. Get the Data
 
@@ -64,12 +66,13 @@ library(gapminder)
 head(gapminder)
 ```
 
-Each row is one country in one year. `lifeExp` is life expectancy in years, `pop` is the number of people, and `gdpPercap` is the income per
+Why is Afghanistan in all six rows? Because each row is one country in **one year**. `lifeExp` is life expectancy in years, `pop` is the number of people, and `gdpPercap` is the income per
 person in US dollars, corrected for prices.
 
 ## 3. Clean the Data
 
-This data is already clean. We give the columns simple names and check for missing values.
+Somebody has already cleaned this data for us. You will not often be this lucky with your own. So we only give the columns simple names and check that nothing
+is missing.
 
 ```{r}
 countries <- gapminder %>%
@@ -82,9 +85,11 @@ countries %>%
   count(continent)
 ```
 
-There are only two countries from Oceania, so we can't say much about that group.
+Look at Oceania. With only two countries, we can't say much about that group.
 
 ## 4. Summarise
+
+Make one line for each continent. Where do you expect people to live the longest, and where the shortest?
 
 ```{r}
 countries %>%
@@ -183,6 +188,8 @@ most people there see little of the money. The model knows only the income, so i
 guess the life expectancy of one country.
 
 ### Write the Result
+
+Find the number that you wrote down in step 1. Were you close?
 
 > In 2007, life expectancy was 5.0 years higher for each doubling of the income per person (95% CI 4.4 to 5.6, linear regression, n = 142
 > countries). Income explained 65% of the variation between countries.

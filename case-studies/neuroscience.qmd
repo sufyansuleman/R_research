@@ -39,7 +39,8 @@ knitr::opts_knit$set(root.dir = here::here())
 
 ## 1. The Question
 
-In this study, people could sleep only 3 hours each night. Every day they did a test of how fast they react. We want to know how much slower they get.
+Think of the last time you slept badly. Were you slower the next day? In this study, 18 people could sleep only 3 hours each night for a week, and every day they
+did a test of how fast they react. We want to know how much slower they got, and if it happened to everybody.
 
 The same person is measured many times. This is called **repeated measurements**, and it is very common in research with patients and animals.
 
@@ -61,11 +62,12 @@ library(lme4)
 head(sleepstudy)
 ```
 
-`Reaction` is the mean reaction time in milliseconds, `Days` is the day in the study and `Subject` is the person.
+All six rows are from person 308. This is how you see that the same people come back many times. `Reaction` is the mean reaction time in milliseconds, `Days` is the day in the study and `Subject` is the person.
 
 ## 3. Clean the Data
 
-Read the help page with `?sleepstudy`. It says that days 0 and 1 were for training, and that day 2 was the last day with normal sleep before it. So we begin at day 2 and count from there.
+When did the short nights begin? You can't see it in the table, so read the help page with `?sleepstudy`. It says that days 0 and 1 were for training, and that day 2 was the last day with normal sleep before it. So we begin at day 2 and count from there. If you skip the help page, you
+use the training days too, and R doesn't warn you.
 
 ```{r}
 sleep_data <- sleepstudy %>%

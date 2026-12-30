@@ -44,8 +44,8 @@ knitr::opts_knit$set(root.dir = here::here())
 
 ## 1. The Question
 
-After an operation for colon cancer, some cancer cells may still be in the body. In this trial, patients were randomly given one of
-three treatments after the operation.
+An operation for colon cancer went well, and the tumour is gone. Is the patient cured? Nobody can be sure, because some cancer cells may still be in the body.
+Can medicine after the operation help? In this trial, chance decided which of three treatments each patient got.
 
 -   No medicine
 -   Levamisole
@@ -86,7 +86,8 @@ Look at the first two rows. They have the same `id`. Each patient has **two rows
 
 ## 3. Clean the Data
 
-Keep the rows about death, so there is one row for each patient. Change the days to years and give the treatments clear names.
+What happens if you forget that each patient has two rows? You count everybody twice, and your result looks more certain than it is. So keep only the rows about
+death. Change the days to years, because they are easier to read, and give the treatments clear names.
 
 ```{r}
 patients <- colon %>%
@@ -111,6 +112,8 @@ The two numbers are the same, so there is one row for each patient.
 
 ## 4. Summarise
 
+Chance made the groups, so they should be alike at the start. Check if they are, and count how many died.
+
 ```{r}
 patients %>%
   group_by(treatment) %>%
@@ -123,6 +126,7 @@ patients %>%
 ```
 
 The groups have about the same size and age. Fewer patients died in the group with both medicines.
+Can we stop here? Not yet. The table doesn't say **when** they died, and one more year of life matters a lot to a patient.
 
 ## 5. Plot
 

@@ -42,10 +42,12 @@ knitr::opts_knit$set(root.dir = here::here())
 
 ## 1. The Question
 
-Plants need nitrogen (N), phosphate (P) and potassium (K). In this trial, peas were grown on small plots with or without each of them. We want to know which one increases
-the yield.
+Look at a bag of fertiliser, and you will often find three numbers on it. They are for nitrogen (N), phosphate (P) and potassium (K), which all plants need. But
+does a field of peas need more of all three? Fertiliser costs money, so a farmer wants to know which one increases the yield. In this trial, peas were grown on
+small plots with or without each of them.
 
-The soil is not the same everywhere in a field. So the field was divided into 6 **blocks** with 4 plots in each. Chance decided which plot got which fertiliser. Blocks are
+There is one problem. The soil is not the same everywhere in a field. What would you learn if all the nitrogen went to the best corner? Not much. So the field
+was divided into 6 **blocks** with 4 plots in each. Chance decided which plot got which fertiliser. Blocks are
 explained in [Design and Estimates](https://sufyansuleman.github.io/R_analysis/sessions/stats-design.html) in the second course.
 
 ## 2. Get the Data
@@ -61,11 +63,12 @@ library(broom)
 head(npk)
 ```
 
-Each row is one plot. In `N`, `P` and `K`, 1 means that the plot got it and 0 that it didn't. `yield` is the weight of the peas in pounds.
+Read the first row as a sentence. This plot is in block 1, it got phosphate and potassium but no nitrogen, and it gave 49.5 pounds of peas. So each row is one
+plot. In `N`, `P` and `K`, 1 means that the plot got it and 0 that it didn't. `yield` is the weight of the peas in pounds.
 
 ## 3. Clean the Data
 
-Change the numbers to clear words and pounds to kilograms.
+Will your readers think in pounds? Probably not, so change the yield to kilograms. Change 0 and 1 to clear words too.
 
 ```{r}
 peas <- npk %>%
@@ -81,7 +84,8 @@ peas %>%
   count(nitrogen, phosphate, potassium)
 ```
 
-Each combination was used on 3 plots, so the trial is balanced.
+There are eight combinations, and each of them was used on 3 plots. We say that the trial is **balanced**. This makes the comparison fair for every
+fertiliser.
 
 ## 4. Summarise
 

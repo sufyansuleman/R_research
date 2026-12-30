@@ -47,14 +47,18 @@ knitr::opts_knit$set(root.dir = here::here())
 
 ## 1. The Question
 
-Dexamethasone is a steroid used for asthma. The researchers took muscle cells from the airways of **four people**. From each person, some cells were treated and some were not. Then they
+Steroids have helped people with asthma for many years. But what do they do inside the cells? One way to find out is to look at all the genes at the same time,
+and see which of them react.
+
+Dexamethasone is one of these steroids. The researchers took muscle cells from the airways of **four people**. From each person, some cells were treated and some were not. Then they
 measured the activity of all genes with **RNA sequencing**.
 
 We want to know which genes become more active, and which become less active.
 
 ## 2. Get the Data
 
-DESeq2 is one of the most used packages for this. It is not on CRAN but on **Bioconductor**, a collection of R packages for biology. Install it once. It takes some minutes.
+DESeq2 is one of the most used packages for this. It is not on CRAN but on **Bioconductor**, a collection of R packages for biology. Install it once. It takes some minutes, so start it and
+get a cup of coffee.
 
 ```{r}
 #| eval: false
@@ -97,6 +101,8 @@ counts %>%
   head()
 ```
 
+Was `SRR1039509` treated? The name doesn't tell you. Only the table `samples` does, so always keep the two tables together.
+
 Each row in `counts` is one gene and each column is one sample. The number says how many pieces of RNA came from this gene. Genes with almost no counts have been removed.
 
 ## 3. Clean the Data
@@ -131,6 +137,8 @@ The last line is important. The columns of the counts must be in the **same orde
 `FALSE`, stop and fix the order. DESeq2 would mix up treated and untreated samples, and you would get no error.
 
 ## 4. Run DESeq2
+
+Read the line with `design` before you run the code. We want to study the treatment. So why is `cells` there?
 
 ```{r}
 #| message: false

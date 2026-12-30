@@ -41,11 +41,14 @@ percentages
 
 ## 1. The Question
 
-Streptomycin was a new antibiotic after the Second World War. Nobody knew if it worked against tuberculosis of the lungs.
-There was not enough for everyone, so chance decided who got it. All the patients stayed in bed, which was the normal
-treatment. One group also got streptomycin.
+Imagine that you are a doctor just after the Second World War. Your patients have tuberculosis of the lungs, and the normal treatment is to stay in bed.
+Now there is a new antibiotic, streptomycin. Nobody knows if it works. Would you give it to everybody?
 
-After 6 months doctors looked at X-ray pictures of the lungs. They didn't know which treatment the patient had.
+The doctors in this trial couldn't, because there was not enough. So chance decided who got it. All the patients stayed in bed, and one group also
+got streptomycin.
+
+After 6 months doctors looked at X-ray pictures of the lungs. They didn't know which treatment the patient had. Why is that important? If they had known,
+their hopes could have changed what they saw.
 
 ## 2. Get the Data
 
@@ -65,7 +68,8 @@ library(medicaldata)
 glimpse(strep_tb)
 ```
 
-Each row is one patient. We need these columns.
+Thirteen columns are a lot to take in, so start with one question. What is one row? Here it is one patient. Now look for the columns that can answer our
+question. We need four of them.
 
 | Column | Meaning |
 |---|---|
@@ -76,7 +80,8 @@ Each row is one patient. We need these columns.
 
 ## 3. Clean the Data
 
-Keep the columns we need and give them short names. The condition is written as `1_Good`, so remove the number.
+You will type the names of the columns many times, so make them short. Keep only the columns we need. The condition is written as `1_Good`, so remove the
+number.
 
 ```{r}
 trial <- strep_tb %>%
@@ -91,7 +96,8 @@ trial <- strep_tb %>%
 head(trial)
 ```
 
-Always check a new column. All the patients who died should have `1_Death`.
+We made a new column, `died`. Did it work? Count it together with the old column, and do this every time you make a new one. All the patients who died should
+have `1_Death`.
 
 ```{r}
 trial %>%

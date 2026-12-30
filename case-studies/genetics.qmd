@@ -44,7 +44,8 @@ knitr::opts_knit$set(root.dir = here::here())
 
 ## 1. The Question
 
-LDL cholesterol is the "bad" cholesterol that gives heart disease. It runs in families, so genes play a role. To find them, researchers do a **genome-wide association study**
+Some people eat well and exercise, and still have high cholesterol. Often their parents have it too. LDL cholesterol is the "bad" cholesterol that gives heart
+disease. It runs in families, so genes play a role. But which genes? To find them, researchers do a **genome-wide association study**
 (GWAS). They measure millions of small differences in the DNA, called **SNPs**, and test each of them. Do people with one version have higher LDL than people with the other?
 
 The GWAS itself is done with special programs on a large computer. The result is one long table, and R is very good for that part.
@@ -69,7 +70,7 @@ head(gwas)
 nrow(gwas)
 ```
 
-Each row is one SNP.
+Don't try to read 53 219 rows. Learn the columns first, and the rest is easier. Each row is one SNP.
 
 | Column | Meaning |
 |---|---|
@@ -87,7 +88,7 @@ The full table has 20 million rows. To make it small, we divided the genome into
 
 ## 3. Clean the Data
 
-Always check a GWAS table before you use it.
+Somebody else made this table, and you didn't see how. So always check a GWAS table before you use it. How many chromosomes do you expect?
 
 ```{r}
 gwas %>%
@@ -99,7 +100,8 @@ gwas %>%
   )
 ```
 
-Nothing is missing. Now look at the lowest p-values.
+There are 22, because the sex chromosomes are not in this table. Nothing is missing. Now look at the lowest p-values, and compare `p` with `log_p`. Do you see
+something strange?
 
 ```{r}
 gwas %>%
@@ -108,7 +110,7 @@ gwas %>%
   head(4)
 ```
 
-**The numbers in `p` are wrong here.** The real p-value of `rs7412` is 2.9 × 10⁻³⁰⁴⁰. R can't store a number that is so close to 0. `read_csv()` shows another
+The four values in `p` are almost the same, but `log_p` goes from 715 to 3040. **The numbers in `p` are wrong here.** The real p-value of `rs7412` is 2.9 × 10⁻³⁰⁴⁰. R can't store a number that is so close to 0. `read_csv()` shows another
 number and gives no warning. Other functions, such as `read.csv()`, show 0 for this SNP.
 
 This is why the table also has `log_p`, which is -log10 of the real p-value. A p-value of 0.01 gives 2, and 0.001 gives 3. The higher the number, the stronger the evidence. Use `log_p` when

@@ -48,12 +48,15 @@ adjustment, and survey weights
 : {tbl-colwidths="[40,60]"}
 :::
 
+This is the longest case study, so you don't have to do it all in one day. You can stop after step 6. When you come back, run the code from the top.
+
 This is how a study in epidemiology goes, from the question to the text for the paper. You can use the same steps
 for a cohort, a register or a survey of your own.
 
 ## 1. Make a Plan
 
-Write the plan **before** you look at the results.
+Write the plan **before** you look at the results. Why? If you see the results first, it is easy to choose the groups or the model that give the nicest answer. You
+may not even notice that you do it.
 
 | Part | Our choice |
 |---|---|
@@ -153,7 +156,8 @@ There are still 9254 rows, so no person was lost or added twice.
 
 ## 4. Read the Codebook
 
-The answers are numbers. You can't guess what they mean, so look in the codebook on the NHANES website. These are the ones we use.
+"Has a doctor said you have diabetes?" In the file, the answer can be 1, 2, 3, 7 or 9. What is a 7? You can't guess it, so look in the codebook on the NHANES
+website. These are the ones we use.
 
 | Column | What it is | Codes |
 |---|---|---|
@@ -205,6 +209,9 @@ is. Always ask if a missing value depends on the outcome.
 :::
 
 ## 6. Make the Variables
+
+This is a long piece of code, so don't read it all at once. Take one variable, such as `smoking`. Find its codes in the table in step 4, and follow the lines one
+by one.
 
 `case_when()` is like `if_else()` with several conditions. R uses the first one that is true, and gives `NA` if none of them is.
 

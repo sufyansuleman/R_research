@@ -43,8 +43,10 @@ knitr::opts_knit$set(root.dir = here::here())
 
 ## 1. The Question
 
-An ELISA measures how much of a protein there is in a sample. The plate reader doesn't give you the concentration. It gives an **optical density** (OD), a number for how dark the color
-is. So on each plate you also measure samples where you know the concentration. They are the **standards**. You draw a curve through them and use it to find the
+You have pipetted a whole plate, and the plate reader gives you a long list of numbers. None of them is the answer. An ELISA measures how much of a protein there
+is in a sample, but the reader doesn't give you the concentration. It gives an **optical density** (OD), a number for how dark the color is.
+
+How do you get from one to the other? On each plate you also measure samples where you know the concentration. They are the **standards**. You draw a curve through them and use it to find the
 concentration of your own samples.
 
 The same idea is used for protein, DNA, hormones and many other things.
@@ -67,7 +69,7 @@ standards <- DNase %>%
 standards
 ```
 
-Each concentration was measured twice.
+Look at the column `conc`. Every value is there twice, because each concentration was measured in two wells.
 
 Now type in the samples from the same plate. These numbers are made up. Each sample was diluted 10 times and measured twice.
 
@@ -81,7 +83,8 @@ samples <- tibble(
 
 ## 3. Clean the Data
 
-First check that the two measurements of each standard agree. The CV is the SD in percent of the mean. Many labs accept up to 15 or 20%.
+What if two wells with the same liquid give very different numbers? Then something went wrong in the lab, and no code can repair it. So first check that the two
+measurements of each standard agree. The CV is the SD in percent of the mean. Many labs accept up to 15 or 20%.
 
 ```{r}
 standards %>%

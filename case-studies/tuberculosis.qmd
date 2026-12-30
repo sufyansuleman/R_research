@@ -38,8 +38,10 @@ knitr::opts_knit$set(root.dir = here::here())
 
 ## 1. The Question
 
-Tuberculosis is one of the infectious diseases that kill the most people. The WHO estimates how many people get it in each country
-every year. We want to see where the number goes up and where it goes down.
+Many people think of tuberculosis as a disease from the past. But more than 10 million people still get it every year, and it is one of the infectious
+diseases that kill the most people. If you have done the [clinical trial](clinical-trial.qmd), you know one of the first medicines against it.
+
+The WHO estimates how many people get tuberculosis in each country every year. Is the number going down? And is it going down everywhere?
 
 ## 2. Get the Data
 
@@ -76,7 +78,8 @@ tb_raw <- read_csv("https://extranet.who.int/tme/generateCSV.asp?ds=estimates")
 
 ## 3. Clean the Data
 
-There are 50 columns. Keep the ones we need and give them better names. You can rename a column inside `select()`.
+`dim()` gave you the number of rows and columns. 5347 rows are no problem for R, but 50 columns are too many for you. Keep the ones we need and give them
+better names. You can rename a column inside `select()`.
 
 ```{r}
 tb <- tb_raw %>%
@@ -97,7 +100,7 @@ head(tb)
 `cases` is the number of new cases in a year. `rate` is the number of new cases for every 100 000 people. `rate_low` and `rate_high` are the
 limits of the 95% interval.
 
-Look for missing values.
+Each row is one country in one year. Does every row have a rate?
 
 ```{r}
 tb %>%
@@ -105,7 +108,8 @@ tb %>%
   count(country)
 ```
 
-One country has no estimate in any year. We take it out and remember to write it.
+North Korea has no estimate in any year. We can't guess it, so we take it out. Write it down at once, because your reader must know it, and it is easy to
+forget when you write the paper.
 
 ```{r}
 tb <- tb %>%

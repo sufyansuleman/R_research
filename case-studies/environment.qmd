@@ -41,8 +41,8 @@ knitr::opts_knit$set(root.dir = here::here())
 
 ## 1. The Question
 
-Ozone near the ground is bad for the lungs. It is made when sunlight hits polluted air. We want to know if there is more of it on hot days, because hot days are
-becoming more common.
+On some hot days, people with asthma are told to stay inside. One reason is ozone. High above us it protects us from the sun, but near the ground it is bad for
+the lungs. It is made when sunlight hits polluted air. Is there really more of it on hot days? Hot days are becoming more common, so it is good to know.
 
 ## 2. Get the Data
 
@@ -64,9 +64,11 @@ head(airquality)
 | `Wind` | Wind, in miles per hour |
 | `Temp` | Highest temperature of the day, in Fahrenheit |
 
+Look at row 5. It has no value for ozone. Remember that, because it will matter in the next step.
+
 ## 3. Clean the Data
 
-Change the temperature to Celsius and give the months names.
+Is 67 °F a warm day? If you had to think about it, your reader will too. Change the temperature to Celsius, and give the months names.
 
 ```{r}
 air <- airquality %>%
@@ -78,7 +80,7 @@ air <- airquality %>%
   select(month, day = Day, ozone = Ozone, sun = Solar.R, wind = Wind, temp)
 ```
 
-How many days have no ozone value?
+Back to the missing values. How many days have no ozone value, and are they spread over the whole summer?
 
 ```{r}
 air %>%
@@ -86,7 +88,7 @@ air %>%
   summarise(days = n(), missing_ozone = sum(is.na(ozone)))
 ```
 
-In June, 21 of 30 days are missing. So we know very little about June, and we should say so. Now keep the days with an ozone value.
+No, they are not. In June, 21 of 30 days are missing. So we know very little about June, and we should say so. Now keep the days with an ozone value.
 
 ```{r}
 air_ozone <- air %>%
@@ -97,7 +99,7 @@ nrow(air_ozone)
 
 ## 4. Summarise
 
-Make three groups of days.
+Try the simplest thing first. Make three groups of days, from cool to hot, and compare them.
 
 ```{r}
 air_ozone %>%
@@ -113,7 +115,8 @@ air_ozone %>%
   summarise(days = n(), median_ozone = median(ozone), highest = max(ozone))
 ```
 
-`TRUE ~` at the end of `case_when()` means "all the others". The hot days have much more ozone.
+`TRUE ~` at the end of `case_when()` means "all the others". On the hot days the median is about four times as
+high as on the cool days. So you have a good idea of the answer before you fit any model.
 
 ## 5. Plot
 

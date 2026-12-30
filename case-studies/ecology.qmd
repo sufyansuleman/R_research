@@ -44,7 +44,8 @@ knitr::opts_knit$set(root.dir = here::here())
 
 ## 1. The Question
 
-Researchers visited 20 dune meadows. At each site they noted the plant species and how much of the ground each one covered. The meadows are used in four
+Two meadows can lie next to each other and still look very different. One is full of flowers, and the other is almost only grass. Does it depend on how people
+use them? Researchers visited 20 dune meadows to find out. At each site they noted the plant species and how much of the ground each one covered. The meadows are used in four
 ways.
 
 | Code | Use |
@@ -79,7 +80,8 @@ dune[1:4, 1:6]
 head(dune.env, 4)
 ```
 
-There are two tables. `dune` has one row for each site and one column for each species. The number says how much ground the species covers, and 0 means that it
+Why are there two tables? One says what grows at each site, and the other describes the sites. `dune` has one row for each site and one column for each species.
+The names of the plants are short. `Achimill` is *Achillea millefolium*, or yarrow. The number says how much ground the species covers, and 0 means that it
 wasn't there. `dune.env` describes the sites.
 
 ## 3. Clean the Data
@@ -104,7 +106,7 @@ It would have 20 × 30 = 600 rows. Most of them say that a species was not there
 
 ## 4. Summarise
 
-Now the number of species is the number of rows for each site. Then join the description of the sites.
+Here you see why we made the table long. The number of species is now only the number of rows for each site. Then join the description of the sites.
 
 ```{r}
 richness <- plants %>%
