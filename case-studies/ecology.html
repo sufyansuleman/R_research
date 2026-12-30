@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-9ab1e802fcc5a5a6562897c68c24e72e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -632,6 +632,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="plot" class="level2">
 <h2 class="anchored" data-anchor-id="plot">5. Plot</h2>
+<p>The table gave you four means. But are the sites in each group like each other? Plot every site and see.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(richness, <span class="fu">aes</span>(<span class="at">x =</span> use, <span class="at">y =</span> species)) <span class="sc">+</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.1</span>, <span class="at">height =</span> <span class="dv">0</span>, <span class="at">color =</span> <span class="st">"#009E73"</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
@@ -742,6 +743,24 @@ F = 15.179, num df = 3.0000, denom df = 6.6509, p-value = 0.002292</code></pre>
 <p>The number of plant species differed between the four types of use (F(3, 16) = 6.8, p = 0.004, one-way ANOVA, n = 20 sites). Hobby farms had 4.6 more species than nature conservation sites (95% CI 1.6 to 7.6) and 3.4 more than standard farms (95% CI 0.4 to 6.5, Tukey’s test). The second difference was less certain when we allowed for different spread (95% CI -0.5 to 7.4, Games-Howell test).</p>
 </blockquote>
 <p><strong>Be careful.</strong> Nobody chose the use of the fields by chance. The conservation sites may be wetter or have poorer soil, and this may be the real reason. The number of species also doesn’t tell you <strong>which</strong> species they are. A field with few but rare species can be more valuable.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Common Mistakes
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Keeping the zeros.</strong> Without <code>filter(cover &gt; 0)</code>, each site has 30 rows. Then you would count 30 species at every site.</li>
+<li><strong>Reporting only the test you like.</strong> Tukey’s test and the Games-Howell test don’t agree about hobby and standard farms. Show both, as we did, and let the reader see it.</li>
+<li><strong>Putting two tables side by side without a key.</strong> It works only if the sites are in the same order in both. Use <code>left_join()</code> with the name of the site.</li>
+<li><strong>Searching longer at some sites.</strong> If you spend an hour in one meadow and five minutes in another, you find more species where you looked the most. Use the same time and area everywhere.</li>
+</ul>
+</div>
+</div>
 </section>
 </section>
 <section id="check-your-understanding" class="level2">
@@ -752,7 +771,7 @@ F = 15.179, num df = 3.0000, denom df = 6.6509, p-value = 0.002292</code></pre>
 <li><p>True or false? The study shows that nature conservation lowers the number of species. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p></li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -761,7 +780,7 @@ F = 15.179, num df = 3.0000, denom df = 6.6509, p-value = 0.002292</code></pre>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ol type="1">
 <li>The use belongs to the whole field, so the site is what we compare. Counting 30 species doesn’t give you 30 fields.</li>
@@ -779,7 +798,7 @@ F = 15.179, num df = 3.0000, denom df = 6.6509, p-value = 0.002292</code></pre>
 <li>How many of the 30 species were found only at one site?</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -788,7 +807,7 @@ F = 15.179, num df = 3.0000, denom df = 6.6509, p-value = 0.002292</code></pre>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>sites <span class="sc">%&gt;%</span></span>
@@ -809,7 +828,7 @@ F = 15.179, num df = 3.0000, denom df = 6.6509, p-value = 0.002292</code></pre>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -818,7 +837,7 @@ F = 15.179, num df = 3.0000, denom df = 6.6509, p-value = 0.002292</code></pre>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>plants <span class="sc">%&gt;%</span></span>

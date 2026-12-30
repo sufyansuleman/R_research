@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-9ab1e802fcc5a5a6562897c68c24e72e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -553,7 +553,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="get-the-data" class="level2">
 <h2 class="anchored" data-anchor-id="get-the-data">2. Get the Data</h2>
-<p>NHANES asks people about their health, measures them and takes blood samples. The data is free for everyone. We use the years 2017 and 2018.</p>
+<p>Could you examine 9254 people yourself? Probably not, but somebody has done it for you. NHANES asks people about their health, measures them and takes blood samples. The data is free for everyone. We use the years 2017 and 2018.</p>
 <p>As in many studies, the data comes in several files. We made small copies with only the columns you need, and you read them from our website in a moment.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
@@ -693,7 +693,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="choose-the-people" class="level2">
 <h2 class="anchored" data-anchor-id="choose-the-people">5. Choose the People</h2>
-<p>Keep the people who fit the plan, one step at a time, and count how many are left. A paper must show these numbers, often in a flow chart.</p>
+<p>How many of the 9254 people can we use? Make a guess. Then keep the people who fit the plan, one step at a time, and count how many are left. A paper must show these numbers, often in a flow chart.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>adults <span class="ot">&lt;-</span> nhanes <span class="sc">%&gt;%</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(RIDAGEYR <span class="sc">&gt;=</span> <span class="dv">20</span>)</span>
@@ -835,23 +835,23 @@ Important
 <span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
 <span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_overall</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="tpnsbfndbi" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#tpnsbfndbi table {
+<div id="tjjulgobpn" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#tjjulgobpn table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#tpnsbfndbi thead, #tpnsbfndbi tbody, #tpnsbfndbi tfoot, #tpnsbfndbi tr, #tpnsbfndbi td, #tpnsbfndbi th {
+#tjjulgobpn thead, #tjjulgobpn tbody, #tjjulgobpn tfoot, #tjjulgobpn tr, #tjjulgobpn td, #tjjulgobpn th {
   border-style: none;
 }
 
-#tpnsbfndbi p {
+#tjjulgobpn p {
   margin: 0;
   padding: 0;
 }
 
-#tpnsbfndbi .gt_table {
+#tjjulgobpn .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -877,12 +877,12 @@ Important
   border-left-color: #D3D3D3;
 }
 
-#tpnsbfndbi .gt_caption {
+#tjjulgobpn .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#tpnsbfndbi .gt_title {
+#tjjulgobpn .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -894,7 +894,7 @@ Important
   border-bottom-width: 0;
 }
 
-#tpnsbfndbi .gt_subtitle {
+#tjjulgobpn .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -906,7 +906,7 @@ Important
   border-top-width: 0;
 }
 
-#tpnsbfndbi .gt_heading {
+#tjjulgobpn .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -918,13 +918,13 @@ Important
   border-right-color: #D3D3D3;
 }
 
-#tpnsbfndbi .gt_bottom_border {
+#tjjulgobpn .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#tpnsbfndbi .gt_col_headings {
+#tjjulgobpn .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -939,7 +939,7 @@ Important
   border-right-color: #D3D3D3;
 }
 
-#tpnsbfndbi .gt_col_heading {
+#tjjulgobpn .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -959,7 +959,7 @@ Important
   overflow-x: hidden;
 }
 
-#tpnsbfndbi .gt_column_spanner_outer {
+#tjjulgobpn .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -971,15 +971,15 @@ Important
   padding-right: 4px;
 }
 
-#tpnsbfndbi .gt_column_spanner_outer:first-child {
+#tjjulgobpn .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#tpnsbfndbi .gt_column_spanner_outer:last-child {
+#tjjulgobpn .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#tpnsbfndbi .gt_column_spanner {
+#tjjulgobpn .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -991,11 +991,11 @@ Important
   width: 100%;
 }
 
-#tpnsbfndbi .gt_spanner_row {
+#tjjulgobpn .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#tpnsbfndbi .gt_group_heading {
+#tjjulgobpn .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1021,7 +1021,7 @@ Important
   text-align: left;
 }
 
-#tpnsbfndbi .gt_empty_group_heading {
+#tjjulgobpn .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1036,15 +1036,15 @@ Important
   vertical-align: middle;
 }
 
-#tpnsbfndbi .gt_from_md > :first-child {
+#tjjulgobpn .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#tpnsbfndbi .gt_from_md > :last-child {
+#tjjulgobpn .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#tpnsbfndbi .gt_row {
+#tjjulgobpn .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1063,7 +1063,7 @@ Important
   overflow-x: hidden;
 }
 
-#tpnsbfndbi .gt_stub {
+#tjjulgobpn .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1076,7 +1076,7 @@ Important
   padding-right: 5px;
 }
 
-#tpnsbfndbi .gt_stub_row_group {
+#tjjulgobpn .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1090,15 +1090,15 @@ Important
   vertical-align: top;
 }
 
-#tpnsbfndbi .gt_row_group_first td {
+#tjjulgobpn .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#tpnsbfndbi .gt_row_group_first th {
+#tjjulgobpn .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#tpnsbfndbi .gt_summary_row {
+#tjjulgobpn .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1108,16 +1108,16 @@ Important
   padding-right: 5px;
 }
 
-#tpnsbfndbi .gt_first_summary_row {
+#tjjulgobpn .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#tpnsbfndbi .gt_first_summary_row.thick {
+#tjjulgobpn .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#tpnsbfndbi .gt_last_summary_row {
+#tjjulgobpn .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1127,7 +1127,7 @@ Important
   border-bottom-color: #D3D3D3;
 }
 
-#tpnsbfndbi .gt_grand_summary_row {
+#tjjulgobpn .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1137,7 +1137,7 @@ Important
   padding-right: 5px;
 }
 
-#tpnsbfndbi .gt_first_grand_summary_row {
+#tjjulgobpn .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1147,7 +1147,7 @@ Important
   border-top-color: #D3D3D3;
 }
 
-#tpnsbfndbi .gt_last_grand_summary_row_top {
+#tjjulgobpn .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1157,11 +1157,11 @@ Important
   border-bottom-color: #D3D3D3;
 }
 
-#tpnsbfndbi .gt_striped {
+#tjjulgobpn .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#tpnsbfndbi .gt_table_body {
+#tjjulgobpn .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1170,7 +1170,7 @@ Important
   border-bottom-color: #D3D3D3;
 }
 
-#tpnsbfndbi .gt_footnotes {
+#tjjulgobpn .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1184,7 +1184,7 @@ Important
   border-right-color: #D3D3D3;
 }
 
-#tpnsbfndbi .gt_footnote {
+#tjjulgobpn .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1193,7 +1193,7 @@ Important
   padding-right: 5px;
 }
 
-#tpnsbfndbi .gt_sourcenotes {
+#tjjulgobpn .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1207,7 +1207,7 @@ Important
   border-right-color: #D3D3D3;
 }
 
-#tpnsbfndbi .gt_sourcenote {
+#tjjulgobpn .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1215,72 +1215,72 @@ Important
   padding-right: 5px;
 }
 
-#tpnsbfndbi .gt_left {
+#tjjulgobpn .gt_left {
   text-align: left;
 }
 
-#tpnsbfndbi .gt_center {
+#tjjulgobpn .gt_center {
   text-align: center;
 }
 
-#tpnsbfndbi .gt_right {
+#tjjulgobpn .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#tpnsbfndbi .gt_font_normal {
+#tjjulgobpn .gt_font_normal {
   font-weight: normal;
 }
 
-#tpnsbfndbi .gt_font_bold {
+#tjjulgobpn .gt_font_bold {
   font-weight: bold;
 }
 
-#tpnsbfndbi .gt_font_italic {
+#tjjulgobpn .gt_font_italic {
   font-style: italic;
 }
 
-#tpnsbfndbi .gt_super {
+#tjjulgobpn .gt_super {
   font-size: 65%;
 }
 
-#tpnsbfndbi .gt_footnote_marks {
+#tjjulgobpn .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#tpnsbfndbi .gt_asterisk {
+#tjjulgobpn .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#tpnsbfndbi .gt_indent_1 {
+#tjjulgobpn .gt_indent_1 {
   text-indent: 5px;
 }
 
-#tpnsbfndbi .gt_indent_2 {
+#tjjulgobpn .gt_indent_2 {
   text-indent: 10px;
 }
 
-#tpnsbfndbi .gt_indent_3 {
+#tjjulgobpn .gt_indent_3 {
   text-indent: 15px;
 }
 
-#tpnsbfndbi .gt_indent_4 {
+#tjjulgobpn .gt_indent_4 {
   text-indent: 20px;
 }
 
-#tpnsbfndbi .gt_indent_5 {
+#tjjulgobpn .gt_indent_5 {
   text-indent: 25px;
 }
 
-#tpnsbfndbi .katex-display {
+#tjjulgobpn .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#tpnsbfndbi div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#tjjulgobpn div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1426,7 +1426,7 @@ N = 2,053<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
 </section>
 <section id="plot-the-data" class="level2">
 <h2 class="anchored" data-anchor-id="plot-the-data">8. Plot the Data</h2>
-<p>Age is important for diabetes, so look at each age group.</p>
+<p>Older people have diabetes more often. Could age be the whole explanation? Look at each age group on its own.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>analysis <span class="sc">%&gt;%</span></span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">age_group =</span> <span class="fu">cut</span>(age, <span class="fu">c</span>(<span class="dv">20</span>, <span class="dv">40</span>, <span class="dv">60</span>, <span class="cn">Inf</span>), <span class="at">right =</span> <span class="cn">FALSE</span>,</span>
@@ -1450,7 +1450,8 @@ N = 2,053<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
 </section>
 <section id="fit-the-models" class="level2">
 <h2 class="anchored" data-anchor-id="fit-the-models">9. Fit the Models</h2>
-<p>Fit one model without adjustment and one with. This shows the reader how much the other variables matter.</p>
+<p>The plot gave you a good idea of the answer. Now put a number on it. Fit one model without adjustment, which is called <strong>crude</strong>, and one with. This shows the reader how much the other variables matter.</p>
+<p>Before you run the code, make a guess. Will the odds ratio go up or down when you add age, sex, education and smoking?</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>crude <span class="ot">&lt;-</span> <span class="fu">glm</span>(diabetes <span class="sc">~</span> bmi_group, <span class="at">data =</span> analysis, <span class="at">family =</span> binomial)</span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -1495,6 +1496,7 @@ N = 2,053<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
 </div>
 </div>
 <p>This is called a <strong>forest plot</strong>. The dashed line at 1 means no difference from people with a BMI below 25. Odds ratios are drawn on a log scale, so that 2 and 0.5 are equally far from 1.</p>
+<p>Did you guess right? For a BMI of 30 or above, the odds ratio went <strong>up</strong>, from 3.4 to 3.8. For 25 to 29.9 it went down a little. So you can’t know the direction before you have tried it.</p>
 <p>After adjusting, the odds of diabetes are 3.8 times as high with a BMI of 30 or above (95% CI 3.0 to 4.7).</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -1516,14 +1518,14 @@ Note
 </section>
 <section id="use-the-survey-weights" class="level2">
 <h2 class="anchored" data-anchor-id="use-the-survey-weights">10. Use the Survey Weights</h2>
-<p>How many adults in the USA have diabetes? You may want to take the percentage in our data.</p>
+<p>How many adults in the USA have diabetes? Let’s do it the quick way first, and take the percentage in our data.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(analysis<span class="sc">$</span>diabetes <span class="sc">==</span> <span class="st">"Yes"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.1979103</code></pre>
 </div>
 </div>
-<p>This is <strong>not</strong> the answer. NHANES invites more older people and more people from small population groups than there are in the country, so that there is enough data about them. Each person has a <strong>weight</strong>, which says how many people in the country they stand for.</p>
+<p>That is one in five. It is correct for these people, but it is <strong>not</strong> the answer for the country. NHANES invites more older people and more people from small population groups than there are in the country, so that there is enough data about them. Each person has a <strong>weight</strong>, which says how many people in the country they stand for.</p>
 <p>The <code>survey</code> package uses the weights. It also needs to know that people were chosen area by area, because people from the same area are similar.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>survey_data <span class="ot">&lt;-</span> nhanes <span class="sc">%&gt;%</span></span>
@@ -1600,6 +1602,7 @@ diabetesYes 0.1289565 0.1521878</code></pre>
 </section>
 <section id="write-it-up" class="level2">
 <h2 class="anchored" data-anchor-id="write-it-up">11. Write It Up</h2>
+<p>You have many numbers now, and the reader needs only a few of them. Close this page and write the methods yourself, in four or five sentences. Then compare with ours. Could another person repeat the study from your text?</p>
 <p><strong>Methods</strong></p>
 <blockquote class="blockquote">
 <p>We used data from the National Health and Nutrition Examination Survey (NHANES) 2017 to 2018. We included adults of 20 years or older who were not pregnant and had a measurement of HbA1c and BMI. Diabetes was defined as a diagnosis from a doctor or an HbA1c of 6.5% or higher. The association between BMI and diabetes was estimated with logistic regression, adjusted for age, sex, education and smoking. People with missing values were excluded (n = 12). The prevalence and the odds ratios were calculated with survey weights that take the sampling design into account. Table 1 describes the participants and is not weighted.</p>
@@ -1617,6 +1620,24 @@ diabetesYes 0.1289565 0.1521878</code></pre>
 <li><strong>What the missing people would show.</strong> About 10% had no blood test, and they may be different from the others.</li>
 </ul>
 <p>Say this openly in the discussion. Reviewers will ask.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Common Mistakes
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Using <code>drop_na()</code> on the whole table.</strong> <code>drop_na(with_bmi)</code> keeps only 278 of the 4893 people, and all of them are women, because men have no value for pregnancy. Write the names of the columns you need.</li>
+<li><strong>Explaining all the rows in the model.</strong> We chose the variables to study BMI. The numbers for education or smoking in the same model may need other adjustments, so don’t report them as results.</li>
+<li><strong>Letting the p-values choose the variables.</strong> Use what you know about the disease, and write it in the plan before you start.</li>
+<li><strong>Writing that obesity “causes” diabetes.</strong> We measured both at the same time, so write “is associated with”.</li>
+</ul>
+</div>
+</div>
 </section>
 <section id="check-your-understanding" class="level2">
 <h2 class="anchored" data-anchor-id="check-your-understanding">Check Your Understanding</h2>
@@ -1626,7 +1647,7 @@ diabetesYes 0.1289565 0.1521878</code></pre>
 <li><p>Why do we use survey weights to describe adults in the USA? <select class="webex-select"><option value="blank"></option><option value="">To make the confidence interval narrower</option><option value="">To replace missing values</option><option value="answer">Some groups were invited more often than others</option></select></p></li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1635,7 +1656,7 @@ diabetesYes 0.1289565 0.1521878</code></pre>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ol type="1">
 <li>Obesity can raise the blood pressure. If you adjust for it, you take away a part of the effect that you want to measure.</li>
@@ -1654,7 +1675,7 @@ diabetesYes 0.1289565 0.1521878</code></pre>
 <li>Use the waist, <code>BMXWAIST</code>, in place of BMI. What is the odds ratio for a waist that is 10 cm larger?</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1663,7 +1684,7 @@ diabetesYes 0.1289565 0.1521878</code></pre>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>analysis <span class="ot">&lt;-</span> analysis <span class="sc">%&gt;%</span></span>
@@ -1687,7 +1708,7 @@ diabetesYes 0.1289565 0.1521878</code></pre>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1696,7 +1717,7 @@ diabetesYes 0.1289565 0.1521878</code></pre>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glm</span>(diabetes <span class="sc">~</span> bmi_group <span class="sc">*</span> sex <span class="sc">+</span> age <span class="sc">+</span> education <span class="sc">+</span> smoking,</span>
@@ -1717,7 +1738,7 @@ diabetesYes 0.1289565 0.1521878</code></pre>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1726,7 +1747,7 @@ diabetesYes 0.1289565 0.1521878</code></pre>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>analysis <span class="sc">%&gt;%</span></span>

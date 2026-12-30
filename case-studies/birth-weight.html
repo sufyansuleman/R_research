@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-9ab1e802fcc5a5a6562897c68c24e72e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -654,6 +654,24 @@ mean in group Non-smoker     mean in group Smoker
 <p>Babies of mothers who smoked weighed 284 g less than babies of mothers who didn’t smoke (mean 2772 g and 3056 g, 95% CI of the difference 79 to 489 g, p = 0.007, Welch’s t-test, n = 74 and 115 babies).</p>
 </blockquote>
 <p><strong>Be careful.</strong> Chance didn’t decide who smoked, so the two groups can be different in other ways too. This study alone can’t show that smoking is the <strong>cause</strong>. We believe it is, because many larger studies have found the same. Also, 31% of these babies weighed less than 2500 g. In the whole country it was about 7%. So these babies are not typical, and you can’t use the means for all births.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Common Mistakes
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Leaving the codes as numbers.</strong> If <code>race</code> stays 1, 2 and 3, a model thinks that it is an amount, and that 3 is more than 1. Change the codes to words first, as in step 3.</li>
+<li><strong>Writing only the p-value.</strong> “p = 0.007” doesn’t tell anybody how many grams it is about. Give the difference and the interval, and then the p-value.</li>
+<li><strong>Testing first and plotting later.</strong> If somebody typed 28 g or 28 000 g, you see it at once in a plot. The t-test uses the number and says nothing.</li>
+<li><strong>Loading <code>MASS</code> after the tidyverse.</strong> Then <code>select()</code> stops with <code>unused argument</code>. Your code is fine, but R uses the wrong <code>select()</code>. Write <code>MASS::birthwt</code>, as we did.</li>
+</ul>
+</div>
+</div>
 </section>
 </section>
 <section id="check-your-understanding" class="level2">
@@ -664,7 +682,7 @@ mean in group Non-smoker     mean in group Smoker
 <li><p>True or false? Every baby of a smoker weighs less than every baby of a non-smoker. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p></li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -673,7 +691,7 @@ mean in group Non-smoker     mean in group Smoker
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ol type="1">
 <li>A paired test needs two measurements that belong together, such as the same mother in two pregnancies. Here each mother and baby is in one group only.</li>
@@ -691,7 +709,7 @@ mean in group Non-smoker     mean in group Smoker
 <li>Use <code>lm()</code> to adjust for <code>race</code>. What happens to the difference between smokers and non-smokers?</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -700,7 +718,7 @@ mean in group Non-smoker     mean in group Smoker
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>babies <span class="sc">%&gt;%</span></span>
@@ -733,7 +751,7 @@ sample estimates:
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -742,7 +760,7 @@ sample estimates:
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">lm</span>(weight <span class="sc">~</span> smoking <span class="sc">+</span> race, <span class="at">data =</span> babies) <span class="sc">%&gt;%</span></span>
