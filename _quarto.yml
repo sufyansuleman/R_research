@@ -27,8 +27,6 @@ book:
   author:
     - name: "Sufyan Suleman"
       affiliation: "Department of Biomedicine, Faculty of Health, Aarhus University Denmark"
-    - name: "Asmat Ullah"
-      affiliation: "Department of Biomedicine, Faculty of Health, Aarhus University Denmark"
   chapters:
   - index.qmd
   - part: "Start Here"

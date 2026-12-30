@@ -87,21 +87,19 @@ This work is licensed under a
 [Creative Commons Attribution 4.0 International License](LICENSE.md)
 (CC BY 4.0).
 
-## Authors
+## Author
 
 - **Sufyan Suleman** - Department of Biomedicine, Faculty of Health,
-  Aarhus University, Denmark
-- **Asmat Ullah** - Department of Biomedicine, Faculty of Health,
   Aarhus University, Denmark
 
 ## Citation
 
-> Suleman, S., & Ullah, A. (2026). *Research with R: Case studies with real data from biology and health*. Zenodo.
+> Suleman, S. (2026). *Research with R: Case studies with real data from biology and health*. Zenodo.
 > <https://doi.org/10.5281/zenodo.25730078>
 
 ```bibtex
 @misc{suleman_research_with_r,
-  author = {Suleman, Sufyan and Ullah, Asmat},
+  author = {Suleman, Sufyan},
   title  = {Research with R: Case studies with real data from biology and health},
   year   = {2026},
   publisher = {Zenodo},
