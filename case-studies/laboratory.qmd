@@ -106,6 +106,8 @@ sample_means
 
 ## 4. Plot the Standards
 
+Put what you know on the x axis, and what the plate reader saw on the y axis. What shape do you expect?
+
 ```{r}
 #| fig-width: 5.5
 #| fig-height: 3.6
@@ -121,6 +123,8 @@ Would you draw a straight line through these points? They have the shape of an S
 
 ## 5. Fit the Curve
 
+With a pencil you could draw a good curve through these points. But your colleague would draw another one, and your results would not be the same. R draws the same curve every time.
+
 `nls()` fits curves that are not straight. `SSlogis()` is an S-shaped curve that starts at zero, and R finds good start values by itself.
 
 ```{r}
@@ -132,7 +136,7 @@ tidy(curve) %>%
 
 `top` is the highest OD the curve can reach. `middle` is where the curve is halfway to the top, and `width` says how steep it is.
 
-Draw the curve on top of the points.
+Three numbers don't tell you if the curve is any good. So draw it on top of the points and look.
 
 ```{r}
 #| fig-width: 5.5
@@ -149,7 +153,7 @@ ggplot(standards, aes(x = conc, y = od)) +
   theme_classic()
 ```
 
-The curve goes through the points, so it is a good fit.
+Does it miss any of the points? No, so it is a good fit. At the low end it is hard to see how good it is, and we come back to that in step 6.
 
 ```{r}
 #| label: save-figure
@@ -204,6 +208,12 @@ Sample C is above the highest standard, so its number is only a guess. **Don't r
 > Concentrations were calculated from a three-parameter logistic standard curve. Samples and standards were measured twice and the mean was used. The range of the assay was 0.195 to 12.5.
 
 **Be careful.** Two wells with the same sample are technical replicates. They show that the pipetting was good. To say something about patients or animals, you need several of **them**.
+
+::: {.callout-warning title="Common Mistakes"}
+-   **Forgetting the dilution.** The samples were diluted 10 times, so without it every result is 10 times too low. Keep the dilution in the table, and let R multiply.
+-   **Thinking that `NaN` is an error in your code.** The curve never gets higher than 2.35. If the OD of a sample is above that, no concentration fits, and R gives `NaN`. Dilute the sample.
+-   **Taking out a standard because the curve looks nicer.** Remove a well only if you know what went wrong with it, and write it down.
+:::
 
 ## Check Your Understanding
 

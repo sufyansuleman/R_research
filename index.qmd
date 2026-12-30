@@ -31,9 +31,10 @@ This course doesn't teach R from the beginning. If you haven't taken the first t
 3.  **The analysis.** Clean, summarise, plot and test.
 4.  **The result.** A sentence for a paper.
 5.  **Be careful.** What the study can't tell you.
-6.  **Check Your Understanding.** Three questions, with explanations that you can open.
-7.  **Try It Yourself.** Small tasks with a solution that you can open.
-8.  **Use It for Your Own Study.** What to change when you use your own data.
+6.  **Common Mistakes.** What can easily go wrong in this kind of analysis.
+7.  **Check Your Understanding.** Three questions, with explanations that you can open.
+8.  **Try It Yourself.** Small tasks with a solution that you can open.
+9.  **Use It for Your Own Study.** What to change when you use your own data.
 
 New words are in the [Glossary](appendix/glossary.qmd). If you get an error, look in [Troubleshooting & FAQ](appendix/troubleshooting.qmd).
 

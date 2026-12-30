@@ -177,6 +177,13 @@ We can write "increased", because chance decided which plots got nitrogen.
 **Be careful.** This is one field in one year. The soil may already have had enough phosphate. In another place or with other weather, the answer may be different, so field trials are often repeated for
 several years.
 
+::: {.callout-warning title="Common Mistakes"}
+-   **Using the block as a number.** In `npk` the block is already a factor. In your own file it is probably 1 to 6, and then R draws one line through all the blocks. Write `factor(block)`.
+-   **Taking the block out because its p-value is high.** You divided the field into blocks, so the blocks belong in the model. The plan decides this, and not the p-value.
+-   **Counting plants and not plots.** The fertiliser was given to a plot. If you weigh 50 plants from each plot, you still have 24 plots.
+-   **Placing the treatments by hand.** You will choose the easy corner without thinking about it. Let `sample()` do it inside each block.
+:::
+
 ## Check Your Understanding
 
 1. Why is `block` in the model?

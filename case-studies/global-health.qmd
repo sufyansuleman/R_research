@@ -110,6 +110,8 @@ story. Remember this when you see the line in the plot.
 
 ## 5. Plot
 
+We asked about income and life expectancy, so put one on each axis. Each point will be one country. First keep only the year 2007.
+
 ```{r}
 latest <- countries %>%
   filter(year == 2007)
@@ -196,6 +198,13 @@ Find the number that you wrote down in step 1. Were you close?
 
 **Be careful.** This is about countries, not about persons. We can't say that a person who earns twice as much lives 5 years longer. This mistake is
 called the **ecological fallacy**. Richer countries also have better schools, clean water and more doctors, so income may not be the direct reason.
+
+::: {.callout-warning title="Common Mistakes"}
+-   **Forgetting `filter(year == 2007)`.** Then every country is there 12 times, and R thinks that you have 1704 countries. The interval becomes 5.6 to 6.0, which is much too narrow.
+-   **Taking out the countries that don't fit.** The line looks nicer without them, but they are a part of the world. Find out why they are different, and tell the reader.
+-   **Reading R-squared as a proof.** Income explains 65% of the variation. This says how close the points are to the line, and not that income is the cause.
+-   **Following the line too far.** The incomes go from 278 to 49 357 dollars. The model knows nothing about a country outside that range.
+:::
 
 ## Check Your Understanding
 

@@ -120,6 +120,8 @@ high as on the cool days. So you have a good idea of the answer before you fit a
 
 ## 5. Plot
 
+The three groups gave you an idea of the answer. Now show every day as a point. Do the points follow the line, or do they bend away from it?
+
 ```{r}
 #| message: false
 #| fig-width: 6
@@ -217,6 +219,13 @@ The result is 12% and not 13%. One strange day doesn't change our answer, and no
 
 **Be careful.** Today's weather is like yesterday's, so the days are not completely independent, and the real interval is a little wider. For long series of days, search for
 **time series regression**.
+
+::: {.callout-warning title="Common Mistakes"}
+-   **Adding `na.rm = TRUE` without counting.** `mean(air$ozone)` gives `NA`. With `na.rm = TRUE` you get a number, but nobody can see that 37 days are missing. Count them first, and say it.
+-   **Writing 0 for a missing value.** A day without a measurement is not a day without ozone. And `log2(0)` is minus infinity, so the model stops.
+-   **Saying too much about June.** Only 9 of the 30 days have a value.
+-   **Giving the number from the log scale.** The estimate in the model is 0.18. Nobody can picture that. Change it back, and write 13%.
+:::
 
 ## Check Your Understanding
 

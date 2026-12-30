@@ -206,6 +206,14 @@ have given it to the patients they had most hope for, and then we couldn't say t
 **Be careful.** The X-ray after 6 months doesn't tell us how the patients were years later. When the doctors followed them, many bacteria had become resistant to streptomycin. This is why
 tuberculosis is now treated with several medicines at the same time.
 
+::: {.callout-warning title="Common Mistakes"}
+-   **Giving `prop.test()` the percentages.** It needs the counts. If you write `x = c(69, 33)` and `n = c(100, 100)`, R thinks that you had 100 patients in each group. The interval
+    becomes 22 to 50 and not 17 to 56, so you look more certain than you are.
+-   **Swapping two numbers.** The first number in `x` must belong to the first number in `n`. R can't see it if you mix them up.
+-   **Writing "36% more".** From 33% to 69% is 36 percentage **points**. Patients improved about twice as often.
+-   **Choosing the group after you see the result.** If you test good, fair and poor condition one by one and report only the best one, you may report luck.
+:::
+
 ## Check Your Understanding
 
 1. Why can we say that streptomycin caused the difference?

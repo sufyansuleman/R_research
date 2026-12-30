@@ -85,13 +85,15 @@ sleep_data %>%
 
 ## 4. Summarise
 
+Take the mean for each night. What do you expect, a jump after the first short night or a slow climb?
+
 ```{r}
 sleep_data %>%
   group_by(nights) %>%
   summarise(people = n(), mean_reaction = mean(reaction), sd = sd(reaction))
 ```
 
-The mean goes up every day. It is tempting to stop here. But a mean can hide a person who didn't get slower at all, so look at each person next.
+It is a climb. The mean goes up every day, from 265 to 351 ms. It is tempting to stop here. But a mean can hide a person who didn't get slower at all, so look at each person next.
 
 ## 5. Plot
 
@@ -155,12 +157,58 @@ ggplot(first_last, aes(x = change)) +
 
 Most changes are in the middle, and nobody is far away from the others. The t-test is fine here.
 
+### What If You Count All 144?
+
+Let's make the mistake on purpose and see what it costs. Take the first nine people in the table and call them group A. The last nine are group B. Everybody had the same short nights
+and the same test, so there is no effect to find. First use all the measurements.
+
+```{r}
+two_groups <- sleep_data %>%
+  mutate(group = if_else(as.integer(person) <= 9, "A", "B"))
+
+t.test(reaction ~ group, data = two_groups)$p.value
+```
+
+A p-value of 0.001, for nothing at all. Now let each person speak once, and take one mean for each.
+
+```{r}
+person_means <- two_groups %>%
+  group_by(group, person) %>%
+  summarise(reaction = mean(reaction), .groups = "drop")
+
+t.test(reaction ~ group, data = person_means)$p.value
+```
+
+Now it is 0.14, and there is no clear difference.
+
+```{r}
+#| include: false
+set.seed(1)
+found <- replicate(1000, {
+  in_a <- sample(person_means$person, 9)
+  all_a <- sleep_data$person %in% in_a
+  one_a <- person_means$person %in% in_a
+  c(all = t.test(sleep_data$reaction[all_a], sleep_data$reaction[!all_a])$p.value,
+    one = t.test(person_means$reaction[one_a], person_means$reaction[!one_a])$p.value) < 0.05
+})
+found <- round(100 * rowMeans(found))
+```
+
+Were we only unlucky with these two groups? We let chance divide the 18 people 1000 times. With all the measurements, `r found["all"]`% of the tests found a difference. With one mean
+for each person it was `r found["one"]`%, close to the 5% that you accept. Some people are always slow and others are always fast. If you count them eight times, R believes them eight times.
+
 ### Write the Result
 
 > After 7 nights with 3 hours of sleep, the reaction time was 85 ms longer than before (95% CI 55 to 116, p < 0.001, paired t-test, n = 18 people). It was longer in 16 of 18 people.
 
 **Be careful.** People may also get slower because they are bored with the test. The full study had other groups with more sleep, but they are not in this data.
 Without a control group we can't separate the two reasons.
+
+::: {.callout-warning title="Common Mistakes"}
+-   **Making one test for each night.** Then you do seven tests, and one of them may look good only by chance. Choose one number for each person before you see the data.
+-   **Sorting one column alone.** A paired test expects the same person in the same row of both columns. Keep the two nights in one table, and the pairs are safe.
+-   **Writing that everybody got slower.** The mean went up by 85 ms, but 2 of the 18 people were not slower on the last day.
+:::
 
 ## Check Your Understanding
 

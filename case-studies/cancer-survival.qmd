@@ -175,7 +175,8 @@ ggsave("results/survival.png", width = 7, height = 4, dpi = 300)
 
 ## 6. Test and Write
 
-**Cox regression** compares the risk of dying between the groups. It gives a **hazard ratio**.
+The curves are not the same. But could it be luck? And how do you say the difference in one number? **Cox regression** compares the risk of dying between the groups,
+and gives a **hazard ratio**.
 
 | Hazard ratio | Meaning |
 |---|---|
@@ -204,6 +205,22 @@ cox.zph(model)
 
 The p-value is 0.48, so there is no sign of a problem.
 
+### What If You Forget the Two Rows?
+
+In step 3 we kept one row for each patient. Let's make the mistake on purpose and use all the rows. What do you think will happen to the confidence interval?
+
+```{r}
+both_rows <- coxph(Surv(time, status) ~ rx, data = colon)
+
+both_rows$n
+
+tidy(both_rows, exponentiate = TRUE, conf.int = TRUE) %>%
+  select(term, estimate, conf.low, conf.high, p.value)
+```
+
+R thinks that there were 1858 patients, and it gives no warning. For both medicines the interval is now 0.55 to 0.76, and the right one was 0.55 to 0.87. The p-value is much smaller
+too. It looks like a better study, but not one more patient took part. It also mixes two questions, when the cancer came back and when the patient died.
+
 ### Write the Result
 
 > Patients who got levamisole and 5-FU after the operation had a lower risk of dying than patients without medicine (hazard ratio
@@ -211,6 +228,12 @@ The p-value is 0.48, so there is no sign of a problem.
 > 53% without. We found no clear effect of levamisole alone (hazard ratio 0.97, 95% CI 0.78 to 1.21).
 
 **Be careful.** Patients in a trial are often younger and healthier than other patients, so the effect may be different in a normal hospital. The trial is also old, and there are newer treatments now.
+
+::: {.callout-warning title="Common Mistakes"}
+-   **Letting the alphabet choose the reference.** Without `factor(levels = ...)`, R compares everybody with levamisole, because L comes first. The numbers are correct, but they answer another question.
+-   **Trusting the end of the curve.** After 8 years only 26 of the 929 patients were still followed. One death there makes a large step.
+-   **Turning the status around.** Here 1 means that the patient died. In another file, 1 can mean alive. Read the help page before you use `Surv()`.
+:::
 
 ## Check Your Understanding
 

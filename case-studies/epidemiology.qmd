@@ -74,7 +74,7 @@ We don't adjust for blood pressure or cholesterol. Obesity can change them, so t
 
 ## 2. Get the Data
 
-NHANES asks people about their health, measures them and takes blood samples. The data is free for everyone. We use the
+Could you examine 9254 people yourself? Probably not, but somebody has done it for you. NHANES asks people about their health, measures them and takes blood samples. The data is free for everyone. We use the
 years 2017 and 2018.
 
 As in many studies, the data comes in several files. We made small copies with only the columns you need, and you read them
@@ -177,7 +177,7 @@ Codes such as 7 and 9 are dangerous. If you forget them, R takes "don't know" as
 
 ## 5. Choose the People
 
-Keep the people who fit the plan, one step at a time, and count how many are left. A paper must show these numbers, often in a
+How many of the 9254 people can we use? Make a guess. Then keep the people who fit the plan, one step at a time, and count how many are left. A paper must show these numbers, often in a
 flow chart.
 
 ```{r}
@@ -306,7 +306,7 @@ You don't need p-values in Table 1. Look at how large the differences are.
 
 ## 8. Plot the Data
 
-Age is important for diabetes, so look at each age group.
+Older people have diabetes more often. Could age be the whole explanation? Look at each age group on its own.
 
 ```{r}
 #| fig-width: 7
@@ -329,7 +329,9 @@ the BMI is higher.
 
 ## 9. Fit the Models
 
-Fit one model without adjustment and one with. This shows the reader how much the other variables matter.
+The plot gave you a good idea of the answer. Now put a number on it. Fit one model without adjustment, which is called **crude**, and one with. This shows the reader how much the other variables matter.
+
+Before you run the code, make a guess. Will the odds ratio go up or down when you add age, sex, education and smoking?
 
 ```{r}
 crude <- glm(diabetes ~ bmi_group, data = analysis, family = binomial)
@@ -366,6 +368,8 @@ ggplot(results, aes(x = estimate, y = term, color = model)) +
 This is called a **forest plot**. The dashed line at 1 means no difference from people with a BMI below 25. Odds ratios are drawn on a log
 scale, so that 2 and 0.5 are equally far from 1.
 
+Did you guess right? For a BMI of 30 or above, the odds ratio went **up**, from 3.4 to 3.8. For 25 to 29.9 it went down a little. So you can't know the direction before you have tried it.
+
 After adjusting, the odds of diabetes are 3.8 times as high with a BMI of 30 or above (95% CI 3.0 to 4.7).
 
 ::: callout-note
@@ -382,13 +386,13 @@ ggsave("results/odds_ratios.png", width = 6.5, height = 2.8, dpi = 300)
 
 ## 10. Use the Survey Weights
 
-How many adults in the USA have diabetes? You may want to take the percentage in our data.
+How many adults in the USA have diabetes? Let's do it the quick way first, and take the percentage in our data.
 
 ```{r}
 mean(analysis$diabetes == "Yes")
 ```
 
-This is **not** the answer. NHANES invites more older people and more people from small population groups than there are in the
+That is one in five. It is correct for these people, but it is **not** the answer for the country. NHANES invites more older people and more people from small population groups than there are in the
 country, so that there is enough data about them. Each person has a **weight**, which says how many people in the country they stand
 for.
 
@@ -458,6 +462,9 @@ think again about the model.
 
 ## 11. Write It Up
 
+You have many numbers now, and the reader needs only a few of them. Close this page and write the methods yourself, in four or five sentences. Then compare with ours. Could another person
+repeat the study from your text?
+
 **Methods**
 
 > We used data from the National Health and Nutrition Examination Survey (NHANES) 2017 to 2018. We included adults of 20 years or older who
@@ -482,6 +489,13 @@ think again about the model.
 -   **What the missing people would show.** About 10% had no blood test, and they may be different from the others.
 
 Say this openly in the discussion. Reviewers will ask.
+
+::: {.callout-warning title="Common Mistakes"}
+-   **Using `drop_na()` on the whole table.** `drop_na(with_bmi)` keeps only 278 of the 4893 people, and all of them are women, because men have no value for pregnancy. Write the names of the columns you need.
+-   **Explaining all the rows in the model.** We chose the variables to study BMI. The numbers for education or smoking in the same model may need other adjustments, so don't report them as results.
+-   **Letting the p-values choose the variables.** Use what you know about the disease, and write it in the plan before you start.
+-   **Writing that obesity "causes" diabetes.** We measured both at the same time, so write "is associated with".
+:::
 
 ## Check Your Understanding
 

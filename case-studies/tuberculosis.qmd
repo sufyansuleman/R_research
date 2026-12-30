@@ -137,8 +137,7 @@ tb %>%
 
 The two lists are very different. Only the Philippines is on both.
 
-Now look at the whole world. Add up the cases and the people, and then calculate the rate. Don't take the mean of the rates, because then
-a small island would count as much as India.
+Now look at the whole world. Add up the cases and the people, and then calculate the rate.
 
 ```{r}
 world <- tb %>%
@@ -153,7 +152,25 @@ world %>%
 This is the answer to our question. The rate fell from 189 to 130 new cases per 100 000 people. The **number** of cases fell much less,
 from 11.6 to 10.6 million, because there are more people in the world. Since 2020 the rate has not gone down.
 
+### What If You Take the Mean of the Rates?
+
+It is less code, and it sounds right. The world is all the countries, so why not take their mean? Let's do it and compare.
+
+```{r}
+tb %>%
+  filter(year %in% c(2000, 2024)) %>%
+  group_by(year) %>%
+  summarise(countries = n(), mean_of_rates = mean(rate))
+```
+
+For 2000 you get 186, close to the right number, so you would not notice anything. But for 2024 you get 97 and not 130. Now it looks as if the rate fell by almost
+half. It really fell by 31%.
+
+What went wrong? Each country counts the same here. India has more than 1400 million people and Tuvalu has fewer than 10 000, and both are one row.
+
 ## 5. Plot
+
+One number for the whole world hides a lot. Here are four countries. Do you think the rate went down in all of them?
 
 ```{r}
 #| fig-width: 7
@@ -214,6 +231,13 @@ the uncertainty. So we give their interval and not a p-value.
 
 **Be careful.** This shows **what** happened and not **why**. Treatment of HIV became common in South Africa in the same years, and HIV makes people get tuberculosis
 more easily. But you need another study to show that this is the reason.
+
+::: {.callout-warning title="Common Mistakes"}
+-   **Choosing the first year that looks best.** In South Africa the rate fell by 49% from 2000 to 2024, but by 68% from 2010. Both are correct. Choose the years before you look, and say why.
+-   **Forgetting the intervals.** In South Africa the estimate went from 762 in 2000 to 1230 in 2010. But the intervals, 416 to 1210 and 622 to 2050, overlap a lot. Write that the
+    **estimate** was higher.
+-   **Mixing files from different years.** The WHO also corrects the old numbers. Take all the years from one file, and write down when you downloaded it.
+:::
 
 ## Check Your Understanding
 

@@ -184,7 +184,7 @@ Untreated samples are on the left and treated samples on the right. So the treat
 
 ## 6. Find the Genes
 
-Get the results and add the gene names.
+The table has more than 22 000 genes. How many of them do you think the steroid changes? Write down a number. Then get the results and add the gene names.
 
 ```{r}
 results_table <- results(dds, contrast = c("treatment", "Treated", "Untreated")) %>%
@@ -204,7 +204,7 @@ results_table %>%
   count(change)
 ```
 
-Most genes don't change. Genes with very low counts have no `padj` and are also in this group.
+With our limits about 1000 genes changed. Was your number close? All the others are in the group "No clear change", also the genes with very low counts, which have no `padj`.
 
 Two columns are important.
 
@@ -220,7 +220,8 @@ results_table %>%
   head(8)
 ```
 
-A **volcano plot** shows all genes at once.
+Nobody can read a table with 22 000 rows. A **volcano plot** shows all the genes at once. Look for the points that are high up and far out to the sides. They have strong evidence and a
+large change.
 
 ```{r}
 #| warning: false
@@ -240,7 +241,7 @@ ggplot(results_table, aes(x = log2FoldChange, y = -log10(padj), color = change))
   theme_classic()
 ```
 
-The genes with names are known to respond to steroids, so the experiment worked.
+Always look for something that you already know. The five genes with names are known to respond to steroids, and here they do. If they didn't, you should worry about the experiment.
 
 ```{r}
 #| label: save-figure
@@ -248,6 +249,24 @@ The genes with names are known to respond to steroids, so the experiment worked.
 # saves the last plot in your results folder
 ggsave("results/volcano_plot.png", width = 6.5, height = 4.4, dpi = 300)
 ```
+
+### What If You Use `pvalue`?
+
+The two columns stand next to each other, so it is easy to take the wrong one. What does it cost? Count the genes below 0.05 in each.
+
+```{r}
+results_table %>%
+  summarise(
+    genes = n(),
+    with_pvalue = sum(pvalue < 0.05),
+    with_padj = sum(padj < 0.05, na.rm = TRUE)
+  )
+```
+
+With `padj` you get 4000 genes here, because this time we didn't ask for a large change. With `pvalue` you get 1690 more. It looks like a better result. But we tested more than 22 000 genes, so more than 1000 of them would be below 0.05 even if the steroid did nothing. Some of
+the extra genes may be real, but you can't see which ones.
+
+### Write the Result
 
 For the text, change the numbers back from the log2 scale. Here is one gene with its confidence interval.
 
@@ -277,6 +296,13 @@ results(dds, contrast = c("treatment", "Treated", "Untreated"), lfcThreshold = 1
 Now only 149 genes are higher and 94 lower. Before, we had 531 and 487.
 
 The cells also came from only four people. A list of genes is a start, and the most important ones must be tested again in new samples.
+
+::: {.callout-warning title="Common Mistakes"}
+-   **Turning the direction around.** R goes by the alphabet, so it would put `Treated` before `Untreated`. Write both names in `contrast`, and check one gene that you know.
+-   **Giving DESeq2 numbers that are already corrected.** It wants the raw counts, because it corrects them by itself.
+-   **Counting samples as people.** There are eight samples, but only four people. If you sequence the same tube once more, you still have four.
+-   **Reading "No clear change" as "no change".** With only four people, you can easily miss a small change.
+:::
 
 ## Check Your Understanding
 

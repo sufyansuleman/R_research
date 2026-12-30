@@ -188,6 +188,13 @@ There is one thing that no plot can show you. The t-test expects each baby to be
 because many larger studies have found the same. Also, 31% of these babies weighed less than 2500 g. In the whole country it was about 7%. So these babies are not typical, and you
 can't use the means for all births.
 
+::: {.callout-warning title="Common Mistakes"}
+-   **Leaving the codes as numbers.** If `race` stays 1, 2 and 3, a model thinks that it is an amount, and that 3 is more than 1. Change the codes to words first, as in step 3.
+-   **Writing only the p-value.** "p = 0.007" doesn't tell anybody how many grams it is about. Give the difference and the interval, and then the p-value.
+-   **Testing first and plotting later.** If somebody typed 28 g or 28 000 g, you see it at once in a plot. The t-test uses the number and says nothing.
+-   **Loading `MASS` after the tidyverse.** Then `select()` stops with `unused argument`. Your code is fine, but R uses the wrong `select()`. Write `MASS::birthwt`, as we did.
+:::
+
 ## Check Your Understanding
 
 1. Why don't we use a paired t-test here?

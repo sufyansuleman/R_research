@@ -147,7 +147,7 @@ To see which gene a SNP is in, search for its name on [Ensembl](https://www.ense
 
 ## 5. Make a Manhattan Plot
 
-A **Manhattan plot** shows all SNPs along the genome. The high towers are the places that matter. It got the name because it looks like the skyline of Manhattan.
+You have 1087 hits. Where in the genome are they? You can't see it in a list. A **Manhattan plot** shows all SNPs along the genome. The high towers are the places that matter. It got the name because it looks like the skyline of Manhattan.
 
 The positions start again at 1 on each chromosome. To put the chromosomes next to each other, first find where each one must begin.
 
@@ -243,6 +243,14 @@ gwas %>%
 
 **Be careful.** The gene closest to a SNP is not always the gene that matters. It must be tested in other ways. The people in this study were from the UK and Japan, and
 the results may be different in other populations.
+
+::: {.callout-warning title="Common Mistakes"}
+-   **Giving `beta` without the allele.** "0.48 lower" means nothing alone. For `rs7412` it is for each copy of T. If you count the other allele, C, it is 0.48 **higher**.
+-   **Reading a high tower as a large effect.** `rs12740374` has stronger evidence than `rs11591147`, but its effect is only a third as large. It is a common SNP, so the study had more people
+    with it. Look at `beta` for the size.
+-   **Taking out SNPs with p = 0.** They look like errors, but they are the strongest results. The number was only too small for the program.
+-   **Joining two GWAS tables by position.** The positions depend on the version of the genome. Check that it is the same in both tables.
+:::
 
 ## Check Your Understanding
 

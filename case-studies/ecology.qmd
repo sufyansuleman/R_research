@@ -133,6 +133,8 @@ plants %>%
 
 ## 5. Plot
 
+The table gave you four means. But are the sites in each group like each other? Plot every site and see.
+
 ```{r}
 #| fig-width: 6
 #| fig-height: 3.6
@@ -221,6 +223,13 @@ are less certain about that difference.
 
 **Be careful.** Nobody chose the use of the fields by chance. The conservation sites may be wetter or have poorer soil, and this may be the real reason. The number of
 species also doesn't tell you **which** species they are. A field with few but rare species can be more valuable.
+
+::: {.callout-warning title="Common Mistakes"}
+-   **Keeping the zeros.** Without `filter(cover > 0)`, each site has 30 rows. Then you would count 30 species at every site.
+-   **Reporting only the test you like.** Tukey's test and the Games-Howell test don't agree about hobby and standard farms. Show both, as we did, and let the reader see it.
+-   **Putting two tables side by side without a key.** It works only if the sites are in the same order in both. Use `left_join()` with the name of the site.
+-   **Searching longer at some sites.** If you spend an hour in one meadow and five minutes in another, you find more species where you looked the most. Use the same time and area everywhere.
+:::
 
 ## Check Your Understanding
 
