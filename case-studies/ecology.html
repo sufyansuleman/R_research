@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-9ab1e802fcc5a5a6562897c68c24e72e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -488,7 +488,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <section id="the-question" class="level2">
 <h2 class="anchored" data-anchor-id="the-question">1. The Question</h2>
-<p>Researchers visited 20 dune meadows. At each site they noted the plant species and how much of the ground each one covered. The meadows are used in four ways.</p>
+<p>Two meadows can lie next to each other and still look very different. One is full of flowers, and the other is almost only grass. Does it depend on how people use them? Researchers visited 20 dune meadows to find out. At each site they noted the plant species and how much of the ground each one covered. The meadows are used in four ways.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -548,7 +548,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 4 4.2        2         SF Haypastu      4</code></pre>
 </div>
 </div>
-<p>There are two tables. <code>dune</code> has one row for each site and one column for each species. The number says how much ground the species covers, and 0 means that it wasn’t there. <code>dune.env</code> describes the sites.</p>
+<p>Why are there two tables? One says what grows at each site, and the other describes the sites. <code>dune</code> has one row for each site and one column for each species. The names of the plants are short. <code>Achimill</code> is <em>Achillea millefolium</em>, or yarrow. The number says how much ground the species covers, and 0 means that it wasn’t there. <code>dune.env</code> describes the sites.</p>
 </section>
 <section id="clean-the-data" class="level2">
 <h2 class="anchored" data-anchor-id="clean-the-data">3. Clean the Data</h2>
@@ -580,7 +580,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="summarise" class="level2">
 <h2 class="anchored" data-anchor-id="summarise">4. Summarise</h2>
-<p>Now the number of species is the number of rows for each site. Then join the description of the sites.</p>
+<p>Here you see why we made the table long. The number of species is now only the number of rows for each site. Then join the description of the sites.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>richness <span class="ot">&lt;-</span> plants <span class="sc">%&gt;%</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(site) <span class="sc">%&gt;%</span></span>

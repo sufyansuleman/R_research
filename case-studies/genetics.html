@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-9ab1e802fcc5a5a6562897c68c24e72e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -484,7 +484,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <section id="the-question" class="level2">
 <h2 class="anchored" data-anchor-id="the-question">1. The Question</h2>
-<p>LDL cholesterol is the “bad” cholesterol that gives heart disease. It runs in families, so genes play a role. To find them, researchers do a <strong>genome-wide association study</strong> (GWAS). They measure millions of small differences in the DNA, called <strong>SNPs</strong>, and test each of them. Do people with one version have higher LDL than people with the other?</p>
+<p>Some people eat well and exercise, and still have high cholesterol. Often their parents have it too. LDL cholesterol is the “bad” cholesterol that gives heart disease. It runs in families, so genes play a role. But which genes? To find them, researchers do a <strong>genome-wide association study</strong> (GWAS). They measure millions of small differences in the DNA, called <strong>SNPs</strong>, and test each of them. Do people with one version have higher LDL than people with the other?</p>
 <p>The GWAS itself is done with special programs on a large computer. The result is one long table, and R is very good for that part.</p>
 </section>
 <section id="get-the-data" class="level2">
@@ -513,7 +513,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>[1] 53219</code></pre>
 </div>
 </div>
-<p>Each row is one SNP.</p>
+<p>Don’t try to read 53 219 rows. Learn the columns first, and the rest is easier. Each row is one SNP.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 35%">
@@ -560,7 +560,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="clean-the-data" class="level2">
 <h2 class="anchored" data-anchor-id="clean-the-data">3. Clean the Data</h2>
-<p>Always check a GWAS table before you use it.</p>
+<p>Somebody else made this table, and you didn’t see how. So always check a GWAS table before you use it. How many chromosomes do you expect?</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>gwas <span class="sc">%&gt;%</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
@@ -576,7 +576,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 1          22         0        0.01         0.99</code></pre>
 </div>
 </div>
-<p>Nothing is missing. Now look at the lowest p-values.</p>
+<p>There are 22, because the sex chromosomes are not in this table. Nothing is missing. Now look at the lowest p-values, and compare <code>p</code> with <code>log_p</code>. Do you see something strange?</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>gwas <span class="sc">%&gt;%</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(log_p)) <span class="sc">%&gt;%</span></span>
@@ -592,7 +592,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 4 rs62117160  7.19e-305  715.</code></pre>
 </div>
 </div>
-<p><strong>The numbers in <code>p</code> are wrong here.</strong> The real p-value of <code>rs7412</code> is 2.9 × 10⁻³⁰⁴⁰. R can’t store a number that is so close to 0. <code>read_csv()</code> shows another number and gives no warning. Other functions, such as <code>read.csv()</code>, show 0 for this SNP.</p>
+<p>The four values in <code>p</code> are almost the same, but <code>log_p</code> goes from 715 to 3040. <strong>The numbers in <code>p</code> are wrong here.</strong> The real p-value of <code>rs7412</code> is 2.9 × 10⁻³⁰⁴⁰. R can’t store a number that is so close to 0. <code>read_csv()</code> shows another number and gives no warning. Other functions, such as <code>read.csv()</code>, show 0 for this SNP.</p>
 <p>This is why the table also has <code>log_p</code>, which is -log10 of the real p-value. A p-value of 0.01 gives 2, and 0.001 gives 3. The higher the number, the stronger the evidence. Use <code>log_p</code> when you sort and plot.</p>
 </section>
 <section id="find-the-important-snps" class="level2">

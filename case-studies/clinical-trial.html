@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-9ab1e802fcc5a5a6562897c68c24e72e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -468,8 +468,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <section id="the-question" class="level2">
 <h2 class="anchored" data-anchor-id="the-question">1. The Question</h2>
-<p>Streptomycin was a new antibiotic after the Second World War. Nobody knew if it worked against tuberculosis of the lungs. There was not enough for everyone, so chance decided who got it. All the patients stayed in bed, which was the normal treatment. One group also got streptomycin.</p>
-<p>After 6 months doctors looked at X-ray pictures of the lungs. They didn’t know which treatment the patient had.</p>
+<p>Imagine that you are a doctor just after the Second World War. Your patients have tuberculosis of the lungs, and the normal treatment is to stay in bed. Now there is a new antibiotic, streptomycin. Nobody knows if it works. Would you give it to everybody?</p>
+<p>The doctors in this trial couldn’t, because there was not enough. So chance decided who got it. All the patients stayed in bed, and one group also got streptomycin.</p>
+<p>After 6 months doctors looked at X-ray pictures of the lungs. They didn’t know which treatment the patient had. Why is that important? If they had known, their hopes could have changed what they saw.</p>
 </section>
 <section id="get-the-data" class="level2">
 <h2 class="anchored" data-anchor-id="get-the-data">2. Get the Data</h2>
@@ -500,7 +501,7 @@ $ rad_num             &lt;dbl&gt; 6, 5, 5, 5, 5, 6, 5, 5, 5, 5, 6, 5, 5, 5, 5, 6
 $ improved            &lt;lgl&gt; TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TR…</code></pre>
 </div>
 </div>
-<p>Each row is one patient. We need these columns.</p>
+<p>Thirteen columns are a lot to take in, so start with one question. What is one row? Here it is one patient. Now look for the columns that can answer our question. We need four of them.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -530,7 +531,7 @@ $ improved            &lt;lgl&gt; TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE
 </section>
 <section id="clean-the-data" class="level2">
 <h2 class="anchored" data-anchor-id="clean-the-data">3. Clean the Data</h2>
-<p>Keep the columns we need and give them short names. The condition is written as <code>1_Good</code>, so remove the number.</p>
+<p>You will type the names of the columns many times, so make them short. Keep only the columns we need. The condition is written as <code>1_Good</code>, so remove the number.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>trial <span class="ot">&lt;-</span> strep_tb <span class="sc">%&gt;%</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(patient_id, arm, baseline_condition, radiologic_6m, improved) <span class="sc">%&gt;%</span></span>
@@ -554,7 +555,7 @@ $ improved            &lt;lgl&gt; TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE
 6 0006       Control   Good      6_Considerable_improvement Yes      No   </code></pre>
 </div>
 </div>
-<p>Always check a new column. All the patients who died should have <code>1_Death</code>.</p>
+<p>We made a new column, <code>died</code>. Did it work? Count it together with the old column, and do this every time you make a new one. All the patients who died should have <code>1_Death</code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>trial <span class="sc">%&gt;%</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(xray, died, improved)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>

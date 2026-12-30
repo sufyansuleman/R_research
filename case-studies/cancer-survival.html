@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-9ab1e802fcc5a5a6562897c68c24e72e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -491,7 +491,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <section id="the-question" class="level2">
 <h2 class="anchored" data-anchor-id="the-question">1. The Question</h2>
-<p>After an operation for colon cancer, some cancer cells may still be in the body. In this trial, patients were randomly given one of three treatments after the operation.</p>
+<p>An operation for colon cancer went well, and the tumour is gone. Is the patient cured? Nobody can be sure, because some cancer cells may still be in the body. Can medicine after the operation help? In this trial, chance decided which of three treatments each patient got.</p>
 <ul>
 <li>No medicine</li>
 <li>Levamisole</li>
@@ -557,7 +557,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="clean-the-data" class="level2">
 <h2 class="anchored" data-anchor-id="clean-the-data">3. Clean the Data</h2>
-<p>Keep the rows about death, so there is one row for each patient. Change the days to years and give the treatments clear names.</p>
+<p>What happens if you forget that each patient has two rows? You count everybody twice, and your result looks more certain than it is. So keep only the rows about death. Change the days to years, because they are easier to read, and give the treatments clear names.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>patients <span class="ot">&lt;-</span> colon <span class="sc">%&gt;%</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(etype <span class="sc">==</span> <span class="dv">2</span>) <span class="sc">%&gt;%</span></span>
@@ -586,6 +586,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="summarise" class="level2">
 <h2 class="anchored" data-anchor-id="summarise">4. Summarise</h2>
+<p>Chance made the groups, so they should be alike at the start. Check if they are, and count how many died.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>patients <span class="sc">%&gt;%</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(treatment) <span class="sc">%&gt;%</span></span>
@@ -604,7 +605,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 3 Levamisole + 5-FU   304     59.7   123   181</code></pre>
 </div>
 </div>
-<p>The groups have about the same size and age. Fewer patients died in the group with both medicines.</p>
+<p>The groups have about the same size and age. Fewer patients died in the group with both medicines. Can we stop here? Not yet. The table doesn’t say <strong>when</strong> they died, and one more year of life matters a lot to a patient.</p>
 </section>
 <section id="plot" class="level2">
 <h2 class="anchored" data-anchor-id="plot">5. Plot</h2>

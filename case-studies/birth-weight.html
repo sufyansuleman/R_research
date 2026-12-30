@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-9ab1e802fcc5a5a6562897c68c24e72e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -468,8 +468,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <section id="the-question" class="level2">
 <h2 class="anchored" data-anchor-id="the-question">1. The Question</h2>
-<p>Small babies have a higher risk of health problems. We want to know if babies weigh less when the mother smokes during pregnancy.</p>
-<p>We compare <strong>one number</strong>, the birth weight, between <strong>two separate groups</strong> of mothers. This is one of the most common questions in research.</p>
+<p>You have probably heard that smoking during pregnancy is bad for the baby. But how large is the difference? Small babies have a higher risk of health problems, so we want to know if babies weigh less when the mother smokes.</p>
+<p>Before you open the data, say what you compare. Here it is <strong>one number</strong>, the birth weight, in <strong>two separate groups</strong> of mothers. Many questions in research look like this. When you recognise it, you also know which test to look for.</p>
 </section>
 <section id="get-the-data" class="level2">
 <h2 class="anchored" data-anchor-id="get-the-data">2. Get the Data</h2>
@@ -497,7 +497,7 @@ $ bwt   &lt;int&gt; 2523, 2551, 2557, 2594, 2600, 2622, 2637, 2637, 2663, 2665, 
 </div>
 </div>
 <p><code>MASS::birthwt</code> takes the data without loading the package. <code>MASS</code> also has a function called <code>select()</code>, and it would hide the one from tidyverse.</p>
-<p>Each row is one birth. We need these columns.</p>
+<p>Most of the columns are only numbers with short names, so you can’t guess what they mean. Open the help page with <code>?MASS::birthwt</code> and read it. Each row is one birth. We need these columns.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -523,7 +523,7 @@ $ bwt   &lt;int&gt; 2523, 2551, 2557, 2594, 2600, 2622, 2637, 2637, 2663, 2665, 
 </section>
 <section id="clean-the-data" class="level2">
 <h2 class="anchored" data-anchor-id="clean-the-data">3. Clean the Data</h2>
-<p>Change the numbers to clear words and keep the columns we need.</p>
+<p>Is <code>smoke = 1</code> a smoker or a non-smoker? You know it now, but will you know it in a month? Change the numbers to clear words, and keep the columns we need.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>babies <span class="ot">&lt;-</span> births <span class="sc">%&gt;%</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
@@ -547,7 +547,7 @@ $ bwt   &lt;int&gt; 2523, 2551, 2557, 2594, 2600, 2622, 2637, 2637, 2663, 2665, 
 91 Non-smoker Other   2622</code></pre>
 </div>
 </div>
-<p>Check for missing values, and look at the lowest and the highest weight.</p>
+<p>Now look for missing values, and for weights that can’t be true. What is the lowest weight you would believe for a newborn baby, and the highest?</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>babies <span class="sc">%&gt;%</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
@@ -564,6 +564,7 @@ $ bwt   &lt;int&gt; 2523, 2551, 2557, 2594, 2600, 2622, 2637, 2637, 2663, 2665, 
 </section>
 <section id="summarise" class="level2">
 <h2 class="anchored" data-anchor-id="summarise">4. Summarise</h2>
+<p>Start with the simplest table. How many babies are in each group, and what do they weigh on average?</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>babies <span class="sc">%&gt;%</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(smoking) <span class="sc">%&gt;%</span></span>

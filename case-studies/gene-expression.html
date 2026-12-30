@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-9ab1e802fcc5a5a6562897c68c24e72e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -496,12 +496,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <section id="the-question" class="level2">
 <h2 class="anchored" data-anchor-id="the-question">1. The Question</h2>
-<p>Dexamethasone is a steroid used for asthma. The researchers took muscle cells from the airways of <strong>four people</strong>. From each person, some cells were treated and some were not. Then they measured the activity of all genes with <strong>RNA sequencing</strong>.</p>
+<p>Steroids have helped people with asthma for many years. But what do they do inside the cells? One way to find out is to look at all the genes at the same time, and see which of them react.</p>
+<p>Dexamethasone is one of these steroids. The researchers took muscle cells from the airways of <strong>four people</strong>. From each person, some cells were treated and some were not. Then they measured the activity of all genes with <strong>RNA sequencing</strong>.</p>
 <p>We want to know which genes become more active, and which become less active.</p>
 </section>
 <section id="get-the-data" class="level2">
 <h2 class="anchored" data-anchor-id="get-the-data">2. Get the Data</h2>
-<p>DESeq2 is one of the most used packages for this. It is not on CRAN but on <strong>Bioconductor</strong>, a collection of R packages for biology. Install it once. It takes some minutes.</p>
+<p>DESeq2 is one of the most used packages for this. It is not on CRAN but on <strong>Bioconductor</strong>, a collection of R packages for biology. Install it once. It takes some minutes, so start it and get a cup of coffee.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"BiocManager"</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>BiocManager<span class="sc">::</span><span class="fu">install</span>(<span class="st">"DESeq2"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -550,6 +551,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 6 FUCA2          1433       1062</code></pre>
 </div>
 </div>
+<p>Was <code>SRR1039509</code> treated? The name doesn’t tell you. Only the table <code>samples</code> does, so always keep the two tables together.</p>
 <p>Each row in <code>counts</code> is one gene and each column is one sample. The number says how many pieces of RNA came from this gene. Genes with almost no counts have been removed.</p>
 </section>
 <section id="clean-the-data" class="level2">
@@ -594,6 +596,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="run-deseq2" class="level2">
 <h2 class="anchored" data-anchor-id="run-deseq2">4. Run DESeq2</h2>
+<p>Read the line with <code>design</code> before you run the code. We want to study the treatment. So why is <code>cells</code> there?</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>samples <span class="ot">&lt;-</span> samples <span class="sc">%&gt;%</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>

@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-9ab1e802fcc5a5a6562897c68c24e72e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -468,7 +468,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <section id="the-question" class="level2">
 <h2 class="anchored" data-anchor-id="the-question">1. The Question</h2>
-<p>In this study, people could sleep only 3 hours each night. Every day they did a test of how fast they react. We want to know how much slower they get.</p>
+<p>Think of the last time you slept badly. Were you slower the next day? In this study, 18 people could sleep only 3 hours each night for a week, and every day they did a test of how fast they react. We want to know how much slower they got, and if it happened to everybody.</p>
 <p>The same person is measured many times. This is called <strong>repeated measurements</strong>, and it is very common in research with patients and animals.</p>
 </section>
 <section id="get-the-data" class="level2">
@@ -492,11 +492,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 6 414.6901    5     308</code></pre>
 </div>
 </div>
-<p><code>Reaction</code> is the mean reaction time in milliseconds, <code>Days</code> is the day in the study and <code>Subject</code> is the person.</p>
+<p>All six rows are from person 308. This is how you see that the same people come back many times. <code>Reaction</code> is the mean reaction time in milliseconds, <code>Days</code> is the day in the study and <code>Subject</code> is the person.</p>
 </section>
 <section id="clean-the-data" class="level2">
 <h2 class="anchored" data-anchor-id="clean-the-data">3. Clean the Data</h2>
-<p>Read the help page with <code>?sleepstudy</code>. It says that days 0 and 1 were for training, and that day 2 was the last day with normal sleep before it. So we begin at day 2 and count from there.</p>
+<p>When did the short nights begin? You can’t see it in the table, so read the help page with <code>?sleepstudy</code>. It says that days 0 and 1 were for training, and that day 2 was the last day with normal sleep before it. So we begin at day 2 and count from there. If you skip the help page, you use the training days too, and R doesn’t warn you.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>sleep_data <span class="ot">&lt;-</span> sleepstudy <span class="sc">%&gt;%</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(Days <span class="sc">&gt;=</span> <span class="dv">2</span>) <span class="sc">%&gt;%</span></span>

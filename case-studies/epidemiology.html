@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-9ab1e802fcc5a5a6562897c68c24e72e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -509,10 +509,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
+<p>This is the longest case study, so you don’t have to do it all in one day. You can stop after step 6. When you come back, run the code from the top.</p>
 <p>This is how a study in epidemiology goes, from the question to the text for the paper. You can use the same steps for a cohort, a register or a survey of your own.</p>
 <section id="make-a-plan" class="level2">
 <h2 class="anchored" data-anchor-id="make-a-plan">1. Make a Plan</h2>
-<p>Write the plan <strong>before</strong> you look at the results.</p>
+<p>Write the plan <strong>before</strong> you look at the results. Why? If you see the results first, it is easy to choose the groups or the model that give the nicest answer. You may not even notice that you do it.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -626,7 +627,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="read-the-codebook" class="level2">
 <h2 class="anchored" data-anchor-id="read-the-codebook">4. Read the Codebook</h2>
-<p>The answers are numbers. You can’t guess what they mean, so look in the codebook on the NHANES website. These are the ones we use.</p>
+<p>“Has a doctor said you have diabetes?” In the file, the answer can be 1, 2, 3, 7 or 9. What is a 7? You can’t guess it, so look in the codebook on the NHANES website. These are the ones we use.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 16%">
@@ -739,6 +740,7 @@ Important
 </section>
 <section id="make-the-variables" class="level2">
 <h2 class="anchored" data-anchor-id="make-the-variables">6. Make the Variables</h2>
+<p>This is a long piece of code, so don’t read it all at once. Take one variable, such as <code>smoking</code>. Find its codes in the table in step 4, and follow the lines one by one.</p>
 <p><code>case_when()</code> is like <code>if_else()</code> with several conditions. R uses the first one that is true, and gives <code>NA</code> if none of them is.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>people <span class="ot">&lt;-</span> with_bmi <span class="sc">%&gt;%</span></span>
@@ -833,23 +835,23 @@ Important
 <span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
 <span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_overall</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="mpdlcinnos" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#mpdlcinnos table {
+<div id="tpnsbfndbi" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#tpnsbfndbi table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#mpdlcinnos thead, #mpdlcinnos tbody, #mpdlcinnos tfoot, #mpdlcinnos tr, #mpdlcinnos td, #mpdlcinnos th {
+#tpnsbfndbi thead, #tpnsbfndbi tbody, #tpnsbfndbi tfoot, #tpnsbfndbi tr, #tpnsbfndbi td, #tpnsbfndbi th {
   border-style: none;
 }
 
-#mpdlcinnos p {
+#tpnsbfndbi p {
   margin: 0;
   padding: 0;
 }
 
-#mpdlcinnos .gt_table {
+#tpnsbfndbi .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -875,12 +877,12 @@ Important
   border-left-color: #D3D3D3;
 }
 
-#mpdlcinnos .gt_caption {
+#tpnsbfndbi .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#mpdlcinnos .gt_title {
+#tpnsbfndbi .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -892,7 +894,7 @@ Important
   border-bottom-width: 0;
 }
 
-#mpdlcinnos .gt_subtitle {
+#tpnsbfndbi .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -904,7 +906,7 @@ Important
   border-top-width: 0;
 }
 
-#mpdlcinnos .gt_heading {
+#tpnsbfndbi .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -916,13 +918,13 @@ Important
   border-right-color: #D3D3D3;
 }
 
-#mpdlcinnos .gt_bottom_border {
+#tpnsbfndbi .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#mpdlcinnos .gt_col_headings {
+#tpnsbfndbi .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -937,7 +939,7 @@ Important
   border-right-color: #D3D3D3;
 }
 
-#mpdlcinnos .gt_col_heading {
+#tpnsbfndbi .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -957,7 +959,7 @@ Important
   overflow-x: hidden;
 }
 
-#mpdlcinnos .gt_column_spanner_outer {
+#tpnsbfndbi .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -969,15 +971,15 @@ Important
   padding-right: 4px;
 }
 
-#mpdlcinnos .gt_column_spanner_outer:first-child {
+#tpnsbfndbi .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#mpdlcinnos .gt_column_spanner_outer:last-child {
+#tpnsbfndbi .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#mpdlcinnos .gt_column_spanner {
+#tpnsbfndbi .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -989,11 +991,11 @@ Important
   width: 100%;
 }
 
-#mpdlcinnos .gt_spanner_row {
+#tpnsbfndbi .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#mpdlcinnos .gt_group_heading {
+#tpnsbfndbi .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1019,7 +1021,7 @@ Important
   text-align: left;
 }
 
-#mpdlcinnos .gt_empty_group_heading {
+#tpnsbfndbi .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1034,15 +1036,15 @@ Important
   vertical-align: middle;
 }
 
-#mpdlcinnos .gt_from_md > :first-child {
+#tpnsbfndbi .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#mpdlcinnos .gt_from_md > :last-child {
+#tpnsbfndbi .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#mpdlcinnos .gt_row {
+#tpnsbfndbi .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1061,7 +1063,7 @@ Important
   overflow-x: hidden;
 }
 
-#mpdlcinnos .gt_stub {
+#tpnsbfndbi .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1074,7 +1076,7 @@ Important
   padding-right: 5px;
 }
 
-#mpdlcinnos .gt_stub_row_group {
+#tpnsbfndbi .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1088,15 +1090,15 @@ Important
   vertical-align: top;
 }
 
-#mpdlcinnos .gt_row_group_first td {
+#tpnsbfndbi .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#mpdlcinnos .gt_row_group_first th {
+#tpnsbfndbi .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#mpdlcinnos .gt_summary_row {
+#tpnsbfndbi .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1106,16 +1108,16 @@ Important
   padding-right: 5px;
 }
 
-#mpdlcinnos .gt_first_summary_row {
+#tpnsbfndbi .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#mpdlcinnos .gt_first_summary_row.thick {
+#tpnsbfndbi .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#mpdlcinnos .gt_last_summary_row {
+#tpnsbfndbi .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1125,7 +1127,7 @@ Important
   border-bottom-color: #D3D3D3;
 }
 
-#mpdlcinnos .gt_grand_summary_row {
+#tpnsbfndbi .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1135,7 +1137,7 @@ Important
   padding-right: 5px;
 }
 
-#mpdlcinnos .gt_first_grand_summary_row {
+#tpnsbfndbi .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1145,7 +1147,7 @@ Important
   border-top-color: #D3D3D3;
 }
 
-#mpdlcinnos .gt_last_grand_summary_row_top {
+#tpnsbfndbi .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1155,11 +1157,11 @@ Important
   border-bottom-color: #D3D3D3;
 }
 
-#mpdlcinnos .gt_striped {
+#tpnsbfndbi .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#mpdlcinnos .gt_table_body {
+#tpnsbfndbi .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1168,7 +1170,7 @@ Important
   border-bottom-color: #D3D3D3;
 }
 
-#mpdlcinnos .gt_footnotes {
+#tpnsbfndbi .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1182,7 +1184,7 @@ Important
   border-right-color: #D3D3D3;
 }
 
-#mpdlcinnos .gt_footnote {
+#tpnsbfndbi .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1191,7 +1193,7 @@ Important
   padding-right: 5px;
 }
 
-#mpdlcinnos .gt_sourcenotes {
+#tpnsbfndbi .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1205,7 +1207,7 @@ Important
   border-right-color: #D3D3D3;
 }
 
-#mpdlcinnos .gt_sourcenote {
+#tpnsbfndbi .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1213,72 +1215,72 @@ Important
   padding-right: 5px;
 }
 
-#mpdlcinnos .gt_left {
+#tpnsbfndbi .gt_left {
   text-align: left;
 }
 
-#mpdlcinnos .gt_center {
+#tpnsbfndbi .gt_center {
   text-align: center;
 }
 
-#mpdlcinnos .gt_right {
+#tpnsbfndbi .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#mpdlcinnos .gt_font_normal {
+#tpnsbfndbi .gt_font_normal {
   font-weight: normal;
 }
 
-#mpdlcinnos .gt_font_bold {
+#tpnsbfndbi .gt_font_bold {
   font-weight: bold;
 }
 
-#mpdlcinnos .gt_font_italic {
+#tpnsbfndbi .gt_font_italic {
   font-style: italic;
 }
 
-#mpdlcinnos .gt_super {
+#tpnsbfndbi .gt_super {
   font-size: 65%;
 }
 
-#mpdlcinnos .gt_footnote_marks {
+#tpnsbfndbi .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#mpdlcinnos .gt_asterisk {
+#tpnsbfndbi .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#mpdlcinnos .gt_indent_1 {
+#tpnsbfndbi .gt_indent_1 {
   text-indent: 5px;
 }
 
-#mpdlcinnos .gt_indent_2 {
+#tpnsbfndbi .gt_indent_2 {
   text-indent: 10px;
 }
 
-#mpdlcinnos .gt_indent_3 {
+#tpnsbfndbi .gt_indent_3 {
   text-indent: 15px;
 }
 
-#mpdlcinnos .gt_indent_4 {
+#tpnsbfndbi .gt_indent_4 {
   text-indent: 20px;
 }
 
-#mpdlcinnos .gt_indent_5 {
+#tpnsbfndbi .gt_indent_5 {
   text-indent: 25px;
 }
 
-#mpdlcinnos .katex-display {
+#tpnsbfndbi .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#mpdlcinnos div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#tpnsbfndbi div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
